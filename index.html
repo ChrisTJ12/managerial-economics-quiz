@@ -84,10 +84,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset
 .panel summary{cursor:pointer;padding:4px 0}
 .panel details ul{margin:6px 0 0;padding-left:20px}
 .go{color:var(--accent);margin-top:20px;display:inline-block;text-decoration:underline;text-underline-offset:3px}
-.nav{display:flex;justify-content:space-between;margin-top:56px}
-.nav button{padding:12px 0;min-width:96px}
-.nav button[disabled]{visibility:hidden}
-.nav .r{text-align:right}
 .foot{margin-top:40px;font-size:13px}
 .foot button{color:var(--ink2);text-decoration:underline;text-underline-offset:3px;padding:8px 0}
 .rv-h{font:400 30px/1.2 var(--serif);margin:56px 0 6px}
@@ -487,10 +483,6 @@ function questionView(it){
     card.appendChild(p);
   }
   app.appendChild(card);
-  var nav=h('div',{'class':'nav'});
-  var pv=h('button',null,'← Previous'); if (idx<=0) pv.disabled=true; pv.onclick=function(){ step(-1); };
-  var nx=h('button',{'class':'r'},idx>=v.length-1?'Review all →':'Next →'); nx.onclick=function(){ step(1); };
-  nav.appendChild(pv); nav.appendChild(nx); app.appendChild(nav);
   app.appendChild(footer());
   var bar=app.querySelector('.bar i'); if(bar) bar.style.width=bar.style.width;
 }
