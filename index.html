@@ -36,8 +36,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset
 .filt button:last-child{margin-left:auto}
 .filt button{padding:6px 8px;color:var(--ink2)}
 .filt button.on{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
-.meta{margin:56px 0 14px;font-size:13px;color:var(--ink2)}
-.q{font:400 22px/1.45 var(--serif);margin:0 0 26px;letter-spacing:-.005em}
+.q{font:400 22px/1.45 var(--serif);margin:56px 0 26px;letter-spacing:-.005em}
 .q b{font-weight:600}
 .tw{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch}
 .t{border-collapse:collapse;font-size:13px;margin:0 auto}
@@ -100,7 +99,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset
 /* shown only when JavaScript doesn't run (e.g. iPhone Files/Quick Look preview) or the quiz fails to start */
 .nojs{margin-top:12px;padding:20px 22px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;background:var(--card)}
 /* ---- progressive hints (Check answer, 3 attempts) ---- */
-.cov{margin:-8px 0 18px;font-size:13px;color:var(--ink2)}
+/* "Covered in" line, shown inside the revealed answer panel */
+.cov{margin:16px 0 0;font-size:13px;color:var(--ink2)}
 .opt .rd{flex:none;width:18px;height:18px;margin-top:3px;border:1.5px solid var(--line-hover);border-radius:50%;background:var(--card);position:relative}
 .opt.sel .rd{border-color:var(--ink)}
 .opt.sel .rd::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--ink)}
@@ -125,11 +125,16 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset
 .hint b{color:#7A5718;font-weight:600}
 /* ---- compact header + "All questions" panel ---- */
 .toprow{display:contents}
-.allq{margin-left:auto;flex:none;font-size:13px;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card);white-space:nowrap;line-height:1.3}
-.allq:hover{border-color:var(--line-hover);color:var(--ink)}
-.allq .pos{color:var(--ink);font-weight:500}
-.allq .sep{margin:0 6px;color:var(--line-hover)}
-.allq .car{margin-left:6px;font-size:10px}
+.mods .allq{margin-left:auto;flex:none;align-self:center;display:inline-flex;align-items:center;gap:6px;font-size:14px;line-height:20px;color:var(--ink2);background:none;border:0;border-radius:6px;padding:4px 0;white-space:nowrap;transition:color .15s}
+.mods .allq:hover{color:var(--ink)}
+.mods .allq:hover .lbl{text-decoration:underline;text-underline-offset:3px}
+.mods .allq .pos{color:var(--ink2);font-weight:400}
+.mods .allq .sep{color:var(--line-hover)}
+.mods .allq .car{width:12px;height:12px;flex:none;transition:transform .15s}
+.mods .allq[aria-expanded="true"] .car{transform:rotate(180deg)}
+.mods .allq:focus{outline:none}
+.mods .allq:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.mods .allq.ptr:focus,.mods .allq.ptr:focus-visible{outline:none}
 .scrim{position:fixed;inset:0;background:rgba(42,39,35,.28);z-index:40}
 .sheet{position:fixed;z-index:41;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 12px 40px rgba(42,39,35,.18);display:flex;flex-direction:column;overflow:hidden}
 .sheet .sh-h{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 8px}
@@ -167,12 +172,11 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset
 @media (max-width:560px){
   :root{--pad:20px}
   .col{padding-top:28px}
-  .meta{margin-top:40px}
-  .q{font-size:20px}
+  .q{font-size:20px;margin-top:40px}
   .mods{gap:0 12px}
   .mods button{font-size:14px;padding:6px 0 5px}
   .mods .n{margin-left:3px}
-  .allq{padding:5px 10px}
+  .mods .allq{font-size:13px;line-height:18px;padding:4px 0;gap:5px}
   .row{grid-template-columns:2.4em 1fr}
   .row .rs{grid-column:2;text-align:left}
 }
@@ -256,6 +260,8 @@ function step(d){
 function modFirst(m){ var v=vis().filter(function(x){return x.mod===m;}); return v.length?v[0].id:null; }
 
 var PANEL=false, PANEL_RETURN=null;
+var PTR_OPEN=false;  // panel opened by pointer: don't show a focus ring when focus returns to the toggle
+document.addEventListener('keydown',function(e){ if (e.key==='Tab'){ var t=document.querySelector('.allq.ptr'); if (t) t.classList.remove('ptr'); } },true);
 function posText(it, inReview){
   if (inReview || !it) return '';
   var g=vis().filter(function(x){return x.mod===it.mod;});
@@ -276,8 +282,9 @@ function top(it, inReview){
   wrap.appendChild(nav);
   var pos=posText(it,inReview);
   var ab=h('button',{'class':'allq','aria-haspopup':'dialog','aria-expanded':String(PANEL)},
-    (pos?'<span class="pos">'+pos+'</span><span class="sep">·</span>':'')+'All questions<span class="car" aria-hidden="true">▾</span>');
-  ab.onclick=function(){ openPanel(ab); };
+    (pos?'<span class="pos">'+pos+'</span><span class="sep">·</span>':'')+'<span class="lbl">All questions</span><svg class="car" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.75 4.5 6 7.75 9.25 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+  ab.onclick=function(e){ PTR_OPEN = !!(e && e.detail > 0); openPanel(ab); };
+  ab.onkeydown=function(e){ if (e.key==='Enter' || e.key===' ' || e.key==='Spacebar') PTR_OPEN=false; };
   row.appendChild(ab);
   nav.appendChild(row);
   var v=vis(), done=v.filter(function(x){return S.picks[x.id]!=null;}).length;
@@ -292,7 +299,7 @@ function closePanel(){
   if (s) s.parentNode.removeChild(s);
   if (sc) sc.parentNode.removeChild(sc);
   var ab=document.querySelector('.allq'); if (ab) ab.setAttribute('aria-expanded','false');
-  if (PANEL_RETURN && document.contains(PANEL_RETURN)) { try { PANEL_RETURN.focus({preventScroll:true}); } catch(e) { PANEL_RETURN.focus(); } }
+  if (PANEL_RETURN && document.contains(PANEL_RETURN)) { PANEL_RETURN.classList.toggle('ptr', PTR_OPEN); try { PANEL_RETURN.focus({preventScroll:true}); } catch(e) { PANEL_RETURN.focus(); } }
   PANEL_RETURN=null;
 }
 function renderPanel(){
@@ -422,8 +429,6 @@ function questionView(it){
   var v=vis(), idx=v.map(function(x){return x.id;}).indexOf(it.id);
   var rev=!!S.rev[it.id], pick=S.picks[it.id];
   var card=h('div',{'class':rev?'rev':''});
-  card.appendChild(h('div',{'class':'meta'},(idx+1)+' / '+v.length+' &nbsp;·&nbsp; Module '+it.mod+' &nbsp;·&nbsp; '+it.source));
-  if (it.covered_in) card.appendChild(h('div',{'class':'cov'},'Covered in: '+escT(it.covered_in)));
   card.appendChild(h('p',{'class':'q'},it.q));
   if (it.tbl) card.appendChild($(it.tbl));
   var A=attOf(it.id), wrong=A.w, solved=!!A.ok, usedOut=wrong.length>=MAX_ATT, locked=solved||usedOut;
@@ -480,6 +485,7 @@ function questionView(it){
     var a=h('button',{'class':'go'},'Review Module '+it.mod+': '+it.review);
     a.onclick=function(){ var f=modFirst(it.mod); if (f) go(f); else go(it.id); };
     p.appendChild(a);
+    if (it.covered_in) p.appendChild(h('div',{'class':'cov'},'Covered in: '+escT(it.covered_in)));
     card.appendChild(p);
   }
   app.appendChild(card);
