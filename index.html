@@ -23,6 +23,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset
 .mods button{padding:8px 0 6px;color:var(--ink2);border-bottom:2px solid transparent;font-size:16px}
 .mods button.on{color:var(--ink);border-bottom-color:var(--accent)}
 .mods .n{font-size:12px;margin-left:5px;color:var(--ink2)}
+.mods button.off,.mods button.off:hover{opacity:.4;cursor:default}
 .mods .sp{flex:1}
 .bar{height:2px;background:var(--line);margin:10px 0 0}
 .bar i{display:block;height:2px;background:var(--accent);width:0;transition:width .25s}
@@ -36,7 +37,18 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset
 .filt button:last-child{margin-left:auto}
 .filt button{padding:6px 8px;color:var(--ink2)}
 .filt button.on{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
-.q{font:400 22px/1.45 var(--serif);margin:56px 0 26px;letter-spacing:-.005em}
+.q{font:400 22px/1.45 var(--serif);margin:0 0 26px;letter-spacing:-.005em}
+/* ---- flag toggle beside the question ---- */
+.qhead{display:flex;align-items:flex-start;gap:12px;margin:56px 0 0}
+.qhead .qw{flex:1;min-width:0}
+.flagbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;margin:-4px -8px 0 0;border-radius:8px;color:var(--ink2);opacity:.7}
+.flagbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.flagbtn:hover{color:var(--ink);opacity:1}
+.flagbtn[aria-pressed="true"]{color:var(--accent);opacity:1}
+.flagbtn[aria-pressed="true"] .fl{fill:currentColor}
+.flagbtn:focus{outline:none}
+.flagbtn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.mnote{font-size:13px;color:var(--ink2);margin:0 0 6px}
 .q b{font-weight:600}
 .tw{overflow-x:auto;margin:0 0 26px;-webkit-overflow-scrolling:touch}
 .t{border-collapse:collapse;font-size:13px;margin:0 auto}
@@ -155,6 +167,20 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset
 .sheet .sh-f .rvb{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 .sheet .legend{font-size:12px;color:var(--ink2)}
 .sheet .legend .ok{color:var(--ok)} .sheet .legend .bad{color:var(--bad)}
+.sheet .jump button{position:relative}
+.fk{display:inline-flex;color:var(--accent)}
+.fk svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.fk svg .fl{fill:currentColor}
+.sheet .jump .fk{position:absolute;top:3px;right:3px}
+.mdot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--bad);opacity:.75}
+.sheet .jump .mdot{position:absolute;bottom:4px;right:4px}
+.sheet .legend .fk{vertical-align:-1px;margin-right:2px}
+.sheet .legend .mdot{vertical-align:1px;margin-right:3px}
+.sheet .empty{margin:22px 0 6px;font-size:14px;color:var(--ink2)}
+.sheet .sh-f{flex-wrap:wrap}
+.sheet .clr{display:flex;gap:14px;margin-left:auto}
+.sheet .clr button{font-size:13px;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+.sheet .clr button:hover{color:var(--ink)}
 @media (max-width:640px){
   .sheet{left:0;right:0;bottom:0;max-height:85vh;border-radius:16px 16px 0 0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom)}
   .sheet .grab{width:36px;height:4px;border-radius:2px;background:var(--line-hover);margin:8px auto 0}
@@ -172,7 +198,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset
 @media (max-width:560px){
   :root{--pad:20px}
   .col{padding-top:28px}
-  .q{font-size:20px;margin-top:40px}
+  .q{font-size:20px}
+  .qhead{margin-top:40px}
+  .flagbtn{width:32px;height:32px;margin:-2px -6px 0 0}
+  .flagbtn svg{width:18px;height:18px}
   .mods{gap:0 12px}
   .mods button{font-size:14px;padding:6px 0 5px}
   .mods .n{margin-left:3px}
@@ -204,7 +233,7 @@ try { ITEMS = JSON.parse(document.getElementById('data').textContent); } catch(e
 if (!ITEMS || !ITEMS.length){ showFallback('No questions were found.'); return; }
 var KEY = 'me-practice-quiz-v1';
 var mem = null;
-var S = {picks:{}, rev:{}, att:{}, cur:ITEMS[0].id, filter:'all', view:'q'};
+var S = {picks:{}, rev:{}, att:{}, cur:ITEMS[0].id, filter:'all', view:'q', flags:{}, missed:{}};
 var MAX_ATT = 3;
 function isObj(x){ return !!x && typeof x==='object' && !(x instanceof Array); }
 try {
@@ -216,8 +245,13 @@ try {
       if (isObj(o.rev)) S.rev = o.rev;
       if (isObj(o.att)) S.att = cleanAtt(o.att);
       if (typeof o.cur === 'string') S.cur = o.cur;
-      if (o.filter==='all' || o.filter==='s' || o.filter==='t' || o.filter==='g') S.filter = o.filter;
+      if (o.filter==='all' || o.filter==='s' || o.filter==='t' || o.filter==='g' || o.filter==='flag' || o.filter==='missed') S.filter = o.filter;
       if (o.view==='q' || o.view==='review') S.view = o.view;
+      if (isObj(o.flags)) S.flags = cleanFlags(o.flags);
+      if (isObj(o.missed)) S.missed = cleanMissed(o.missed);
+      else {   // older saved state without a miss log: seed it once from wrong attempts already stored
+        for (var mk in S.att) if (S.att[mk].w.length) S.missed[mk] = {n:S.att[mk].w.length, t:0};
+      }
     }
   }
 } catch(e) {}
@@ -235,9 +269,37 @@ function cleanAtt(o){
   }
   return out;
 }
+// flags[id] = 1 ; missed[id] = {n: wrong attempts logged, t: time of last miss (ms), 0 if unknown}
+function cleanFlags(o){
+  var out={};
+  for (var k in o) if (o[k] && byId(k)) out[k]=1;
+  return out;
+}
+function cleanMissed(o){
+  var out={};
+  for (var k in o){
+    var m=o[k]; if (!byId(k)) continue;
+    if (m===true || m===1) { out[k]={n:1,t:0}; continue; }
+    if (!isObj(m)) continue;
+    var n=(typeof m.n==='number' && m.n>=1 && m.n===Math.floor(m.n)) ? m.n : 1;
+    var t=(typeof m.t==='number' && isFinite(m.t) && m.t>0) ? m.t : 0;
+    out[k]={n:n,t:t};
+  }
+  return out;
+}
+function isFlagged(id){ return !!S.flags[id]; }
+function missCount(id){ var m=S.missed[id]; return m ? m.n : 0; }
+function flagCount(){ return ITEMS.filter(function(x){ return isFlagged(x.id); }).length; }
+function missedTotal(){ return ITEMS.filter(function(x){ return missCount(x.id)>0; }).length; }
+function toggleFlag(id){ if (S.flags[id]) delete S.flags[id]; else S.flags[id]=1; save(); }
+function logMiss(id){ var m=S.missed[id]; if (!isObj(m)) m={n:0,t:0}; m.n++; m.t=Date.now(); S.missed[id]=m; }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
 function byId(id){ for (var i=0;i<ITEMS.length;i++) if (ITEMS[i].id===id) return ITEMS[i]; return null; }
-function vis(){ return ITEMS.filter(function(x){ return S.filter==='all' || x.kind===S.filter; }); }
+function vis(){ return ITEMS.filter(function(x){
+  if (S.filter==='flag') return isFlagged(x.id);
+  if (S.filter==='missed') return missCount(x.id)>0;
+  return S.filter==='all' || x.kind===S.filter;
+}); }
 function L(i){ return 'ABCDE'.charAt(i); }
 function $(h){ var d=document.createElement('div'); d.innerHTML=h; return d.firstChild; }
 function h(tag, attrs, html){ var e=document.createElement(tag); if(attrs) for (var k in attrs) { if (k==='on') continue; e.setAttribute(k, attrs[k]); } if (html!=null) e.innerHTML=html; return e; }
@@ -251,7 +313,13 @@ function mark(it){
 function go(id){ S.cur=id; S.view='q'; save(); render(); window.scrollTo(0,0); }
 function step(d){
   var v=vis(), i=v.map(function(x){return x.id;}).indexOf(S.cur);
-  if (i<0){ i=0; }
+  if (i<0){   // current question isn't in this list (e.g. unflagged while the Flagged filter is on): step to the neighbour in quiz order
+    if (!v.length) return;
+    var all=ITEMS.map(function(x){return x.id;}), ci=all.indexOf(S.cur), j;
+    if (d>0){ for (j=0;j<v.length;j++) if (all.indexOf(v[j].id)>ci){ go(v[j].id); return; } S.view='review'; save(); render(); window.scrollTo(0,0); return; }
+    for (j=v.length-1;j>=0;j--) if (all.indexOf(v[j].id)<ci){ go(v[j].id); return; }
+    return;
+  }
   var n=i+d;
   if (n>=v.length){ S.view='review'; save(); render(); window.scrollTo(0,0); return; }
   if (n<0) return;
@@ -259,11 +327,17 @@ function step(d){
 }
 function modFirst(m){ var v=vis().filter(function(x){return x.mod===m;}); return v.length?v[0].id:null; }
 
+var FLAG_SVG='<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 14.5V2.5"/><path class="fl" d="M4 3h8.2l-1.9 3 1.9 3H4z"/></svg>';
 var PANEL=false, PANEL_RETURN=null;
 var PTR_OPEN=false;  // panel opened by pointer: don't show a focus ring when focus returns to the toggle
 document.addEventListener('keydown',function(e){ if (e.key==='Tab'){ var t=document.querySelector('.allq.ptr'); if (t) t.classList.remove('ptr'); } },true);
 function posText(it, inReview){
   if (inReview || !it) return '';
+  if (S.filter==='flag' || S.filter==='missed'){
+    var fv=vis(), fi=fv.map(function(x){return x.id;}).indexOf(it.id);
+    var word=S.filter==='flag'?'flagged':'missed';
+    return fi<0 ? fv.length+' '+word : (fi+1)+' of '+fv.length+' '+word;
+  }
   var g=vis().filter(function(x){return x.mod===it.mod;});
   var i=g.map(function(x){return x.id;}).indexOf(it.id);
   return i<0 ? '' : (i+1)+' of '+g.length;
@@ -276,7 +350,11 @@ function top(it, inReview){
     var c=vis().filter(function(x){return x.mod===m;}).length;
     var b=h('button',null,'Module '+m+'<span class="n">'+c+'</span>');
     if (!inReview && it && it.mod===m) b.className='on';
-    b.onclick=function(){ var f=modFirst(m); if (f) go(f); };
+    if (c===0 && (S.filter==='flag' || S.filter==='missed')){   // nothing flagged/missed in this module: grey out, not clickable
+      b.classList.add('off'); b.setAttribute('aria-disabled','true');
+    } else {
+      b.onclick=function(){ var f=modFirst(m); if (f) go(f); };
+    }
     nav.appendChild(b);
   })(m); }
   wrap.appendChild(nav);
@@ -320,12 +398,13 @@ function renderPanel(){
   var body=h('div',{'class':'sh-b'});
   body.appendChild(h('div',{'class':'lbl'},'Show'));
   var f=h('div',{'class':'filt'});
-  [['all','All'],['s','Sample final'],['t','TA practice'],['g','Practice site']].forEach(function(p){
-    var c=ITEMS.filter(function(x){ return p[0]==='all' || x.kind===p[0]; }).length;
+  [['all','All'],['s','Sample final'],['t','TA practice'],['g','Practice site'],['flag','Flagged'],['missed','Missed']].forEach(function(p){
+    var c=ITEMS.filter(function(x){ return p[0]==='all' || (p[0]==='flag' ? isFlagged(x.id) : p[0]==='missed' ? missCount(x.id)>0 : x.kind===p[0]); }).length;
     var b=h('button',null,p[1]+' <span class="n">'+c+'</span>'); if (S.filter===p[0]) { b.className='on'; b.setAttribute('aria-pressed','true'); } else b.setAttribute('aria-pressed','false');
     b.onclick=function(){
       S.filter=p[0]; var v2=vis();
-      if (!byId(S.cur) || v2.map(function(x){return x.id;}).indexOf(S.cur)<0) S.cur=v2.length?v2[0].id:ITEMS[0].id;
+      if (S.view!=='review' && v2.length && (!byId(S.cur) || v2.map(function(x){return x.id;}).indexOf(S.cur)<0)) S.cur=v2[0].id;
+      else if (!byId(S.cur)) S.cur=ITEMS[0].id;
       save(); render(); renderPanel();
     };
     f.appendChild(b);
@@ -337,20 +416,33 @@ function renderPanel(){
     body.appendChild(h('div',{'class':'pm'},'<span>Module '+m+'</span><span>'+g.length+'</span>'));
     var jump=h('div',{'class':'jump'});
     g.forEach(function(x){
-      var mk=mark(x);
-      var b=h('button',{'title':plain(x.title)+(mk[2]?' ('+mk[2]+')':'')},x.label+(mk[0]?'<span class="m '+mk[1]+'">'+mk[0]+'</span>':''));
-      if (!inReview && x.id===S.cur) { b.className='cur'; b.setAttribute('aria-current','true'); }
+      var mk=mark(x), fl=isFlagged(x.id), ms=missCount(x.id)>0;
+      var b=h('button',{'title':plain(x.title)+(mk[2]?' ('+mk[2]+')':'')+(fl?' · flagged':'')+(ms?' · missed '+ms+'×':'')},x.label+(mk[0]?'<span class="m '+mk[1]+'">'+mk[0]+'</span>':'')+(fl?'<span class="fk" aria-hidden="true">'+FLAG_SVG+'</span>':'')+(ms?'<span class="mdot" aria-hidden="true"></span>':''));
+      if (fl || ms) b.classList.add('mk2');
+      if (!inReview && x.id===S.cur) { b.classList.add('cur'); b.setAttribute('aria-current','true'); }
       b.onclick=function(){ closePanel(); go(x.id); };
       jump.appendChild(b);
     });
     body.appendChild(jump);
+  }
+  if (!v.length && (S.filter==='flag' || S.filter==='missed')){
+    body.appendChild(h('p',{'class':'empty'}, S.filter==='flag'
+      ? 'No flagged questions yet. Tap the flag icon on a question (or press F) to save it here.'
+      : 'No missed questions yet. Questions you answer wrong are logged here.'));
   }
   sheet.appendChild(body);
   var ft=h('div',{'class':'sh-f'});
   var rb=h('button',{'class':'rvb'},'Review all →');
   rb.onclick=function(){ closePanel(); S.view='review'; save(); render(); window.scrollTo(0,0); };
   ft.appendChild(rb);
-  ft.appendChild(h('span',{'class':'legend'},'<span class="ok">✓</span> correct &nbsp;<span class="bad">✕</span> wrong &nbsp;• picked'));
+  var lg=h('span',{'class':'legend'},'<span class="ok">✓</span> correct &nbsp;<span class="bad">✕</span> wrong &nbsp;• picked');
+  if (flagCount()) lg.appendChild($('<span class="lgx">&nbsp;&nbsp;<span class="fk">'+FLAG_SVG+'</span> flagged</span>'));
+  if (missedTotal()) lg.appendChild($('<span class="lgx">&nbsp;&nbsp;<span class="mdot"></span> missed</span>'));
+  ft.appendChild(lg);
+  var clr=h('span',{'class':'clr'});
+  if (flagCount()){ var cf=h('button',null,'Clear flags'); cf.onclick=function(){ if (confirm('Clear all flags? Your answers are kept.')){ S.flags={}; save(); render(); renderPanel(); } }; clr.appendChild(cf); }
+  if (missedTotal()){ var cm=h('button',null,'Clear missed'); cm.onclick=function(){ if (confirm('Clear the missed-questions log? Your answers are kept.')){ S.missed={}; save(); render(); renderPanel(); } }; clr.appendChild(cm); }
+  if (clr.childNodes.length) ft.appendChild(clr);
   sheet.appendChild(ft);
   document.body.appendChild(sheet);
   var ab=document.querySelector('.allq'); if (ab) ab.setAttribute('aria-expanded','true');
@@ -401,7 +493,7 @@ function checkAnswer(it){
   if (A.ok || A.w.length>=MAX_ATT) return;
   if (pick==null || A.w.indexOf(pick)>=0) return;
   if (pick===it.ans){ A.ok=1; S.rev[it.id]=1; }
-  else { A.w.push(pick); if (A.w.length>=MAX_ATT) S.rev[it.id]=1; }
+  else { A.w.push(pick); if (A.w.length>=MAX_ATT) S.rev[it.id]=1; logMiss(it.id); }
   S.att[it.id]=A;
   save(); questionView(it);
 }
@@ -429,7 +521,16 @@ function questionView(it){
   var v=vis(), idx=v.map(function(x){return x.id;}).indexOf(it.id);
   var rev=!!S.rev[it.id], pick=S.picks[it.id];
   var card=h('div',{'class':rev?'rev':''});
-  card.appendChild(h('p',{'class':'q'},it.q));
+  var qh=h('div',{'class':'qhead'});
+  var qw=h('div',{'class':'qw'});
+  if (S.filter==='missed' && missCount(it.id)>0) qw.appendChild(h('div',{'class':'mnote'},'Missed '+missCount(it.id)+'×'));
+  qw.appendChild(h('p',{'class':'q'},it.q));
+  qh.appendChild(qw);
+  var fOn=isFlagged(it.id);
+  var fb2=h('button',{'class':'flagbtn','type':'button','aria-pressed':String(fOn),'aria-label':fOn?'Flagged. Unflag this question (F)':'Flag this question (F)','title':(fOn?'Unflag':'Flag')+' (F)'},FLAG_SVG);
+  fb2.onclick=function(){ toggleFlag(it.id); render(); };
+  qh.appendChild(fb2);
+  card.appendChild(qh);
   if (it.tbl) card.appendChild($(it.tbl));
   var A=attOf(it.id), wrong=A.w, solved=!!A.ok, usedOut=wrong.length>=MAX_ATT, locked=solved||usedOut;
   var triedSel = pick!=null && wrong.indexOf(pick)>=0;
@@ -534,10 +635,18 @@ document.addEventListener('keydown',function(e){
   if (e.metaKey||e.ctrlKey||e.altKey) return;
   if (S.view!=='q') return;
   if (e.key==='ArrowRight'){ step(1); } else if (e.key==='ArrowLeft'){ step(-1); }
+  else if ((e.key==='f' || e.key==='F') && !e.shiftKey && !e.repeat){
+    var t=e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (PANEL || !byId(S.cur)) return;
+    e.preventDefault();
+    toggleFlag(S.cur); render();
+    var nfb=document.querySelector('.flagbtn'); if (t && t.classList && t.classList.contains('flagbtn') && nfb) nfb.focus({preventScroll:true});
+  }
 });
 try { render(); } catch(e) {
   try { localStorage.removeItem(KEY); } catch(e2) {}
-  S = {picks:{}, rev:{}, cur:ITEMS[0].id, filter:'all', view:'q'};
+  S = {picks:{}, rev:{}, att:{}, cur:ITEMS[0].id, filter:'all', view:'q', flags:{}, missed:{}};
   try { render(); } catch(e3) { showFallback('Something went wrong while showing the quiz. Try reloading the page.'); }
 }
 })();
