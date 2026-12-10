@@ -113,7 +113,7 @@ async function run(eng, bt, opts, tag) {
   await p.locator('#m3-add-demand .reset').click();
   check(eng, 'reset puts the demand toggle back to the card\'s own form', (await p.getAttribute('#m3-add-demand [data-form="Q"]', 'aria-pressed')) === 'true' && (await dem()).a1 === '100');
   const fl = await p.evaluate(() => [...document.querySelectorAll('#m1-flip-line .decho')].map(e => e.textContent));
-  check(eng, 'flip-line echoes the signed lines it uses', fl[0] === 'Using P = 400 \u2212 0.25Q (slopes down: a demand line)' && fl[1] === 'Using Q = 300 \u2212 10P (slopes down: a demand line)', fl);
+  check(eng, 'flip-line echoes the signed equations', fl[0] === 'Using P = 400 \u2212 0.25Q' && fl[1] === 'Using Q = 300 \u2212 10P', fl);
   await setIn(p, 'm2-markup-mr', 'mc', '');
   check(eng, 'markup MR: blank MC leaves MR \u2212 MC blank (no advice)', ['', '\u2014'].includes((await val('m2-markup-mr', 'todo')).trim()) && /18,?000/.test(await val('m2-markup-mr', 'mr')), await val('m2-markup-mr', 'todo'));
   await setIn(p, 'm2-linear-demand-best-price', 'mc', '');
@@ -122,10 +122,12 @@ async function run(eng, bt, opts, tag) {
   check(eng, 'two groups: default Scale 1 gives fees $32 / $18, total $500', close(num(await val('m3-two-part-tariff-groups', 'entry1')), 32) && close(num(await val('m3-two-part-tariff-groups', 'entry2')), 18) && close(num(await val('m3-two-part-tariff-groups', 'total')), 500));
   await setIn(p, 'm3-add-demand', 'mc', 140);
   check(eng, 'adding demand: price step at MC 140 skips the kink, $170 / 15 / $450', close(num(await val('m3-add-demand', 'bP')), 170) && close(num(await val('m3-add-demand', 'bQ')), 15) && close(num(await val('m3-add-demand', 'bProfit')), 450));
-  const exv = () => p.evaluate(() => [...document.querySelectorAll('#m4-game-2x2 .ex')].map(e => !!e.getClientRects().length));
-  await p.locator('#m4-game-2x2 .reset').click(); const ex0 = await exv();
-  await setIn(p, 'm4-game-2x2', 'r11', 41); const ex1 = await exv();
-  check(eng, 'example captions show at the example and hide once an input is edited', ex0.length >= 1 && ex0.every(Boolean) && ex1.every(v => !v), { ex0, ex1 });
+  const game = p.locator('#m4-game-2x2');
+  await game.locator('.reset').click();
+  const exampleLoaded = await game.locator('.exb').isVisible();
+  await game.locator('.clear').click();
+  check(eng, 'Clear removes the example badge and the game card has no preset answer caption',
+    exampleLoaded && !(await game.locator('.exb').isVisible()) && (await game.locator('.orow .on').count()) === 0);
   await examTraps(p, check, eng);
   // reset puts the sheet example back, outputs match the sheet again
   await p.evaluate(() => document.querySelectorAll('.reset').forEach(b => b.click()));

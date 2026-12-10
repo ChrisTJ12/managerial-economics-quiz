@@ -79,12 +79,8 @@ def calc_parts():
     bc = _load_build_calc()
     mods, _nav = bc.build_modules()
     intro = ('<div class="intro"><div class="intro-k">Managerial Economics · FEMBA 405 · Final exam Saturday, Dec 12</div>'
-             '<p>Every calculation from your course, grouped by module. Type in the <b>yellow</b> boxes; '
-             'the <b>green</b> boxes calculate. Each one starts with a class example so you can check it, and Reset to example brings it back. '
-             'Phones: use the ± button for negative numbers.</p></div>')
-    footer = ('<footer class="cfoot-page">Covers every calculation type in your course files. '
-              'Numbers update as you type; nothing is saved or sent anywhere.</footer>')
-    body = intro + mods + footer
+             '<p>Use Clear before entering your numbers in the yellow fields.</p></div>')
+    body = intro + mods
     body = _rewrite_ids(body)
     body = re.sub(r'<section class="module mod-(\d)"', r'<section class="module"', body)   # flyer CSS is scoped to .mod-N
 

@@ -65,10 +65,10 @@ async function run(eng, launch, ctxOpts) {
   const gi = ids.indexOf('m4-s9') + 1;
   r = await openLinkFromSearch(p, 'Nash equilibrium', 'm4-game-2x2');
   const g = r.card;
-  const exVis0 = await g.locator('.ex').first().isVisible();
+  const exVis0 = await g.locator('.exb').isVisible();
   for (const [k, v] of Object.entries({ r11: 5, c11: 3, r12: 0, c12: 0, r21: 0, c21: 0, r22: 2, c22: 5 })) await setIn(g, k, v);
-  const cnt = (await out(g, 'count')).trim(), exVis1 = await g.locator('.ex').first().isVisible();
-  check(eng, `s10 "Nash equilibrium" → game card #${gi} → 2×2 game: Opera vs Bowling gives 2 equilibria; example caption hides once edited`, gi >= 1 && gi <= 3 && /^2\b/.test(cnt) && exVis0 && !exVis1, { gi, cnt, exVis0, exVis1 });
+  const cnt = (await out(g, 'count')).trim(), exVis1 = await g.locator('.exb').isVisible();
+  check(eng, `s10 "Nash equilibrium" → game card #${gi} → 2×2 game: Opera vs Bowling gives 2 equilibria; example badge clears after replacing the inputs`, gi >= 1 && gi <= 3 && /^2\b/.test(cnt) && exVis0 && !exVis1, { gi, cnt, exVis0, exVis1 });
   await p.evaluate(() => GuideViews.go('#top')); await sleep(300);
 
   r = await openLinkFromSearch(p, 'MR at current price', 'm2-markup-mr');

@@ -6,6 +6,11 @@ For each future guide update, add a dated entry at the top in the same commit as
 
 ## December 9, 2026
 
+- Widened the desktop card panel from 920px to 1,240px, put supplemental cards into the module grid, and simplified the panel animation. Long titles wrap, keyboard navigation stays inside the open card, and calculator links land below the sticky navigation.
+- Removed preset answer captions, answer-signaling cost-table highlighting, and redundant calculator copy. The example status and course formulas remain available.
+- Fixed Cournot quantities when one firm produces zero, tax incidence and deadweight loss when a tax eliminates trade, and handling of pasted scientific notation and non-finite values.
+- Added an offline release walkthrough that opens all 90 guide cards, checks every internal link, exercises Clear and Reset on all 40 calculators, and verifies the new calculation edge cases.
+
 - Added this changelog for handoffs between maintainers. Verified that the desktop HTML and the repository's published guide file matched byte for byte. This commit changes documentation only.
 - Added the build source and maintainer instructions. [Source and README](https://github.com/ChrisTJ12/managerial-economics-quiz/commit/d128718e7fd8e194c03c216b54ea8d2fb9cf1c21)
 - Removed calculator verdicts and the candidate-quantity rows from the cost table. [Calculator verdicts](https://github.com/ChrisTJ12/managerial-economics-quiz/commit/a39db57e6c0baa830db8264ee5aec9e1c7b1bd15) · [Cost table](https://github.com/ChrisTJ12/managerial-economics-quiz/commit/675c480cd3f783353a58011d03c05fd598e0992d)

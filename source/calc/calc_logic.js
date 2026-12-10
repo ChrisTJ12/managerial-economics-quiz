@@ -41,7 +41,7 @@
     return { mr: mr, todo: blank(v.mc) ? '' : mr - v.mc };
   };
   L['m2-markup-price'] = function (v) {                          // B26
-    return { p: abs(z(v.E)) <= 1 ? 'Needs |E| > 1' : z(v.mc) / (1 - 1 / abs(z(v.E))) };
+    return { p: abs(z(v.E)) <= 1 ? '' : z(v.mc) / (1 - 1 / abs(z(v.E))) };
   };
   L['m2-markup-elasticity'] = function (v) {                     // B31
     return { E: z(v.p) === z(v.mc) ? 0 : z(v.p) / (z(v.p) - z(v.mc)) };
@@ -101,7 +101,7 @@
       var mr = P * (1 - 1 / abs(E));
       o['mr' + k] = mr;
       o['todo' + k] = mr - mc;
-      o['opt' + k] = abs(E) <= 1 ? 'Needs |E| > 1' : mc / (1 - 1 / abs(E));
+      o['opt' + k] = abs(E) <= 1 ? '' : mc / (1 - 1 / abs(E));
     });
     return o;
   };
@@ -176,20 +176,29 @@
 
   /* ---- Additional ------------------------------------------------------- */
   L['m2-breakeven'] = function (v) {                             // Add - Breakeven B17:B18
-    return { qbe: z(v.p) <= z(v.avc) ? 'Never breaks even' : z(v.fc) / (z(v.p) - z(v.avc)),
+    return { qbe: z(v.p) <= z(v.avc) ? '' : z(v.fc) / (z(v.p) - z(v.avc)),
              profit: (z(v.p) - z(v.avc)) * z(v.q) - z(v.fc) };
   };
   L['m4-tax-incidence'] = function (v) {                         // Add - Tax Incidence B21:B29
     var a = z(v.a), b = z(v.b), c = z(v.c), d = z(v.d), t = z(v.t);
-    var Q0 = (a - c) / (b + d), P0 = a - b * Q0, Q1 = max(0, (a - c - t) / (b + d)), Pb = a - b * Q1;
-    var sh = t === 0 ? 0 : (Pb - P0) / t;
-    return { Q0: Q0, P0: P0, Q1: Q1, Pb: Pb, Ps: Pb - t, shB: sh, shS: 1 - sh, rev: t * Q1, dwl: 0.5 * t * (Q0 - Q1) };
+    var slope = b + d;
+    if (slope <= 0) return {};
+    var Q0 = max(0, (a - c) / slope), Q1 = max(0, (a - c - t) / slope);
+    var P0 = Q0 > 0 ? a - b * Q0 : '', Pb = Q1 > 0 ? a - b * Q1 : '';
+    var sh = t !== 0 && Q0 > 0 && Q1 > 0 ? (Pb - P0) / t : '';
+    var surplus = function (q) { return q * (a - c - 0.5 * slope * q); };
+    return { Q0: Q0, P0: P0, Q1: Q1, Pb: Pb, Ps: Q1 > 0 ? Pb - t : '', shB: sh, shS: sh === '' ? '' : 1 - sh, rev: t * Q1, dwl: surplus(Q0) - surplus(Q1) };
   };
   L['m4-cournot'] = function (v) {                               // Add - Cournot B19:B28
     var A = z(v.A), B = z(v.B), m1 = z(v.mc1), m2 = z(v.mc2);
-    var q1 = max(0, (A - 2 * m1 + m2) / (3 * B)), q2 = max(0, (A - 2 * m2 + m1) / (3 * B)), P = A - B * (q1 + q2);
-    return { refl: (A - m1) / (2 * B), q1: q1, q2: q2, P: P, pi1: (P - m1) * q1, pi2: (P - m2) * q2,
-             qm: (A - m1) / (2 * B), pm: (A + m1) / 2, qc: (A - m1) / B, pc: m1 };
+    if (B <= 0) return {};
+    var qm = max(0, (A - m1) / (2 * B));
+    var q1 = max(0, (A - 2 * m1 + m2) / (3 * B)), q2 = max(0, (A - 2 * m2 + m1) / (3 * B));
+    if (q1 === 0) q2 = max(0, (A - m2) / (2 * B));
+    if (q2 === 0) q1 = qm;
+    var P = A - B * (q1 + q2);
+    return { refl: qm, q1: q1, q2: q2, P: P, pi1: (P - m1) * q1, pi2: (P - m2) * q2,
+             qm: qm, pm: A - B * qm, qc: 2 * qm, pc: m1 };
   };
   L['m4-game-2x2'] = function (v) {                              // Add - Game 2x2 B28:B34 (r11,c11 = row/col payoff at row move 1, col move 1 ...)
     var y = function (c) { return c ? 'Yes' : 'No'; };

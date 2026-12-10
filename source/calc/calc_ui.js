@@ -7,13 +7,15 @@
   function parse(s) {                       // '' -> null (blank cell), junk -> NaN
     s = String(s).replace(/[\s,$%]/g, '').replace(/[\u2212\u2013\u2014]/g, '-');
     if (s === '') return null;
-    if (!/^-?(\d+\.?\d*|\.\d+)(e-?\d+)?$/i.test(s)) return NaN;
-    return parseFloat(s);
+    if (!/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(s)) return NaN;
+    var value = Number(s);
+    return Number.isFinite(value) ? value : NaN;
   }
   function group(str) { return str.replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   function numStr(x, dp) {                  // up to dp decimals, trailing zeros trimmed, thousands separators
+    if (Math.abs(x) >= 1e21) return (x < 0 ? MINUS : '') + Math.abs(x).toExponential(dp);
     var r = Math.round(x * Math.pow(10, dp)) / Math.pow(10, dp);
-    var neg = r < 0 || (r === 0 && x < 0 && false);
+    var neg = r < 0;
     var s = Math.abs(r).toFixed(dp);
     if (dp > 0) s = s.replace(/\.?0+$/, '');
     var p = s.split('.');
@@ -25,12 +27,13 @@
     if (typeof v === 'boolean') return v ? 'Yes' : 'No';
     if (!isFinite(v)) return '\u2014';
     if (f === 'usd') {
+      if (Math.abs(v) >= 1e21) return (v < 0 ? MINUS : '') + '$' + numStr(Math.abs(v), 6);
       var whole = Math.abs(v - Math.round(v)) < 1e-7;
       var s = numStr(whole ? Math.round(v) : v, whole ? 0 : 2);
       if (!whole) { var q = s.split('.'); s = q[0] + '.' + ((q[1] || '') + '00').slice(0, 2); }
       return (s.charAt(0) === MINUS ? MINUS + '$' + s.slice(1) : '$' + s);
     }
-    if (f === 'pct') return numStr(v * 100, dp == null ? 2 : dp) + '%';
+    if (f === 'pct') return Number.isFinite(v * 100) ? numStr(v * 100, dp == null ? 2 : dp) + '%' : '\u2014';
     if (f === 'int') return numStr(v, 0);
     return numStr(v, dp == null ? 3 : dp);
   }
@@ -81,7 +84,7 @@
     card.querySelectorAll('.decho[data-line]').forEach(function (el) {
       var p = el.getAttribute('data-line').split(':'), c = vals[p[0]], d = vals[p[1]];
       el.textContent = (typeof c === 'number' && typeof d === 'number' && !isNaN(c) && !isNaN(d))
-        ? 'Using ' + lineText(p[2], p[3], c, d) + (d < 0 ? ' (slopes down: a demand line)' : (d > 0 ? ' (slopes up: a supply line)' : '')) : '';
+        ? 'Using ' + lineText(p[2], p[3], c, d) : '';
     });
   }
   function setForm(card, f) {
@@ -102,13 +105,14 @@
     var fn = L[card.id];
     if (!fn) return;
     var c = collect(card), out = c.bad ? null : fn(c.vals);
-    var nums = [].filter.call(card.querySelectorAll('[data-in]'), function (el) { return !el.hasAttribute('data-text'); });
-    if (nums.length && nums.every(function (el) { return el.value.trim() === ''; })) out = null;
+    var nums = card.querySelectorAll('[data-in]:not([data-text]):not([data-keep])');
+    if (nums.length && [].every.call(nums, function (el) { return el.value.trim() === ''; })) out = null;
     card.classList.toggle('edited', [].some.call(card.querySelectorAll('[data-in]'), function (el) { return el.value !== el.getAttribute('data-default'); }));
     example(card);
     echo(card, c.vals);
     card.querySelectorAll('[data-out]').forEach(function (el) {
       var k = el.getAttribute('data-out'), v = out ? out[k] : '';
+      if (typeof v === 'number' && !Number.isFinite(v)) v = '';
       el.textContent = format(v, el.getAttribute('data-fmt') || 'num', el.hasAttribute('data-dp') ? +el.getAttribute('data-dp') : undefined);
       if (v === undefined || v === null) el.removeAttribute('data-raw'); else el.setAttribute('data-raw', String(v));
     });
@@ -116,7 +120,6 @@
       var v = out ? out[el.getAttribute('data-vis')] : '';
       el.hidden = (v === '' || v == null);
     });
-    if (out) post(card, out);
   }
 
   function atExample(el) {
@@ -133,18 +136,6 @@
       var stale = w.getAttribute('data-stale-example').split(' ').some(function (k) { return atExample(get(k)); });
       w.hidden = !(edited && stale);
     });
-  }
-
-  function post(card, o) {
-    var el;
-    if (card.id === 'm4-game-2x2') {
-    }
-    if (card.id === 'm4-cost-table') {
-      card.querySelectorAll('tr[data-row]').forEach(function (tr) { tr.classList.toggle('pick', +tr.getAttribute('data-row') === o.q && o.q > 0); });
-    }
-    if (card.id === 'm3-segment-pricing-linear') {
-      el = card.querySelector('.caution'); if (el) el.hidden = !o.warn;
-    }
   }
 
   function bind(card) {
@@ -178,7 +169,9 @@
   }
 
   function flash() {
-    var id = decodeURIComponent((location.hash || '').slice(1)), el = id && document.getElementById(id);
+    var id = (location.hash || '').slice(1);
+    try { id = decodeURIComponent(id); } catch (err) { return; }
+    var el = id && document.getElementById(id);
     if (!el) return;
     var c = el.classList.contains('ccard') ? el : el.querySelector('.ccard');
     if (c) { c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); }

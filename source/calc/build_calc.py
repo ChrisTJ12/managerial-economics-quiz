@@ -127,13 +127,12 @@ class Card:
         pm = '<button type="button" class="pm" aria-label="Flip sign: %s" title="Flip sign">\u00b1</button>' % E(aria) if signed else ''
         return '<div class="fi%s"><input %s>%s%s</div>' % (' txt' if text else '', attrs, s, pm)
 
-    def out(self, k, label, f='num', note=None, step=False, key=False, dp=None, warn=False, vis=False):
+    def out(self, k, label, f='num', step=False, key=False, dp=None, warn=False, vis=False):
         self.outputs.append(k)
         cls = 'orow' + (' step' if step else '') + (' key' if key else '') + (' warn' if warn else '')
         d = ' data-dp="%d"' % dp if dp is not None else ''
-        n = '<span class="on%s">%s</span>' % (' ex' if note and EXAMPLE_NOTE.match(note) else '', E(note)) if note else ''
         v = ' data-vis="%s" hidden' % k if vis else ''
-        return '<div class="%s"%s><span class="ol">%s</span><span class="ov" data-out="%s" data-fmt="%s"%s aria-live="polite">\u2014</span>%s</div>' % (cls, v, E(label), k, f, d, n)
+        return '<div class="%s"%s><span class="ol">%s</span><span class="ov" data-out="%s" data-fmt="%s"%s aria-live="polite">\u2014</span></div>' % (cls, v, E(label), k, f, d)
 
     def dform(self):
         alt = 'P' if self.demand == 'Q' else 'Q'
@@ -150,7 +149,6 @@ class Card:
         return '<div class="orow"><span class="ol">%s</span><span class="ov" data-out="%s" data-fmt="%s"%s aria-live="polite">\u2014</span></div>' % (E(label), k, f, d)
 
 
-EXAMPLE_NOTE = re.compile(r'(PS\d|Class answer|Practice|BMW|Q\d|At \$|Reaction function|Opera vs|Search engines|\$?\d)')
 FORM_TEXT = {'Q': 'Q = a \u2212 bP', 'P': 'P = a \u2212 bQ'}
 ALT_LABEL = {'Q': {'i': 'a (price when Q = 0)', 's': 'b (drop in P per extra unit)'},
              'P': {'i': 'a (quantity when P = 0)', 's': 'b (drop in Q per $1)'}}
@@ -182,8 +180,7 @@ def render(card, forwhat, formulas, body, guide, extra_foot=''):
     links = ''.join('<a href="guide.html#%s">%s</a>' % (gid, E(lbl)) for gid, lbl in guide)
     letter = '<span class="letter">%s</span>' % card.letter if card.letter else ''
     native = ' data-native="%s"' % card.demand if card.demand else ''
-    short = card.clear.split(' (')[0]
-    tools = ('<span class="exb">Example loaded \u2014 click %s for exam numbers</span><button type="button" class="clear">%s</button>' % (E(short), E(card.clear)))
+    tools = '<span class="exb">Example loaded</span><button type="button" class="clear">%s</button>' % E(card.clear)
     return ('<article class="ccard%s" id="%s" data-card="%s" aria-label="%s"%s>'
             '<h4>%s%s</h4><div class="crs"><span>Course: %s \u00b7 %s</span>%s</div><p class="for">%s</p>%s%s'
             '<div class="cfoot"><button type="button" class="reset">Reset to example</button>'
@@ -212,7 +209,7 @@ c = Card('m2-elasticity-percent', 'Percent version', 'A')
 body = ins(c.fld('op', 'Old price', 38, pre='$'), c.fld('np', 'New price', 19.95, pre='$'),
            c.fld('oq', 'Old quantity', 1), c.fld('nq', 'New quantity', 10))
 body += sec('Steps') + outs(c.out('pP', '% change in price', 'pct', step=True), c.out('pQ', '% change in quantity', 'pct', step=True))
-body += outs(c.out('E', 'Elasticity E', 'num', 'Class answer: about \u221218.9 (Pursecase, $38 to $19.95, 10x the sales)', key=True),
+body += outs(c.out('E', 'Elasticity E', 'num', key=True),
              c.out('Ea', 'Arc (midpoint) elasticity', 'num'))
 g = [G_E1, G_E3]
 CARDS.append(('m2', 'm2-elasticity', c, render(c, 'How much quantity responds to a change in price, from an old and a new price and quantity.',
@@ -222,7 +219,7 @@ reg('m2', 'm2-elasticity', c, g, 'Main - Elasticity')
 c = Card('m2-elasticity-point', 'Point version', 'B')
 body = ins(c.fld('slope', 'Slope dQ/dP (price coefficient)', -127358.26, signed=True, hint='The b in Q = a + bP, with its minus sign'),
            c.fld('p', 'Price', 7.2, pre='$'), c.fld('q', 'Quantity at that price', 306797))
-body += outs(c.out('E', 'Elasticity E', 'num', 'PS2 answer: about \u22122.99 (Pie Hard regression)', key=True))
+body += outs(c.out('E', 'Elasticity E', 'num', key=True))
 g = [G_E5, G_E11]
 CARDS.append(('m2', 'm2-elasticity', c, render(c, 'Elasticity when you have a demand equation or a regression slope.',
     ['E = ⟦ΔQ;;ΔP⟧ × ⟦P;;Q⟧'], body, g), 'Main - Elasticity'))
@@ -230,7 +227,7 @@ reg('m2', 'm2-elasticity', c, g, 'Main - Elasticity')
 
 c = Card('m2-elasticity-income', 'Income elasticity', 'C')
 body = ins(c.fld('pI', '% change in income', 5, pct=True, signed=True), c.fld('pQ', '% change in quantity', -2, pct=True, signed=True))
-body += outs(c.out('E', 'Income elasticity', 'num', 'Practice answer: \u22120.4, an inferior good (ramen, practice exam Q14)', key=True))
+body += outs(c.out('E', 'Income elasticity', 'num', key=True))
 g = [G_E2]
 CARDS.append(('m2', 'm2-elasticity', c, render(c, 'How quantity responds to a change in income.',
     [('E_{income} = ⟦%ΔQ;;%ΔIncome⟧', 'Negative = inferior good, positive = normal good.')], body, g), 'Main - Elasticity'))
@@ -239,8 +236,8 @@ reg('m2', 'm2-elasticity', c, g, 'Main - Elasticity')
 c = Card('m2-elasticity-predict', 'Predict quantity and revenue', 'D')
 body = ins(c.fld('E', 'Elasticity E', -1.5, signed=True), c.fld('pP', 'Planned % change in price', 10, pct=True, signed=True),
            c.fld('p0', 'Starting price (optional)', 45, pre='$'), c.fld('q0', 'Starting quantity (optional)', 1200))
-body += outs(c.out('pQ', 'Predicted % change in quantity', 'pct', 'PS1 answer: \u221215% (E = \u22121.5, raise price 10%)', key=True),
-             c.out('pR', 'Predicted % change in revenue', 'pct', 'Revenue falls when demand is elastic and you raise price', key=True),
+body += outs(c.out('pQ', 'Predicted % change in quantity', 'pct', key=True),
+             c.out('pR', 'Predicted % change in revenue', 'pct', key=True),
              c.out('q1', 'New quantity', 'num'), c.out('r0', 'Revenue before', 'usd'), c.out('r1', 'Revenue after', 'usd'))
 g = [G_E3, G_E6, ('m1-n2', 'M1 Revenue when the price changes')]
 CARDS.append(('m2', 'm2-elasticity', c, render(c, 'Use a known elasticity to predict what a price change does to quantity and revenue.',
@@ -252,7 +249,7 @@ G_M8 = ('m2-s8', '§8 Marginal revenue and price'); G_M9 = ('m2-s9', '§9 Profit
 G_M10 = ('m2-s10', '§10 Markup rule (Ramsey pricing)'); G_M19 = ('m3-s19', 'M3 §19 Economies of scale (iPhone, E = 1.83)')
 c = Card('m2-markup-mr', 'MR at the current price', 'A')
 body = ins(c.fld('p', 'Current price', 36000, pre='$'), c.fld('E', 'Elasticity E', -2, signed=True), c.fld('mc', 'Marginal cost', 20000, pre='$'))
-body += outs(c.out('mr', 'Marginal revenue', 'usd', 'BMW US: $18,000', key=True), c.out('todo', 'MR − MC', 'usd', key=True))
+body += outs(c.out('mr', 'Marginal revenue', 'usd', key=True), c.out('todo', 'MR − MC', 'usd', key=True))
 g = [G_M8, G_M9]
 CARDS.append(('m2', 'm2-markup', c, render(c, 'Marginal revenue at the current price, and which way to move the price.',
     ['MR = P × (1 \u2212 ⟦1;;|E|⟧)', 'MR > MC \u2192 sell more, lower the price.   MR < MC \u2192 sell less, raise the price.'], body, g), 'Main - MR and Markup'))
@@ -260,7 +257,7 @@ reg('m2', 'm2-markup', c, g, 'Main - MR and Markup')
 
 c = Card('m2-markup-price', 'Optimal price from MC and elasticity', 'B')
 body = ins(c.fld('mc', 'Marginal cost', 20000, pre='$'), c.fld('E', 'Elasticity E', -2, signed=True))
-body += outs(c.out('p', 'Optimal price', 'usd', 'BMW US: $40,000. Germany (E = \u22123): $30,000', key=True))
+body += outs(c.out('p', 'Optimal price', 'usd', key=True))
 g = [G_M10, G_M9, ('m2-n4', 'Constant-elasticity demand')]
 CARDS.append(('m2', 'm2-markup', c, render(c, 'The profit-maximizing price when you know MC and elasticity.',
     ['MR = MC   \u2192   P = ⟦MC;;1 \u2212 ⟦1;;|E|⟧⟧   (only works when |E| > 1)'], body, g), 'Main - MR and Markup'))
@@ -268,7 +265,7 @@ reg('m2', 'm2-markup', c, g, 'Main - MR and Markup')
 
 c = Card('m2-markup-elasticity', 'Elasticity implied by price and MC', 'C')
 body = ins(c.fld('p', 'Price', 1100, pre='$'), c.fld('mc', 'Marginal cost (or marginal revenue)', 500, pre='$'))
-body += outs(c.out('E', '|E| the firm faces', 'num', 'Class answer: 1.83 (iPhone)', key=True))
+body += outs(c.out('E', '|E| the firm faces', 'num', key=True))
 g = [G_M10, G_M19]
 CARDS.append(('m2', 'm2-markup', c, render(c, 'The elasticity a firm must be facing if its price and marginal cost are both profit-maximizing.',
     ['|E| = ⟦P;;P \u2212 MC⟧'], body, g), 'Main - MR and Markup'))
@@ -281,10 +278,10 @@ c = Card('m2-linear-demand-best-price', 'Best price and quantity', 'A', wide=Fal
 body = c.dform() + ins(c.fld('a', 'a (quantity when price is 0)', 2000000, dem='i'), c.fld('b', 'b (drop in Q per $1 of price)', 20000, dem='s'),
            c.fld('mc', 'Marginal cost', 5, pre='$'), c.fld('fc', 'Fixed cost', 40000000, pre='$')) + c.echo(('', 'a', 'b'))
 body += sec('Steps') + outs(c.out('choke', 'Choke price a/b (price where Q = 0)', 'usd', step=True))
-body += outs(c.out('Q', 'Optimal quantity Q*', 'int', 'PS2 answer: 950,000 (pharma, US market)', key=True),
-             c.out('P', 'Optimal price P*', 'usd', 'PS2 answer: $52.50', key=True),
+body += outs(c.out('Q', 'Optimal quantity Q*', 'int', key=True),
+             c.out('P', 'Optimal price P*', 'usd', key=True),
              c.out('profit', 'Profit', 'usd'), c.out('cs', 'Consumer surplus', 'usd'),
-             c.out('E', 'Elasticity at P*', 'num', 'Always elastic (|E| > 1) at the optimum when MC > 0'))
+             c.out('E', 'Elasticity at P*', 'num'))
 body += sec('Check a given price on the same demand', 'm2-linear-demand-check-price')
 body += ins(c.fld('pg', 'Price you\u2019re given', 60, pre='$'))
 body += outs(c.out('qg', 'Quantity at that price', 'int', step=True), c.out('Eg', 'Elasticity at that price', 'num', step=True),
@@ -299,7 +296,7 @@ reg('m2', 'm2-linear-demand', c, g, 'Main - Linear Demand')
 c = Card('m2-linear-demand-tr-tc', 'From TR and TC equations', 'C')
 body = ins(c.fld('c1', 'c\u2081 (number in front of Q in TR)', 50), c.fld('c2', 'c\u2082 (number in front of Q\u00b2 in TR)', 0.5),
            c.fld('fc', 'FC (constant in TC)', 100, pre='$'), c.fld('d1', 'd\u2081 (number in front of Q in TC)', 0), c.fld('d2', 'd\u2082 (number in front of Q\u00b2 in TC)', 2))
-body += outs(c.out('c2note', 'Sign of c\u2082', 'text', warn=True, vis=True), c.out('Q', 'Profit-maximizing Q', 'num', 'Practice answer: Q = 10 (practice exam Q5)', key=True), c.out('P', 'Price at that Q', 'usd'), c.out('profit', 'Profit at that Q', 'usd'))
+body += outs(c.out('c2note', 'Sign of c\u2082', 'text', warn=True, vis=True), c.out('Q', 'Profit-maximizing Q', 'num', key=True), c.out('P', 'Price at that Q', 'usd'), c.out('profit', 'Profit at that Q', 'usd'))
 g = [G_L7, G_M9, ('m3-s16', 'M3 §16 Dictionary of costs')]
 CARDS.append(('m2', 'm2-linear-demand', c, render(c, 'When you\u2019re given total revenue and total cost equations instead: MR = dTR/dQ, MC = dTC/dQ, set them equal.',
     ['TR = c_{1}Q \u2212 c_{2}Q^{2}     TC = FC + d_{1}Q + d_{2}Q^{2}', 'MR = c_{1} \u2212 2c_{2}Q     MC = d_{1} + 2d_{2}Q',
@@ -323,8 +320,8 @@ body += '<div class="rowbtn"><button type="button" class="addrow">+ Add a variab
 body += ('<div class="caution" data-stale-edited="int b1" data-stale-example="b2 b3 b4 b5 b6 b7 b8" role="alert" hidden><b>Rows 2\u20138 still hold the class example.</b> '
          'They change the prediction. For a price-only regression, click Start blank (top of this card) or clear those rows.</div>')
 body += ins(c.fld('mc', 'Marginal cost (optional)', '', pre='$', hint='Leave blank to skip the MR vs MC comparison'))
-body += outs(c.out('Q', 'Predicted quantity', 'num', 'PS2 answer: about 306,797 (the sheet computes 306,777.73)', dp=2, key=True),
-             c.out('E', 'Elasticity at this price', 'num', 'PS2 answer: about \u22122.99', key=True),
+body += outs(c.out('Q', 'Predicted quantity', 'num', dp=2, key=True),
+             c.out('E', 'Elasticity at this price', 'num', key=True),
              c.out('mr', 'Marginal revenue', 'usd'), c.out('todo', 'MR − MC', 'usd', key=True))
 g = [G_E11, ('m2-s12', '§12 Reading regression output'), G_E5]
 CARDS.append(('m2', 'm2-regression', c, render(c, 'Predict quantity from regression output, then decide on price.',
@@ -336,7 +333,7 @@ reg('m2', 'm2-regression', c, g, 'Main - Regression Demand')
 c = Card('m2-breakeven', 'Breakeven quantity')
 body = ins(c.fld('fc', 'Fixed cost ($ millions)', 6000, hint='Boeing 797: $6 billion = 6,000 ($ millions)'), c.fld('p', 'Price per unit', 140),
            c.fld('avc', 'Average variable cost per unit', 100), c.fld('q', 'Expected quantity (optional)', 110))
-body += outs(c.out('qbe', 'Breakeven quantity', 'num', 'PS1 answer: 150 planes', key=True), c.out('profit', 'Profit at expected quantity', 'num', 'PS1 answer: \u22121,600 ($ \u22121.6 billion)', key=True))
+body += outs(c.out('qbe', 'Breakeven quantity', 'num', key=True), c.out('profit', 'Profit at expected quantity', 'num', key=True))
 g = [('m2-n1', 'Break-even quantity')]
 CARDS.append(('m2', 'm2-breakeven', c, render(c, 'How many units you need to sell to cover fixed costs. Keep all money in the same units.',
     ['Breakeven: TR = TC   \u2192   Q = ⟦FC;;P \u2212 AVC⟧', 'Profit at a quantity = (P \u2212 AVC) × Q \u2212 FC'], body, g), 'Add - Breakeven'))
@@ -355,15 +352,13 @@ body += sec('Per market') + '<div class="mxo">' + c.mxout('choke1', 'Market 1 ch
     c.mxout('P1', 'Market 1 segment price', 'usd') + c.mxout('P2', 'Market 2 segment price', 'usd') + \
     c.mxout('Q1', 'Market 1 segment quantity', 'int') + c.mxout('Q2', 'Market 2 segment quantity', 'int') + \
     c.mxout('vp1', 'Market 1 variable profit', 'usd') + c.mxout('vp2', 'Market 2 variable profit', 'usd') + '</div>'
-body += '<div class="fhint ex">PS2 check: US $52.50, Brazil $35.83.</div>'
 body += sec('Totals and the uniform-price comparison')
 body += ins(c.fld('fc', 'Total fixed cost', 41000000, pre='$'), c.fld('mon', 'Cost to block arbitrage (monitoring)', 1500000, pre='$'))
-body += outs(c.out('gap', 'Price gap between markets', 'usd', 'Parallel imports happen if this gap beats the cost of moving the product', step=True),
+body += outs(c.out('gap', 'Price gap between markets', 'usd', step=True),
              c.out('seg', 'Segment pricing profit (after monitoring)', 'usd', key=True),
-             c.out('Pu', 'Uniform price', 'usd', 'PS2 answer: about $50.33', key=True),
+             c.out('Pu', 'Uniform price', 'usd', key=True),
              c.out('Qu', 'Uniform total quantity', 'int', step=True),
              c.out('uni', 'Uniform pricing profit', 'usd', key=True))
-body += '<div class="caution" hidden>Heads up: at the uniform price one market no longer buys (its choke price is at or below it). The uniform price shown comes from the market that still buys, so the usual add-the-demands formula was not used.</div>'
 g = [G_S3, G_S5, G_S6, G_Sn]
 CARDS.append(('m3', 'm3-segment-pricing', c, render(c, 'Different prices for different markets, compared with one uniform price. Write each market\u2019s demand as Q = a \u2212 bP and use the same MC in both.',
     ['Each market: MR = MC   \u2192   P = ⟦⟦a;;b⟧ + MC;;2⟧     Q = ⟦a \u2212 b × MC;;2⟧',
@@ -379,7 +374,6 @@ mx += c.fld('E1', 'Elasticity E', -2, signed=True) + c.fld('E2', 'Elasticity E',
 body = mx + '<div class="mxo">' + c.mxout('mr1', 'Market 1 MR at current price', 'usd') + c.mxout('mr2', 'Market 2 MR at current price', 'usd') + \
     c.mxout('todo1', 'Market 1: MR − MC', 'usd') + c.mxout('todo2', 'Market 2: MR − MC', 'usd') + \
     c.mxout('opt1', 'Market 1 optimal price', 'usd') + c.mxout('opt2', 'Market 2 optimal price', 'usd') + '</div>'
-body += '<div class="fhint ex">BMW check: MR is $18,000 in the US and $24,000 in Germany. Optimal price: US $40,000, Germany $30,000.</div>'
 g = [G_S3, G_M10]
 CARDS.append(('m3', 'm3-segment-pricing', c, render(c, 'The BMW version: you know each market\u2019s elasticity instead of its demand curve. The more elastic market gets the lower price.',
     ['MR = P × (1 \u2212 ⟦1;;|E|⟧)     P = ⟦MC;;1 \u2212 ⟦1;;|E|⟧⟧',
@@ -400,7 +394,7 @@ body += '<div class="mxo">' + c.mxout('fee1', 'Group 1 usage fee (= MC)', 'usd')
     c.mxout('use1', 'Group 1 usage per customer', 'num') + c.mxout('use2', 'Group 2 usage per customer', 'num') + \
     c.mxout('entry1', 'Group 1 entry fee per customer', 'usd') + c.mxout('entry2', 'Group 2 entry fee per customer', 'usd') + \
     c.mxout('gp1', 'Group 1 profit', 'usd') + c.mxout('gp2', 'Group 2 profit', 'usd') + '</div>'
-body += outs(c.out('total', 'Total profit', 'usd', 'PS2 answer: fees 32 and 18, total 500 (\u00d7 10,000 = $5,000,000 per month)', key=True))
+body += outs(c.out('total', 'Total profit', 'usd', key=True))
 g = [G_T8, G_T9, G_T7]
 CARDS.append(('m3', 'm3-two-part-tariff', c, render(c, 'Entry fee plus a per-unit fee (PS2 Super Computer, businesses vs academics). Write each group\u2019s demand per customer as Q = a \u2212 bP.',
     ['Usage fee = MC.   Each customer then uses Q = a \u2212 b × MC.',
@@ -420,13 +414,13 @@ for n in range(1, 21):
              % (hid, n, c.cellin('t%d' % n, d, aria='Total WTP for %d units' % n), n, n, n))
 body += ('<div class="tblwrap"><table class="rt"><colgroup><col style="width:14%%"><col style="width:22%%"><col style="width:20%%"><col style="width:22%%"><col style="width:22%%"></colgroup><thead><tr><th>Units</th><th>Total WTP</th><th>Marginal WTP</th><th>Profit at that price</th><th>Total WTP \u2212 MC×units</th></tr></thead><tbody>%s</tbody></table></div>' % rows)
 body += '<div class="rowbtn"><button type="button" class="addrow">+ Add a row</button></div>'
-body += sec('Simple price (pay per unit)') + outs(c.out('price', 'Best simple price', 'usd', 'Practice answer: $13', key=True), c.out('units', 'Units sold at that price', 'int', step=True),
-             c.out('profit', 'Profit at best simple price', 'usd', 'Practice answer: $91', key=True))
+body += sec('Simple price (pay per unit)') + outs(c.out('price', 'Best simple price', 'usd', key=True), c.out('units', 'Units sold at that price', 'int', step=True),
+             c.out('profit', 'Profit at best simple price', 'usd', key=True))
 body += sec('Flat fee (usage price $0)') + outs(c.out('nsat', 'Units used (until marginal WTP hits 0)', 'int', step=True),
-             c.out('flatMax', 'Highest flat fee the customer accepts', 'usd', '$169: the customer watches all 14 movies (the 14th is worth $0)'),
+             c.out('flatMax', 'Highest flat fee the customer accepts', 'usd'),
              c.out('flatBest', 'Profit at that highest fee', 'usd', step=True),
-             c.out('flatProfit', 'Profit with the flat fee asked about', 'usd', 'Fee \u2212 MC \u00d7 units used, or $0 if the fee is above total WTP'),
-             c.out('extra', 'Extra profit vs best simple price', 'usd', 'Practice answer: $34', key=True))
+             c.out('flatProfit', 'Profit with the flat fee asked about', 'usd'),
+             c.out('extra', 'Extra profit vs best simple price', 'usd', key=True))
 body += sec('Two-part tariff (usage price = MC)') + outs(c.out('tptUnits', 'Units used', 'int', step=True),
              c.out('tptFee', 'Entry fee (total WTP \u2212 MC \u00d7 units)', 'usd'), c.out('tptProfit', 'Two-part tariff profit', 'usd', key=True))
 g = [G_Tn, G_T7, ('m1-s5', 'M1 §5 Willingness to pay')]
@@ -455,13 +449,13 @@ body += '<div class="rowbtn"><button type="button" class="addrow">+ Add a row</b
 rows = ''
 for n in range(1, 21):
     cells = ''.join('<td data-out="%s%d" data-fmt="usd" data-dp="2">\u2014</td>' % (k, n) for k in ['used', 'mc', 'avc', 'atc', 'pr'])
-    rows += '<tr data-row="%d" data-vis="used%d" hidden><td>%d</td>%s</tr>' % (n, n, n, cells)
+    rows += '<tr data-vis="used%d" hidden><td>%d</td>%s</tr>' % (n, n, cells)
     c.outputs += ['%s%d' % (k, n) for k in ['used', 'mc', 'avc', 'atc', 'pr']]
 body += sec('Steps: the table the sheet builds from your numbers')
 body += '<div class="tblwrap"><table class="rt res"><colgroup><col style="width:9%%"><col style="width:17%%"><col style="width:16%%"><col style="width:16%%"><col style="width:16%%"><col style="width:26%%"></colgroup><thead><tr><th>Q</th><th>TC used</th><th>MC</th><th>AVC</th><th>ATC</th><th>Profit at this Q</th></tr></thead><tbody>%s</tbody></table></div>' % rows
-body += sec('Answers') + outs(c.out('fcu', 'Fixed cost used', 'usd', step=True), c.out('q', 'Largest Q where MC \u2264 price', 'int', key=True), c.out('avc', 'AVC at that Q', 'usd', step=True), c.out('atc', 'ATC at that Q', 'usd', step=True),
+body += sec('Results') + outs(c.out('fcu', 'Fixed cost used', 'usd', step=True), c.out('q', 'Largest Q where MC \u2264 price', 'int', key=True), c.out('avc', 'AVC at that Q', 'usd', step=True), c.out('atc', 'ATC at that Q', 'usd', step=True),
     c.out('shut', 'Profit if it produces 0 (\u2212FC)', 'usd', key=True),
-    c.out('be', 'Breakeven price (minimum ATC)', 'usd', 'Long-run competitive price'), c.out('sd', 'Shutdown price (minimum AVC)', 'usd'))
+    c.out('be', 'Breakeven price (minimum ATC)', 'usd'), c.out('sd', 'Shutdown price (minimum AVC)', 'usd'))
 g = [G_C3, G_C4, G_C16, G_C17, ('m4-s2', '§2 Price taker vs. price searcher')]
 CARDS.append(('m4', 'm4-cost-table', c, render(c, 'Price-taker questions with a table of costs.',
     ['TC = FC + VC     AFC = ⟦FC;;Q⟧     AVC = ⟦VC;;Q⟧     ATC = ⟦TC;;Q⟧ = AFC + AVC     MC = TC(Q) \u2212 TC(Q \u2212 1)',
@@ -475,15 +469,16 @@ G_X12 = ('m4-s12', '§12 Taxes: who bears them'); G_X13 = ('m4-s13', '§13 Incid
 c = Card('m4-tax-incidence', 'Per-unit tax: incidence and deadweight loss', demand='P')
 body = c.dform() + ins(c.fld('a', 'Demand intercept a', 200, hint='PS3 teddy bears: P = 200 \u2212 0.2Q', dem='i'), c.fld('b', 'Demand slope b', 0.2, dem='s'),
            c.fld('c', 'Supply intercept c', 100, hint='Supply: P = 100 + 0.3Q'), c.fld('d', 'Supply slope d', 0.3), c.fld('t', 'Tax per unit', 20, pre='$')) + c.echo(('Demand', 'a', 'b'))
-body += sec('Steps') + outs(c.out('Q0', 'Quantity before tax', 'num', 'PS3: 200', step=True), c.out('P0', 'Price before tax', 'usd', 'PS3: $160', step=True))
-body += outs(c.out('Q1', 'Quantity after tax', 'num', 'PS3: 160', key=True), c.out('Pb', 'Price buyers pay', 'usd', 'PS3: $168', key=True), c.out('Ps', 'Price sellers keep', 'usd', 'PS3: $148', key=True),
-             c.out('shB', 'Share of tax paid by buyers', 'pct', 'PS3: 40%', key=True), c.out('shS', 'Share of tax paid by sellers', 'pct'),
+body += sec('Steps') + outs(c.out('Q0', 'Quantity before tax', 'num', step=True), c.out('P0', 'Price before tax', 'usd', step=True))
+body += outs(c.out('Q1', 'Quantity after tax', 'num', key=True), c.out('Pb', 'Price buyers pay', 'usd', key=True), c.out('Ps', 'Price sellers keep', 'usd', key=True),
+             c.out('shB', 'Share of tax paid by buyers', 'pct', key=True), c.out('shS', 'Share of tax paid by sellers', 'pct'),
              c.out('rev', 'Government tax revenue', 'usd'), c.out('dwl', 'Deadweight loss', 'usd'))
 g = [G_X12, G_X13, G_X7, G_X9, ('m4-n3', 'Tariffs as taxes')]
 CARDS.append(('m4', 'm4-tax-incidence', c, render(c, 'Who pays a tax and what it costs the market. Write demand and supply with P on the left, and type b and d as positive numbers.',
     ['Demand: P = a \u2212 b × Q     Supply: P = c + d × Q', 'No tax: Q_{0} = ⟦a \u2212 c;;b + d⟧     P_{0} = a \u2212 b × Q_{0}',
-     'Tax t per unit: Q_{1} = ⟦a \u2212 c \u2212 t;;b + d⟧.   Buyers pay P_{b} = a \u2212 b × Q_{1}.   Sellers keep P_{s} = P_{b} \u2212 t',
-     'Buyers\u2019 share = ⟦P_{b} \u2212 P_{0};;t⟧     Tax revenue = t × Q_{1}     Deadweight loss = ½ × t × (Q_{0} \u2212 Q_{1})',
+     'Tax t per unit: Q_{1} = max(0, ⟦a \u2212 c \u2212 t;;b + d⟧). With trade, P_{b} = a \u2212 b × Q_{1} and P_{s} = P_{b} \u2212 t.',
+     'Buyers\u2019 share = ⟦P_{b} \u2212 P_{0};;t⟧. Tax revenue = t × Q_{1}. With trade before and after tax, DWL = ½ × t × (Q_{0} \u2212 Q_{1}).',
+     'If the tax eliminates trade, deadweight loss equals the surplus before tax.',
      'It doesn\u2019t matter who sends the check. The burden falls more on the less elastic side.'], body, g), 'Add - Tax Incidence'))
 reg('m4', 'm4-tax-incidence', c, g, 'Add - Tax Incidence')
 
@@ -492,16 +487,17 @@ c = Card('m4-cournot', 'Cournot duopoly (and monopoly, competition, Bertrand)', 
 body = c.dform() + ins(c.fld('A', 'A (price when Q = 0)', 100, hint='Airbus vs Boeing: P = 100 \u2212 Q', dem='i'), c.fld('B', 'B (slope)', 1, dem='s'),
            c.fld('mc1', 'MC of firm 1', 10, pre='$'), c.fld('mc2', 'MC of firm 2', 10, pre='$')) + c.echo(('', 'A', 'B'))
 body += sec('Cournot (two firms choose quantities at the same time)')
-body += outs(c.out('refl', 'Firm 1 reaction: intercept', 'num', 'Reaction function: q\u2081 = 45 \u2212 0.5 × q\u2082', step=True),
-             c.out('q1', 'Cournot q\u2081', 'num', 'Class answer: 30', key=True), c.out('q2', 'Cournot q\u2082', 'num', key=True),
-             c.out('P', 'Cournot price', 'usd', 'Class answer: $40', key=True), c.out('pi1', 'Firm 1 profit', 'usd', 'Class answer: 900'), c.out('pi2', 'Firm 2 profit', 'usd'))
+body += outs(c.out('refl', 'Firm 1 reaction: intercept', 'num', step=True),
+             c.out('q1', 'Cournot q\u2081', 'num', key=True), c.out('q2', 'Cournot q\u2082', 'num', key=True),
+             c.out('P', 'Cournot price', 'usd', key=True), c.out('pi1', 'Firm 1 profit', 'usd'), c.out('pi2', 'Firm 2 profit', 'usd'))
 body += sec('Monopoly, and perfect competition or Bertrand (uses firm 1\u2019s MC)')
-body += outs(c.out('qm', 'Monopoly quantity', 'num', '45'), c.out('pm', 'Monopoly price', 'usd', '$55'),
-             c.out('qc', 'Competition / Bertrand quantity', 'num', '90'), c.out('pc', 'Competition / Bertrand price', 'usd', '$10, zero profit'))
+body += outs(c.out('qm', 'Monopoly quantity', 'num'), c.out('pm', 'Monopoly price', 'usd'),
+             c.out('qc', 'Competition / Bertrand quantity', 'num'), c.out('pc', 'Competition / Bertrand price', 'usd'))
 g = [('m4-s7', '§7 Oligopoly: Cournot'), ('m4-s8', '§8 Oligopoly: Bertrand'), G_L5, ('m4-s10', '§10 Cournot as a game, and collusion')]
 CARDS.append(('m4', 'm4-cournot', c, render(c, 'Two firms choosing quantities at the same time. Write market demand as P = A \u2212 B × Q.',
-    ['Market demand: P = A \u2212 B × (q_{1} + q_{2})', 'Reaction function of firm 1:  q_{1} = ⟦A \u2212 MC_{1};;2B⟧ \u2212 ⟦q_{2};;2⟧',
-     'Cournot equilibrium:  q_{1} = ⟦A \u2212 2·MC_{1} + MC_{2};;3B⟧     q_{2} = ⟦A \u2212 2·MC_{2} + MC_{1};;3B⟧',
+    ['Market demand: P = A \u2212 B × (q_{1} + q_{2})', 'Reaction function of firm 1: q_{1} = max(0, ⟦A \u2212 MC_{1};;2B⟧ \u2212 ⟦q_{2};;2⟧)',
+     'If both firms produce: q_{1} = ⟦A \u2212 2·MC_{1} + MC_{2};;3B⟧     q_{2} = ⟦A \u2212 2·MC_{2} + MC_{1};;3B⟧',
+     'At zero rival output, the active firm\u2019s quantity is its monopoly quantity.',
      'Monopoly:  Q = ⟦A \u2212 MC;;2B⟧,  P = ⟦A + MC;;2⟧.     Perfect competition and Bertrand:  P = MC,  Q = ⟦A \u2212 MC;;B⟧'], body, g), 'Add - Cournot'))
 reg('m4', 'm4-cournot', c, g, 'Add - Cournot')
 
@@ -518,7 +514,7 @@ body += sec('Payoffs: first number goes to the row player, second to the column 
 body += ('<div class="gmat"><div></div><div class="gh">Column move 1</div><div class="gh">Column move 2</div>'
          '<div class="gh side">Row move 1</div>%s%s<div class="gh side">Row move 2</div>%s%s</div>') % (gcell('11'), gcell('12'), gcell('21'), gcell('22'))
 
-body += outs(c.out('count', 'Number of Nash equilibria', 'int', 'Opera vs Bowling (5,3 \u00b7 0,0 \u00b7 0,0 \u00b7 2,5) gives 2', key=True))
+body += outs(c.out('count', 'Number of Nash equilibria', 'int', key=True))
 g = [('m4-s9', '§9 Game theory: payoff tables'), ('m4-s10', '§10 Cournot as a game, and collusion'), ('m4-n1', 'Price fixing and the ice-cream game')]
 CARDS.append(('m4', 'm4-games', c, render(c, 'Checks a payoff table for dominant strategies and Nash equilibria (practice Q25: P&G as row vs Kimberly-Clark as column).',
     ['Best response: for each move by the other player, pick your move with the higher payoff.',
@@ -538,7 +534,7 @@ body = sec('Market share of each firm, as a percent (92 means 92%). Leave unused
 body += '<div class="tblwrap"><table class="rt"><colgroup><col style="width:14%%"><col style="width:86%%"></colgroup><thead><tr><th>#</th><th>Market share</th></tr></thead><tbody>%s</tbody></table></div>' % rows
 body += '<div class="rowbtn"><button type="button" class="addrow">+ Add a firm</button></div>'
 body += '<div class="fhint ex">Example: Google 92, Bing 2, Yahoo 1, Baidu 1.</div>'
-body += outs(c.out('total', 'Total of shares entered', 'pct', step=True), c.out('hhi', 'HHI (0 to 1)', 'num', 'Search engines: 0.847', dp=4, key=True),
+body += outs(c.out('total', 'Total of shares entered', 'pct', step=True), c.out('hhi', 'HHI (0 to 1)', 'num', dp=4, key=True),
              c.out('hhi10k', 'HHI (0 to 10,000 scale)', 'int', key=True))
 g = [('m5-s1', '§1 Measuring market power'), ('m5-s2', '§2 Define the market first')]
 CARDS.append(('m5', 'm5-hhi', c, render(c, 'How concentrated a market is. The answer depends on how you define the market (Windows: 70% of desktops, under 1% of all computing devices).',

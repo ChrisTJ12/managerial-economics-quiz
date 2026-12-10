@@ -106,7 +106,7 @@ async function run(eng, bt, opts, tag) {
     const t = T.tiles(), hs = t.map(c => Math.round(c.getBoundingClientRect().height * 10) / 10);
     const mod = document.getElementById('m1'), lefts = [...new Set([...mod.querySelectorAll('.gcard')].filter(T.vis).map(c => Math.round(c.getBoundingClientRect().left)))];
     const bad = [];
-    t.forEach(c => { const r = c.getBoundingClientRect(), pad = 20;
+    t.forEach(c => { const r = c.getBoundingClientRect(), pad = parseFloat(getComputedStyle(c).paddingTop);
       [...c.children].filter(T.vis).forEach(k => { const q = k.getBoundingClientRect(); if (q.bottom > r.bottom - pad + 1 || q.right > r.right - pad + 1) bad.push(c.id + ':' + k.className); });
       const ttl = c.querySelector('.ttl'), ls = parseFloat(getComputedStyle(ttl).lineHeight); if (ttl.getBoundingClientRect().height > ls * 2 + 2) bad.push(c.id + ': title over 2 lines');
       const sm = c.querySelector('.tsum'), ls2 = parseFloat(getComputedStyle(sm).lineHeight); if (sm.getBoundingClientRect().height > ls2 * 2 + 2) bad.push(c.id + ': summary over 2 lines');
@@ -119,9 +119,9 @@ async function run(eng, bt, opts, tag) {
     return { n: t.length, minH: Math.min(...hs), maxH: Math.max(...hs), cols: lefts.length, bad: bad.slice(0, 6), over: over.slice(0, 4), radius: cs.borderTopLeftRadius, pad: cs.paddingTop, border: cs.borderTopWidth, shadow: cs.boxShadow, gap, gridMax: document.getElementById('gview').getBoundingClientRect().width };
   });
   const wantCols = W >= 1100 ? 3 : W >= 720 ? 2 : 1;
-  check(eng, `grid at ${W}px: every card is 136px tall, ${wantCols} column(s), 16px gap, 12px radius, 20px padding, hairline border, no shadow`, geo.minH === 136 && geo.maxH === 136 && geo.cols === wantCols && geo.gap === 16 && geo.radius === '12px' && geo.pad === '20px' && geo.border === '1px' && geo.shadow === 'none', geo);
+  check(eng, `grid at ${W}px: every card is 126px tall, ${wantCols} column(s), 16px gap, 12px radius, 16px padding, hairline border, no shadow`, geo.minH === 126 && geo.maxH === 126 && geo.cols === wantCols && geo.gap === 16 && geo.radius === '12px' && geo.pad === '16px' && geo.border === '1px' && geo.shadow === 'none', geo);
   check(eng, `grid at ${W}px: no tile overlaps another, tile content (badge, 2-line title, 2-line summary) stays inside, no chevron or tags`, geo.over.length === 0 && geo.bad.length === 0, geo);
-  check(eng, `grid width capped at 1080px (incl. 8px side padding)`, geo.gridMax <= 1080 + 1, geo.gridMax);
+  check(eng, `grid width capped at 1240px (incl. 8px side padding)`, geo.gridMax <= 1240 + 1, geo.gridMax);
 
   const snap0 = await p.evaluate(() => T.snap());
   const doc0 = await p.evaluate(() => ({ cw: document.documentElement.clientWidth, sw: document.documentElement.scrollWidth, y: scrollY }));
@@ -136,8 +136,8 @@ async function run(eng, bt, opts, tag) {
   check(eng, 'opening a card: no card in the grid moves or resizes (rects before = after)', diffs.length === 0 && Object.keys(snapA).length > 70, { diffs: diffs.slice(0, 5), n: Object.keys(snapA).length });
   check(eng, 'opening a card: the page does not scroll or shift (scrollY same, no scrollbar width change)', sA.y === yA && (await p.evaluate(() => document.documentElement.clientWidth)) === doc0.cw, { yA, y: sA.y, cw0: doc0.cw });
   check(eng, 'tap opens one native dialog panel, visible and inside the viewport', sA.open && sA.on && sA.openCount === 1 && sA.rect[0] >= 0 && sA.rect[1] >= 0 && sA.rect[2] <= sA.vw && sA.rect[3] <= sA.vh, sA);
-  check(eng, 'panel size: desktop min(920px, 100vw − 64px) wide, centered; phone full screen', phone ? (sA.rect[0] === 0 && sA.rect[1] === 0 && sA.rect[2] === sA.vw && sA.rect[3] === sA.vh)
-    : (Math.abs((sA.rect[2] - sA.rect[0]) - Math.min(920, sA.vw - 64)) <= 1 && Math.abs((sA.rect[0] + sA.rect[2]) / 2 - sA.vw / 2) <= 9), sA);
+  check(eng, 'panel size: desktop min(1240px, 100vw − 48px) wide, centered; phone full screen', phone ? (sA.rect[0] === 0 && sA.rect[1] === 0 && sA.rect[2] === sA.vw && sA.rect[3] === sA.vh)
+    : (Math.abs((sA.rect[2] - sA.rect[0]) - Math.min(1240, sA.vw - 48)) <= 1 && Math.abs((sA.rect[0] + sA.rect[2]) / 2 - sA.vw / 2) <= 9), sA);
   check(eng, 'hash is #m4-2 and one history entry was added; page scroll is locked', sA.hash === '#m4-2' && sA.hl === hl0 + 1 && sA.locked === 'hidden', sA);
   check(eng, 'panel header shows the title and "n / N" position', sA.title === 'Price taker vs. price searcher' && /^2 \/ \d+$/.test(sA.pos), sA);
   const tok = await p.evaluate(() => { const c = document.getElementById('m4-s2'); return { classOpen: c.classList.contains('open'), content: c.querySelector('.cbase').children.length, ready: document.querySelectorAll('#fpBody .widget.ready').length,
@@ -231,9 +231,9 @@ async function run(eng, bt, opts, tag) {
   const motion = await p.evaluate(async () => { const d = document.getElementById('fp'); const q = () => { const s = getComputedStyle(d); return { dur: s.transitionDuration, ease: s.transitionTimingFunction.slice(0, 40) }; };
     GuidePanel.open(document.getElementById('m2-s3'), { quiet: true }); await T.raf(); const on = q(); d.classList.remove('on'); const off = q(); d.classList.add('on'); GuidePanel.close({ instant: true, noFocus: true });
     return { on, off }; });
-  check(eng, 'motion: open 240ms and close 180ms on desktop (260/200ms phone sheet), easing cubic-bezier(.2,0,0,1)', phone ? (motion.on.dur === '0.26s' && /^0\.2s(, 0\.2s)*$/.test(motion.off.dur)) : (motion.on.dur === '0.24s' && /^0\.18s(, 0\.18s)*$/.test(motion.off.dur)) && /cubic-bezier\(0\.2, 0, 0, 1\)/.test(motion.on.ease), motion);
+  check(eng, 'motion: panel enters in 180ms and exits in 140ms', /^0\.18s(, 0\.18s)*$/.test(motion.on.dur) && /^0\.14s(, 0\.14s)*$/.test(motion.off.dur) && /cubic-bezier\(0\.2, 0, 0, 1\)/.test(motion.on.ease), motion);
   const bdrop = await p.evaluate(() => { const d = document.getElementById('fp'); try { const s = getComputedStyle(d, '::backdrop'); return { bg: s.backgroundColor, f: s.backdropFilter || s.webkitBackdropFilter || '' }; } catch (e) { return null; } });
-  if (bdrop && bdrop.bg) check(eng, 'backdrop is rgba(20,24,33,.45); blur 3px on desktop, none on phones', /rgba\(20, 24, 33, 0\.45\)/.test(bdrop.bg) && (phone ? /none|^$/.test(bdrop.f) : /blur\(3px\)/.test(bdrop.f) || bdrop.f === ''), bdrop);
+  if (bdrop && bdrop.bg) check(eng, 'backdrop dims without blur on desktop and mobile', /rgba\(20, 24, 33, 0\.45\)/.test(bdrop.bg) && /^(none)?$/.test(bdrop.f), bdrop);
 
   const ids = await p.evaluate(() => [...document.querySelectorAll('#gview .gcard')].map(c => c.id));
   const bad = [];
@@ -368,7 +368,7 @@ async function run(eng, bt, opts, tag) {
   const tt = searchOut['two-part tariff'];
   check(eng, 'Search "two-part tariff": finds M3 two-part tariff cards, tile text highlighted', tt.n >= 1 && tt.list.some(c => /tariff/i.test(c.title)) && tt.marksTile > 0, { n: tt.n, list: tt.list.map(c => c.id + ' ' + c.title) });
   const zz = searchOut.zzqxv;
-  check(eng, 'Nonsense query shows the pill bar with every count at 0 and "No matches"', zz.n === 0 && zz.nores === 'Guide cards (0) Calculators (0) Formulas (0) Definitions (0) No matches for \u201czzqxv\u201d', { n: zz.n, nores: zz.nores, mods: zz.mods });
+  check(eng, 'Nonsense query shows the pill bar with every count at 0 and "No matches"', zz.n === 0 && zz.nores.trim() === 'Guide cards (0) Calculators (0) Formulas (0) Definitions (0) No matches for \u201czzqxv\u201d', { n: zz.n, nores: zz.nores, mods: zz.mods });
   const sn = await doSearch('regression');
   const snip = await p.evaluate(() => T.tiles().map(c => { const s = c.querySelector('.tsnip'), t = c.querySelector('.tsum'); return { id: c.id, snip: !!s && T.vis(s), mark: !!s && !!s.querySelector('mark'), sum: !!t && T.vis(t), chip: !!c.querySelector('.sfoot .cchip'), calc: !!c.querySelector('.calclink') }; }));
   check(eng, 'Search tiles show the matching snippet (highlighted) in place of the summary, never both', snip.length > 0 && snip.every(x => x.snip !== x.sum) && snip.filter(x => x.snip).every(x => x.mark) && snip.filter(x => x.snip).length >= snip.length / 2, snip.filter(x => x.snip === x.sum || (x.snip && !x.mark)));
@@ -546,7 +546,7 @@ async function reduced() {
   await p.goto(URL); await sleep(400);
   await p.locator('#m2-s3 button.ctgl').click(); await sleep(400);
   const r = await p.evaluate(() => { const d = document.getElementById('fp'); const s = getComputedStyle(d); return { dur: s.transitionDuration, tr: s.transform, open: d.open }; });
-  check('reduced-motion', 'prefers-reduced-motion: opacity only, 120ms, no scale or slide', r.open && r.dur === '0.12s' && (r.tr === 'none' || r.tr === 'matrix(1, 0, 0, 1, 0, 0)'), r);
+  check('reduced-motion', 'prefers-reduced-motion: no panel transition or slide', r.open && r.dur === '0s' && (r.tr === 'none' || r.tr === 'matrix(1, 0, 0, 1, 0, 0)'), r);
   await b.close();
 }
 
@@ -656,8 +656,8 @@ async function calcLinks(V, bt, launch, W, phone) {
     const textBad = links.filter(l => l.text !== 'Open calculator →' && l.text !== title(l.href.slice(6))).map(l => l.card + ': "' + l.text + '" -> ' + title(l.href.slice(6)));
     const landBad = [];
     for (const l of links) {
-      GuideViews.go('#top'); GuideSearch.run('MoviePass'); await wait();
-      GuideViews.go(l.href); await wait();
+      GuideViews.go('#top', false); GuideSearch.run('MoviePass'); await wait();
+      GuideViews.go(l.href, false); await wait();
       const el = document.getElementById(l.href.slice(6)), r = el.getBoundingClientRect(), nav = document.querySelector('.topnav').offsetHeight;
       const ok = GuideViews.view() === 'calc' && !el.closest('[hidden]') && r.height > 0 && r.top >= nav - 2 && r.top < nav + 80 && document.getElementById('gsearch').value === '';
       if (!ok) landBad.push(l.card + ' -> ' + l.href + ' top ' + Math.round(r.top));
@@ -770,7 +770,7 @@ async function nojs() {
   if (!only || only === 'webkit') {
     for (const W of [1440, 1366, 1024]) await run('webkit-desktop' + W, webkit, { viewport: { width: W, height: 900 } }, 'webkit' + W);
   }
-  if (!only) { await reduced(); await nojs(); }
+  if (!only || only === 'fallbacks') { await reduced(); await nojs(); }
   if (!only || only === 'views') await calcLinks('views', chromium, { channel: 'chrome' }, 1366, true);
   if (!only || only === 'views') await calcLinks('views-webkit1440', webkit, {}, 1440, false);
   const fail = results.filter(r => !r.pass);

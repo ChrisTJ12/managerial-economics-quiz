@@ -8,7 +8,6 @@ var btns = {guide: doc.getElementById('vsGuide'), calc: doc.getElementById('vsCa
 var view = 'guide';
 var scrollPos = {guide: 0, calc: 0};
 var lastHash = {guide: '', calc: '#calc/'};
-var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function calcEl(anchor){
   if (!anchor) return cv;
@@ -17,7 +16,8 @@ function calcEl(anchor){
 }
 function isCalcId(id){ var e = doc.getElementById(id); return !!(e && cv.contains(e)); }
 function parse(hash){
-  var h = decodeURIComponent((hash || '').replace(/^#/, ''));
+  var h = (hash || '').replace(/^#/, '');
+  try { h = decodeURIComponent(h); } catch (err) { /* Keep malformed fragments as plain text. */ }
   if (h === 'calc' || h.indexOf('calc/') === 0) {
     var a = h === 'calc' ? '' : h.slice(5);
     return {view: 'calc', el: a ? calcEl(a) : cv, anchor: a};

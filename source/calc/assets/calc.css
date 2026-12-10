@@ -63,7 +63,6 @@ header.mhead h2 { font-family: "Fraunces", Georgia, serif; font-weight: 650; fon
 .orow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 12px; align-items: center; background: #eef7f1; border: 1.5px solid #bfe0c9; border-radius: 10px; padding: 7px 11px; }
 .orow .ol { font-weight: 700; color: #1f4d33; font-size: 15px; line-height: 1.25; }
 .orow .ov { font-weight: 800; color: #146c36; font-size: 19px; text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.orow .on { grid-column: 1 / -1; font-size: 12.5px; color: #4f6b58; line-height: 1.25; }
 .orow.step { background: #f6f3ea; border-color: var(--line); }
 .orow.step .ol { color: #5c6b76; font-weight: 650; }
 .orow.step .ov { color: var(--navy); font-size: 16px; font-weight: 750; }
@@ -98,7 +97,6 @@ table.rt.res td { overflow-wrap: anywhere; }
 table.rt.res td, table.rt.res th { text-align: right; }
 table.rt.res td:first-child, table.rt.res th:first-child { text-align: left; }
 table.rt.res { font-size: 13.5px; }
-table.rt.res tr.pick td { background: #eef7f1; font-weight: 800; color: #146c36; }
 .addrow { align-self: flex-start; background: #f6f3ea; border: 1.5px solid var(--line); border-radius: 10px; padding: 9px 14px; font-weight: 700; font-size: 14.5px; color: var(--navy); cursor: pointer; min-height: 44px; }
 .addrow[hidden] { display: none; }
 .rowbtn { display: flex; gap: 8px; flex-wrap: wrap; }

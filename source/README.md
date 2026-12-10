@@ -8,7 +8,7 @@ This folder holds the source and tests for `guide.html`, Christopher's interacti
 2. Keep scope tight. Change what Christopher asked for. Don't turn one example into broad changes he didn't request. He has said you don't need his approval for every small call, but the change still has to be the one he asked for.
 3. Keep the UI clean and minimal. Put the main thing front and center, tuck secondary controls behind one small control, and avoid duplicate buttons, oversized controls, and extra info lines.
 4. Mac desktop in Chrome and Safari comes first. Mobile only needs to not break.
-5. `guide_html/content/module1-5.md` is course content written by UCLA Buddy. Edit it sparingly.
+5. `guide_html/content/module{1..5}.md` is course content written by UCLA Buddy. Edit it sparingly.
 6. Keep the existing content, the synonym search, and the demand-form toggles (`Q = a − bP` and `P = a − bQ`) unless Christopher asks to change them.
 
 ## Where the files are
@@ -20,7 +20,7 @@ This folder holds the source and tests for `guide.html`, Christopher's interacti
 | `guide_html/merge_calc.py` | Pulls the calculator cards, CSS, and JS from `../calc` into the guide as the Calculators view. |
 | `guide_html/tex.py` | Turns the LaTeX in the content into HTML, including stacked fractions. |
 | `guide_html/assets/` | `template.html` (page shell), `guide.css`, `guide.js` (focus panel), `views.js` (Guide / Calculators toggle and hash routing), `search.js`, `widgets.js` (interactive guide widgets). |
-| `guide_html/content/module1-5.md` | UCLA Buddy's course notes. Each `## <flyer heading>` block is slotted into the matching card. `## New: ...` adds an extra card. |
+| `guide_html/content/module{1..5}.md` | UCLA Buddy's course notes. Each `## <flyer heading>` block is slotted into the matching card. `## New: ...` adds an extra card. |
 | `guide_html/DESIGN_cards.md` | Designer's spec for the collapsed card grid and the focus panel. |
 | `guide_html/qa/*.js` | Playwright tests and screenshot scripts for the merged guide. |
 | `flyer/module1-5.html` | The five Module flyers. They are the base content of the guide cards. |
@@ -69,6 +69,7 @@ cd source/guide_html
 node qa/test_guide.js            # guide: cards, focus panel, search, views, links
 node qa/test_calc_merged.js      # calculators inside the guide, against the sheet values
 node qa/test_course_merged.js    # 128 course worked examples on the merged file
+node qa/verify_release.js       # offline walkthrough, all cards and calculators, and edge-case results
 node qa/replay_buddy.js          # replays UCLA Buddy's open-book test session
 node qa/replay_sample_final.js   # replays sample-final lookups
 node qa/shots.js                 # screenshots (also shots_r3.js, shots_r4.js)
@@ -85,7 +86,7 @@ Each test prints PASS or FAIL lines and a total. The screenshot scripts write PN
 
 **Guide and Calculators toggle.** The top bar switches between the Guide view and the Calculators view. `assets/views.js` handles the switch and the hashes.
 
-**Guide cards and the focus panel.** The Guide view shows Modules 1 to 5 as a grid of fixed-size cards, 136px tall, in 3, 2, or 1 columns. Clicking a card opens it in one shared native `<dialog>` with `showModal()`. The panel fades in and scales from 0.97. Each open card has a hash such as `#m3-8`. Opening pushes the hash, so Back closes the panel. Previous and next use `replaceState`. See `DESIGN_cards.md`.
+**Guide cards and the focus panel.** The Guide view shows Modules 1 to 5 as a grid of fixed-size cards, 126px tall, in 3, 2, or 1 columns. Clicking a card opens it in one shared native `<dialog>` with `showModal()`. The panel uses up to 1,240px on desktop and fills the screen on phones. It opens and closes with a short fade and skips animation when reduced motion is enabled. Each open card has a hash such as `#m3-8`. Opening pushes the hash, so Back closes the panel. Previous and next use `replaceState`.
 
 **Calculators.** There are 40 calculators covering 41 course calculation types. 20 came from Christopher's Google Sheet and 20 were added from the course catalog. `COURSE` in `calc/build_calc.py` maps each calculator to its C# entries, and `coverage.md` shows the full map. Each calculator has a Clear button. Pre-filled example values are marked with an "Example loaded" badge so they aren't mistaken for exam numbers. Calculator hashes look like `#calc/<anchor>`.
 
