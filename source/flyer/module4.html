@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Module 4 Study Flyer</title>
+<style>
+  @font-face {
+    font-family: "Source Sans 3";
+    src: url("file:///usr/share/fonts/truetype/sand-box/google/Source Sans 3/SourceSans3-VariableFont_wght.ttf");
+    font-weight: 200 900;
+  }
+  @font-face {
+    font-family: "Fraunces";
+    src: url("file:///usr/share/fonts/truetype/sand-box/google/Fraunces/Fraunces-VariableFont_SOFT,WONK,opsz,wght.ttf");
+    font-weight: 300 900;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1800px; height: auto; }
+  body {
+    font-family: "Source Sans 3", sans-serif;
+    background: #f3efe4;
+    color: #1c2833;
+  }
+  .page {
+    width: 1800px;
+    height: auto;
+    padding: 36px 40px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .page > * { flex-shrink: 0; }
+  header {
+    background: #003b5c;
+    color: white;
+    border-radius: 22px;
+    padding: 26px 36px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    position: relative;
+    overflow: visible;
+  }
+  header::after {
+    content: "";
+    position: absolute;
+    right: -40px; top: -60px;
+    width: 280px; height: 280px;
+    background: #ffd100;
+    opacity: 0.16;
+    border-radius: 50%;
+  }
+  .kicker {
+    font-size: 22px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #ffd100;
+    font-weight: 700;
+  }
+  h1 {
+    font-family: "Fraunces", serif;
+    font-weight: 650;
+    font-size: 58px;
+    line-height: 1.15;
+    margin-top: 6px;
+  }
+  .sub {
+    margin-top: 8px;
+    font-size: 24px;
+    color: #d6e4ee;
+  }
+  .badge {
+    background: #ffd100;
+    color: #003b5c;
+    font-weight: 800;
+    font-size: 22px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    z-index: 1;
+    white-space: nowrap;
+  }
+
+  .row { display: grid; gap: 16px; }
+  .r3 { grid-template-columns: 1fr 1fr 1fr; }
+  .r2 { grid-template-columns: 1.15fr 0.85fr; }
+  .r4 { grid-template-columns: repeat(4, 1fr); }
+
+  .card {
+    background: #fffdf8;
+    border-radius: 20px;
+    padding: 18px 20px 16px;
+    border: 1.5px solid #e4dccb;
+    box-shadow: 0 1px 0 rgba(0,59,92,0.04);
+    min-height: 0;
+  }
+  .card h2 {
+    font-family: "Fraunces", serif;
+    font-size: 30px;
+    color: #003b5c;
+    font-weight: 650;
+    line-height: 1.1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .num {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: #2774ae;
+    color: white;
+    font-family: "Source Sans 3", sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+  .num.gold { background: #c8960a; }
+  p, li { font-size: 21px; line-height: 1.28; }
+  ul { padding-left: 22px; margin-top: 8px; }
+  li { margin: 4px 0; }
+  .small { font-size: 18px; color: #3d4c59; line-height: 1.3; }
+  .tag {
+    display: inline-block;
+    background: #e7f1f8;
+    color: #0d4f78;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+  }
+  .callout {
+    margin-top: 10px;
+    background: #fff6d6;
+    border-left: 6px solid #e0b000;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 19px;
+    line-height: 1.28;
+  }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .mini {
+    background: #f6f3ea;
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .mini strong { display: block; color: #003b5c; font-size: 18px; margin-bottom: 2px; }
+  svg { display: block; width: 100%; height: auto; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 6px; font-size: 17px; font-weight: 650; }
+  .sw { display: inline-block; width: 22px; height: 6px; border-radius: 3px; vertical-align: middle; margin-right: 6px; }
+  .examples h2 { margin-bottom: 8px; }
+  .ex {
+    background: #fffdf8;
+    border: 1.5px solid #e4dccb;
+    border-radius: 18px;
+    padding: 14px 16px 14px;
+  }
+  .ex .label {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #2774ae;
+  }
+  .ex h3 {
+    font-family: "Fraunces", serif;
+    font-size: 26px;
+    color: #003b5c;
+    margin: 2px 0 6px;
+  }
+  .ex p { font-size: 18.5px; line-height: 1.28; }
+  .pillrow { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .pill {
+    background: #eef4f8;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #003b5c;
+  }
+  .pill.up { background: #e5f4ea; color: #146c36; }
+  .pill.down { background: #fdecea; color: #9b2c2c; }
+  .pill.amb { background: #fff3cd; color: #7a5b00; }
+
+  .formula {
+    text-align: center;
+    font-size: 34px;
+    font-weight: 700;
+    color: #003b5c;
+    margin: 6px 0 8px;
+    letter-spacing: 0.01em;
+  }
+  .formula sub, .eqsub { font-size: 0.62em; }
+  .eqpair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .eqbox {
+    background: #f6f3ea;
+    border-radius: 12px;
+    padding: 10px 12px 12px;
+    text-align: center;
+  }
+  .eqbox .who {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .eqbox .eq {
+    font-size: 28px;
+    font-weight: 750;
+    color: #003b5c;
+  }
+  .bulletline { font-size: 20px; line-height: 1.32; margin-top: 8px; }
+  .graphs2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+  .gcap {
+    text-align: center;
+    font-size: 17px;
+    font-weight: 800;
+    color: #003b5c;
+    margin-bottom: 2px;
+    line-height: 1.2;
+  }
+  .gcap span { display: block; font-weight: 650; color: #3d4c59; font-size: 16px; }
+
+  .qcard .tag { margin-bottom: 8px; }
+  .qtext { font-size: 20px; line-height: 1.28; font-weight: 650; color: #1c2833; }
+  ol.choices { margin: 8px 0 0 22px; padding: 0; }
+  ol.choices li { font-size: 18px; line-height: 1.28; margin: 3px 0; }
+  ol.choices li.ans { font-weight: 800; color: #146c36; }
+
+  footer {
+    text-align: center;
+    font-size: 16px;
+    color: #5c6b76;
+  }
+
+
+  table.ft { width:100%; border-collapse:separate; border-spacing:0; margin-top:10px; font-size:17px; }
+  table.ft th { background:#003b5c; color:#fff; font-size:16px; padding:7px 8px; text-align:center; line-height:1.15; }
+  table.ft th:first-child { border-radius:10px 0 0 0; text-align:left; }
+  table.ft th:last-child { border-radius:0 10px 0 0; }
+  table.ft td { padding:6px 8px; border-bottom:1.5px solid #e4dccb; line-height:1.2; vertical-align:top; text-align:center; background:#fffdf8; }
+  table.ft td:first-child { text-align:left; font-weight:800; color:#003b5c; background:#f6f3ea; }
+  .spectrum { display:flex; align-items:center; gap:8px; margin-top:10px; }
+  .spectrum .chip { flex:1; text-align:center; font-weight:800; font-size:17px; color:#003b5c; background:#e7f1f8; border-radius:12px; padding:8px 4px; line-height:1.15; }
+  .spectrum .arrow { font-size:26px; color:#c8960a; font-weight:800; }
+  .spectrum .end { font-size:15px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:#5c6b76; text-align:center; line-height:1.1; width:92px; }
+  table.pay { border-collapse:separate; border-spacing:4px; margin:8px auto 0; font-size:19px; }
+  table.pay td { text-align:center; padding:9px 12px; background:#f6f3ea; border-radius:10px; font-weight:700; color:#1c2833; min-width:110px; }
+  table.pay td.hd { background:#003b5c; color:#fff; font-size:16px; letter-spacing:.04em; text-transform:uppercase; }
+  table.pay td.rh { background:#e7f1f8; color:#003b5c; font-size:16px; font-weight:800; }
+  table.pay td.ne { background:#ffe27a; box-shadow: inset 0 0 0 3px #e0b000; font-weight:800; color:#003b5c; }
+  table.pay.sm { font-size:16px; border-spacing:3px; } table.pay.sm td { padding:6px 8px; min-width:62px; font-size:16px; }
+  table.pay.sm td.hd, table.pay.sm td.rh { font-size:14px; }
+  table.qt { border-collapse:collapse; margin-top:8px; font-size:15px; width:100%; }
+  table.qt th, table.qt td { padding:2px 6px; text-align:center; border-bottom:1px solid #e4dccb; }
+  table.qt th { color:#003b5c; font-weight:800; }
+  table.qt tr.hi td { background:#ffe27a; font-weight:800; }
+  .eqline { font-size:21px; font-weight:750; color:#003b5c; background:#f6f3ea; border-radius:12px; padding:8px 12px; margin-top:8px; line-height:1.3; }
+  .eqline.c { text-align:center; }
+  .twocol { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+
+  /* stacked fractions: numerator over a horizontal bar over denominator */
+  .sf { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; text-align: center; line-height: 1.08; margin: 0 0.06em; }
+  .sf > .sn { border-bottom: 0.055em solid currentColor; padding: 0 0.18em 0.03em; }
+  .sf > .sd { padding: 0.04em 0.18em 0; }
+</style></head><body><div class="page">
+<header><div>
+<div class="kicker">Managerial Economics · FEMBA 405 · Ricardo Perez-Truglia</div>
+<h1>Module 4 study flyer</h1>
+<div class="sub">Market structure, game theory and regulation · Nov 7 and Nov 14 · slides, class captions, and TA Office Hours 6 to 8</div>
+</div><div class="badge">Visual study sheet</div></header>
+
+<div class="row r2">
+<section class="card"><h2><span class="num">1</span> Four market structures</h2>
+<p style="margin-top:8px;">Whatever the structure, you still find <b>MR = MC</b>. The structure decides the short- and long-run equilibrium. Forget “count the firms.” Ask two questions: <b>price taker or price searcher?</b> and <b>barriers to entry?</b></p>
+<div class="spectrum"><div class="end">Less market power</div><div class="chip">Perfect competition</div><div class="arrow">→</div><div class="chip">Monopolistic competition</div><div class="arrow">→</div><div class="chip">Oligopoly</div><div class="arrow">→</div><div class="chip">Monopoly</div><div class="end">More market power</div></div>
+<table class="ft">
+<tr><th></th><th>Perfect competition</th><th>Monopolistic competition</th><th>Oligopoly</th><th>Monopoly</th></tr>
+<tr><td>Competitors</td><td>Very high</td><td>High</td><td>A handful, decisions interdependent</td><td>One</td></tr>
+<tr><td>Product differentiation</td><td>Practically none</td><td>A bit (gas stations: location)</td><td>None in the two class models</td><td>Perfect: only seller</td></tr>
+<tr><td>Barriers to entry</td><td>None</td><td>None</td><td>Yes</td><td>Yes (patent, exclusive rights)</td></tr>
+<tr><td>Long-run economic profit</td><td>Zero</td><td>Zero</td><td>Can be positive</td><td>Can be positive</td></tr>
+<tr><td>Price taker or searcher</td><td>Taker</td><td>Searcher</td><td>Searcher</td><td>Searcher</td></tr>
+<tr><td>Examples</td><td>Corn, beef, poultry</td><td>Gas stations, restaurants, retail</td><td>Aircraft, tobacco, semiconductors, appliances</td><td>Natural monopolies: gas, water, electricity</td></tr>
+</table>
+<div class="split">
+<div class="mini"><strong>Short run vs. long run</strong>The long run is enough time to change <b>all</b> factors and for new firms to enter. A new restaurant takes about six months to open: 0 to 6 months is short run, beyond that is long run. In the short run anything can happen. The question is whether you expect profit in the long run.</div>
+<div class="mini"><strong>Economic vs. accounting profit</strong>Always economic profit. “Zero” still means the firm earns barely enough to cover the opportunity cost of the capital and labor it invests.</div>
+</div>
+<div class="callout"><b>Class exercise (Nov 7):</b> pick the structure that best fits your study-team company. Ask: how many competitors? differentiated? price taker or searcher? effective barriers? No single right answer; the <b>reasoning</b> is what counts. Buyers can have power too (<b>monopsony</b>, Joan Robinson, 1933), but it is not covered.</div>
+</section>
+<section class="card"><h2><span class="num">2</span> Price taker vs. price searcher</h2>
+<p style="margin-top:8px;">A perfectly competitive firm is a <b>price taker</b>: its output is a tiny fraction of the market, so it faces a horizontal demand at the market price. Everyone else is a <b>price searcher</b>: change quantity and the price changes.</p>
+<div class="graphs2"><div><div class="gcap">Price taker<span>MR = P</span></div><svg viewBox="0 0 300 215" aria-hidden="true"><line x1="46" y1="14" x2="46" y2="176" stroke="#8aa0b2" stroke-width="2.5"/><line x1="46" y1="176" x2="290" y2="176" stroke="#8aa0b2" stroke-width="2.5"/><text x="16" y="22" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >P</text><text x="276" y="202" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >Q</text><line x1="60.0" y1="70.0" x2="282.0" y2="70.0" stroke="#2774ae" stroke-width="5"/><text x="66" y="58" font-size="18" fill="#2774ae" font-family="Source Sans 3" font-weight="800" >D = MR = P</text><text x="66" y="120" font-size="16" fill="#3d4c59" font-family="Source Sans 3" font-weight="700" >Flat demand:</text><text x="66" y="140" font-size="16" fill="#3d4c59" font-family="Source Sans 3" font-weight="700" >sell any Q at P</text></svg></div><div><div class="gcap">Price searcher<span>MR below demand</span></div><svg viewBox="0 0 300 215" aria-hidden="true"><line x1="46" y1="14" x2="46" y2="176" stroke="#8aa0b2" stroke-width="2.5"/><line x1="46" y1="176" x2="290" y2="176" stroke="#8aa0b2" stroke-width="2.5"/><text x="16" y="22" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >P</text><text x="276" y="202" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >Q</text><line x1="60.0" y1="36.0" x2="282.0" y2="166.0" stroke="#2774ae" stroke-width="5"/><line x1="60.0" y1="36.0" x2="176.0" y2="172.0" stroke="#c47b12" stroke-width="5"/><text x="246" y="138" font-size="19" fill="#2774ae" font-family="Source Sans 3" font-weight="800" >D</text><text x="100" y="168" font-size="19" fill="#c47b12" font-family="Source Sans 3" font-weight="800" >MR</text><text x="66" y="28" font-size="15" fill="#3d4c59" font-family="Source Sans 3" font-weight="700" >Down-sloping demand</text></svg></div></div>
+<div class="split">
+<div class="mini"><strong>Taker: MR = P</strong>Extra revenue = P₀(Q₁ − Q₀), divided by (Q₁ − Q₀), gives <b>P₀</b>. No MR math needed.</div>
+<div class="mini"><strong>Searcher: MR &lt; P</strong>Selling more earns on the new units but cuts the price on old ones. Linear demand: MR has the <b>same intercept, twice the slope</b>.</div>
+</div>
+<div class="split">
+<div class="mini"><strong>Price takers (TA Week 6)</strong>No power to set the price, so they take what the bigger market gives. Closest real-world cases: agricultural commodities, currency markets, unskilled labor.</div>
+<div class="mini"><strong>Market vs. firm (TA Week 6)</strong>The <b>market</b> still has downward demand and upward supply, and their crossing gives P*. The <b>firm</b> faces a flat line at P*. What stops it from producing forever is its cost curve.</div>
+</div>
+<div class="callout"><b>Warm-up (Nov 7):</b> Danielle, a soybean farmer. TC(Q) = 2Q + 2.5Q², market price $602. Price taker, so MR = 602. MC = 2 + 5Q. Set 2 + 5Q = 602, so <b>Q = 120 tons</b>.</div>
+</section></div>
+<div class="row r3">
+<section class="card"><h2><span class="num">3</span> Perfect competition: short run</h2>
+<p style="margin-top:8px;">Find <b>Q* where MR = MC</b>, where MR = P. Then compare price with the costs at Q*.</p>
+<div class="graphs2" style="grid-template-columns:1fr;gap:6px;">
+<div><div class="gcap">Profit: P above ATC<span></span></div><svg viewBox="0 0 540 300" aria-hidden="true"><line x1="60" y1="22" x2="60" y2="258" stroke="#8aa0b2" stroke-width="2.5"/><line x1="60" y1="258" x2="526" y2="258" stroke="#8aa0b2" stroke-width="2.5"/><text x="30" y="30" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >P</text><text x="512" y="284" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >Q</text><polygon points="60.0,88.4 314.9,88.4 314.9,141.4 60.0,141.4" fill="#bfe3c8" opacity="0.9"/><path d="M126.0 28.0 L132.1 42.3 L138.2 54.7 L144.3 65.5 L150.3 75.0 L156.4 83.5 L162.5 91.0 L168.6 97.8 L174.7 103.9 L180.8 109.4 L186.9 114.3 L193.0 118.8 L199.0 122.8 L205.1 126.4 L211.2 129.6 L217.3 132.5 L223.4 135.0 L229.5 137.3 L235.6 139.2 L241.6 140.8 L247.7 142.2 L253.8 143.3 L259.9 144.1 L266.0 144.7 L272.1 145.1 L278.2 145.2 L284.3 145.2 L290.3 144.8 L296.4 144.3 L302.5 143.6 L308.6 142.6 L314.7 141.5 L320.8 140.1 L326.9 138.5 L332.9 136.8 L339.0 134.8 L345.1 132.7 L351.2 130.4 L357.3 127.8 L363.4 125.1 L369.5 122.2 L375.6 119.2 L381.6 115.9 L387.7 112.4 L393.8 108.8 L399.9 105.0 L406.0 101.0 L412.1 96.9 L418.2 92.5 L424.2 88.0 L430.3 83.3 L436.4 78.4 L442.5 73.4 L448.6 68.2 L454.7 62.8 L460.8 57.2 L466.9 51.5 L472.9 45.6 L479.0 39.5 L485.1 33.2 L491.2 26.8" fill="none" stroke="#7b5ea7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M86.4 141.2 L93.1 145.5 L99.9 149.6 L106.6 153.5 L113.4 157.3 L120.1 160.8 L126.9 164.1 L133.6 167.2 L140.4 170.2 L147.1 172.9 L153.9 175.4 L160.6 177.7 L167.4 179.9 L174.1 181.8 L180.9 183.5 L187.6 185.0 L194.3 186.4 L201.1 187.5 L207.8 188.4 L214.6 189.2 L221.3 189.7 L228.1 190.0 L234.8 190.2 L241.6 190.1 L248.3 189.8 L255.1 189.4 L261.8 188.7 L268.6 187.9 L275.3 186.8 L282.1 185.5 L288.8 184.1 L295.5 182.4 L302.3 180.6 L309.0 178.5 L315.8 176.2 L322.5 173.8 L329.3 171.1 L336.0 168.3 L342.8 165.2 L349.5 162.0 L356.3 158.5 L363.0 154.8 L369.8 151.0 L376.5 146.9 L383.3 142.7 L390.0 138.2 L396.7 133.6 L403.5 128.7 L410.2 123.7 L417.0 118.4 L423.7 113.0 L430.5 107.4 L437.2 101.5 L444.0 95.5 L450.7 89.2 L457.5 82.8 L464.2 76.1 L471.0 69.3 L477.7 62.3 L484.5 55.0 L491.2 47.6" fill="none" stroke="#3a9a8a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M86.4 158.5 L92.1 165.1 L97.8 171.3 L103.6 177.0 L109.3 182.4 L115.0 187.3 L120.7 191.7 L126.4 195.8 L132.2 199.4 L137.9 202.6 L143.6 205.3 L149.3 207.6 L155.0 209.5 L160.8 211.0 L166.5 212.0 L172.2 212.6 L177.9 212.8 L183.6 212.5 L189.4 211.8 L195.1 210.7 L200.8 209.2 L206.5 207.2 L212.2 204.8 L218.0 201.9 L223.7 198.7 L229.4 195.0 L235.1 190.8 L240.8 186.3 L246.6 181.3 L252.3 175.9 L258.0 170.0 L263.7 163.8 L269.4 157.1 L275.2 149.9 L280.9 142.4 L286.6 134.4 L292.3 125.9 L298.0 117.1 L303.8 107.8 L309.5 98.1 L315.2 87.9 L320.9 77.4 L326.6 66.3 L332.4 54.9 L338.1 43.0 L343.8 30.8" fill="none" stroke="#c47b12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><line x1="60.0" y1="88.4" x2="526.0" y2="88.4" stroke="#2774ae" stroke-width="5"/><line x1="314.9" y1="88.4" x2="314.9" y2="258.0" stroke="#003b5c" stroke-width="2" stroke-dasharray="5 5"/><circle cx="314.9" cy="88.4" r="8" fill="#003b5c"/><text x="303" y="282" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >Q*</text><text x="26" y="94" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >P</text><text x="12" y="147" font-size="14" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >ATC</text><text x="91" y="78" font-size="16" fill="#2774ae" font-family="Source Sans 3" font-weight="800" >MR = P</text><text x="122" y="120" font-size="18" fill="#146c36" font-family="Source Sans 3" font-weight="800" >Profit</text><text x="368" y="-22" font-size="17" fill="#c47b12" font-family="Source Sans 3" font-weight="800" >MC</text></svg></div>
+<div><div class="gcap">Loss, but P above AVC: keep operating<span></span></div><svg viewBox="0 0 540 300" aria-hidden="true"><line x1="60" y1="22" x2="60" y2="258" stroke="#8aa0b2" stroke-width="2.5"/><line x1="60" y1="258" x2="526" y2="258" stroke="#8aa0b2" stroke-width="2.5"/><text x="30" y="30" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >P</text><text x="512" y="284" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >Q</text><polygon points="60.0,188.4 264.4,188.4 264.4,144.6 60.0,144.6" fill="#ffe27a" opacity="0.85"/><polygon points="60.0,144.6 264.4,144.6 264.4,163.0 60.0,163.0" fill="#f2a9a0" opacity="0.9"/><path d="M126.0 28.0 L132.1 42.3 L138.2 54.7 L144.3 65.5 L150.3 75.0 L156.4 83.5 L162.5 91.0 L168.6 97.8 L174.7 103.9 L180.8 109.4 L186.9 114.3 L193.0 118.8 L199.0 122.8 L205.1 126.4 L211.2 129.6 L217.3 132.5 L223.4 135.0 L229.5 137.3 L235.6 139.2 L241.6 140.8 L247.7 142.2 L253.8 143.3 L259.9 144.1 L266.0 144.7 L272.1 145.1 L278.2 145.2 L284.3 145.2 L290.3 144.8 L296.4 144.3 L302.5 143.6 L308.6 142.6 L314.7 141.5 L320.8 140.1 L326.9 138.5 L332.9 136.8 L339.0 134.8 L345.1 132.7 L351.2 130.4 L357.3 127.8 L363.4 125.1 L369.5 122.2 L375.6 119.2 L381.6 115.9 L387.7 112.4 L393.8 108.8 L399.9 105.0 L406.0 101.0 L412.1 96.9 L418.2 92.5 L424.2 88.0 L430.3 83.3 L436.4 78.4 L442.5 73.4 L448.6 68.2 L454.7 62.8 L460.8 57.2 L466.9 51.5 L472.9 45.6 L479.0 39.5 L485.1 33.2 L491.2 26.8" fill="none" stroke="#7b5ea7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M86.4 141.2 L93.1 145.5 L99.9 149.6 L106.6 153.5 L113.4 157.3 L120.1 160.8 L126.9 164.1 L133.6 167.2 L140.4 170.2 L147.1 172.9 L153.9 175.4 L160.6 177.7 L167.4 179.9 L174.1 181.8 L180.9 183.5 L187.6 185.0 L194.3 186.4 L201.1 187.5 L207.8 188.4 L214.6 189.2 L221.3 189.7 L228.1 190.0 L234.8 190.2 L241.6 190.1 L248.3 189.8 L255.1 189.4 L261.8 188.7 L268.6 187.9 L275.3 186.8 L282.1 185.5 L288.8 184.1 L295.5 182.4 L302.3 180.6 L309.0 178.5 L315.8 176.2 L322.5 173.8 L329.3 171.1 L336.0 168.3 L342.8 165.2 L349.5 162.0 L356.3 158.5 L363.0 154.8 L369.8 151.0 L376.5 146.9 L383.3 142.7 L390.0 138.2 L396.7 133.6 L403.5 128.7 L410.2 123.7 L417.0 118.4 L423.7 113.0 L430.5 107.4 L437.2 101.5 L444.0 95.5 L450.7 89.2 L457.5 82.8 L464.2 76.1 L471.0 69.3 L477.7 62.3 L484.5 55.0 L491.2 47.6" fill="none" stroke="#3a9a8a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M86.4 158.5 L92.1 165.1 L97.8 171.3 L103.6 177.0 L109.3 182.4 L115.0 187.3 L120.7 191.7 L126.4 195.8 L132.2 199.4 L137.9 202.6 L143.6 205.3 L149.3 207.6 L155.0 209.5 L160.8 211.0 L166.5 212.0 L172.2 212.6 L177.9 212.8 L183.6 212.5 L189.4 211.8 L195.1 210.7 L200.8 209.2 L206.5 207.2 L212.2 204.8 L218.0 201.9 L223.7 198.7 L229.4 195.0 L235.1 190.8 L240.8 186.3 L246.6 181.3 L252.3 175.9 L258.0 170.0 L263.7 163.8 L269.4 157.1 L275.2 149.9 L280.9 142.4 L286.6 134.4 L292.3 125.9 L298.0 117.1 L303.8 107.8 L309.5 98.1 L315.2 87.9 L320.9 77.4 L326.6 66.3 L332.4 54.9 L338.1 43.0 L343.8 30.8" fill="none" stroke="#c47b12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><line x1="60.0" y1="163.0" x2="526.0" y2="163.0" stroke="#2774ae" stroke-width="5"/><line x1="264.4" y1="163.0" x2="264.4" y2="258.0" stroke="#003b5c" stroke-width="2" stroke-dasharray="5 5"/><circle cx="264.4" cy="163.0" r="8" fill="#003b5c"/><text x="252" y="282" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >Q*</text><text x="26" y="169" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >P</text><text x="12" y="151" font-size="14" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >ATC</text><text x="12" y="194" font-size="14" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >AVC</text><text x="377" y="185" font-size="16" fill="#2774ae" font-family="Source Sans 3" font-weight="800" >MR = P</text><text x="368" y="-22" font-size="17" fill="#c47b12" font-family="Source Sans 3" font-weight="800" >MC</text></svg></div>
+</div><div class="legend"><span><i class="sw" style="background:#f2a9a0"></i>Loss if operate (red)</span><span><i class="sw" style="background:#ffe27a"></i>Fixed cost (red + yellow)</span></div><div class="legend"><span><i class="sw" style="background:#2774ae"></i>MR = P</span><span><i class="sw" style="background:#c47b12"></i>MC</span><span><i class="sw" style="background:#7b5ea7"></i>ATC</span><span><i class="sw" style="background:#3a9a8a"></i>AVC</span></div>
+<div class="eqline c">Profit = (P − ATC) × Q*</div>
+<div class="split">
+<div class="mini"><strong>Operate if P &gt; AVC</strong>Fixed cost is sunk, so it does not enter the decision.</div>
+<div class="mini"><strong>Shut down if P &lt; AVC</strong>At P = AVC assume the firm operates.</div>
+</div>
+<div class="callout"><b>Why AVC (TA Week 7):</b> loss from operating = (ATC − P)Q. Loss from shutting down = fixed cost = (ATC − AVC)Q. Operating beats shutting down when the difference <b>(P − AVC) × Q ≥ 0</b>.</div>
+<p class="small" style="margin-top:8px;"><b>Firm supply:</b> the MC curve above minimum AVC, and zero below. Market supply adds the firms up; the short-run equilibrium is where S<sub>A</sub> meets D<sub>A</sub>. MC crosses AVC and ATC at their minimums.</p>
+<p class="small" style="margin-top:4px;"><b>Baseball bats (PS3 Q1, TA Week 6):</b> at P = $5.50 the best the firm can do is a loss, but AVC is about $3.30 to $3.50 at 11,000 to 12,000 bats, so it keeps operating.</p>
+</section>
+<section class="card"><h2><span class="num">4</span> Perfect competition: long run</h2>
+<p style="margin-top:8px;">Fixed costs are no longer sunk. Compare price with <b>LATC</b>: positive profit pulls firms in, a loss pushes them out.</p>
+<div class="graphs2" style="grid-template-columns:1fr;gap:6px;"><div><div class="gcap">One firm<span>long-run equilibrium</span></div><svg viewBox="0 0 540 270" aria-hidden="true"><line x1="60" y1="16" x2="60" y2="230" stroke="#8aa0b2" stroke-width="2.5"/><line x1="60" y1="230" x2="526" y2="230" stroke="#8aa0b2" stroke-width="2.5"/><text x="30" y="24" font-size="17" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >P</text><text x="512" y="256" font-size="17" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >Q</text><path d="M110.0 35.8 L114.0 39.5 L118.0 43.1 L122.0 46.6 L126.0 50.1 L130.0 53.4 L134.0 56.7 L138.0 59.9 L142.0 63.0 L146.0 66.1 L150.0 69.0 L154.0 71.9 L158.0 74.7 L162.0 77.4 L166.0 80.0 L170.0 82.6 L174.0 85.0 L178.0 87.4 L182.0 89.7 L186.0 91.9 L190.0 94.0 L194.0 96.0 L198.0 98.0 L202.0 99.9 L206.0 101.7 L210.0 103.4 L214.0 105.0 L218.0 106.5 L222.0 108.0 L226.0 109.4 L230.0 110.6 L234.0 111.8 L238.0 113.0 L242.0 114.0 L246.0 115.0 L250.0 115.8 L254.0 116.6 L258.0 117.3 L262.0 118.0 L266.0 118.5 L270.0 119.0 L274.0 119.3 L278.0 119.6 L282.0 119.8 L286.0 120.0 L290.0 120.0 L294.0 120.0 L298.0 119.8 L302.0 119.6 L306.0 119.3 L310.0 119.0 L314.0 118.5 L318.0 118.0 L322.0 117.3 L326.0 116.6 L330.0 115.8 L334.0 115.0 L338.0 114.0 L342.0 113.0 L346.0 111.8 L350.0 110.6 L354.0 109.4 L358.0 108.0 L362.0 106.5 L366.0 105.0 L370.0 103.4 L374.0 101.7 L378.0 99.9 L382.0 98.0 L386.0 96.0 L390.0 94.0 L394.0 91.9 L398.0 89.7 L402.0 87.4 L406.0 85.0 L410.0 82.6 L414.0 80.0 L418.0 77.4 L422.0 74.7 L426.0 71.9 L430.0 69.0 L434.0 66.1 L438.0 63.0 L442.0 59.9 L446.0 56.7 L450.0 53.4 L454.0 50.1 L458.0 46.6 L462.0 43.1 L466.0 39.5 L470.0 35.8" fill="none" stroke="#7b5ea7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M110.0 111.4 L114.0 113.4 L118.0 115.3 L122.0 117.2 L126.0 119.0 L130.0 120.6 L134.0 122.2 L138.0 123.8 L142.0 125.2 L146.0 126.6 L150.0 127.8 L154.0 129.0 L158.0 130.1 L162.0 131.2 L166.0 132.1 L170.0 133.0 L174.0 133.7 L178.0 134.4 L182.0 135.0 L186.0 135.6 L190.0 136.0 L194.0 136.4 L198.0 136.6 L202.0 136.8 L206.0 136.9 L210.0 137.0 L214.0 136.9 L218.0 136.8 L222.0 136.5 L226.0 136.2 L230.0 135.8 L234.0 135.4 L238.0 134.8 L242.0 134.2 L246.0 133.4 L250.0 132.6 L254.0 131.8 L258.0 130.8 L262.0 129.7 L266.0 128.6 L270.0 127.4 L274.0 126.1 L278.0 124.7 L282.0 123.2 L286.0 121.6 L290.0 120.0 L294.0 118.3 L298.0 116.5 L302.0 114.6 L306.0 112.6 L310.0 110.6 L314.0 108.4 L318.0 106.2 L322.0 103.9 L326.0 101.5 L330.0 99.0 L334.0 96.5 L338.0 93.8 L342.0 91.1 L346.0 88.3 L350.0 85.4 L354.0 82.5 L358.0 79.4 L362.0 76.3 L366.0 73.1 L370.0 69.8 L374.0 66.4 L378.0 62.9 L382.0 59.4 L386.0 55.7 L390.0 52.0 L394.0 48.2 L398.0 44.3 L402.0 40.3 L406.0 36.3 L410.0 32.2 L414.0 27.9 L418.0 23.6 L422.0 19.3" fill="none" stroke="#c47b12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><line x1="60.0" y1="120.0" x2="526.0" y2="120.0" stroke="#2774ae" stroke-width="5"/><line x1="290.0" y1="120.0" x2="290.0" y2="230.0" stroke="#003b5c" stroke-width="2" stroke-dasharray="5 5"/><circle cx="290.0" cy="120.0" r="8" fill="#003b5c"/><text x="14" y="126" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >P*</text><text x="278" y="254" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >Q*</text><text x="64" y="70" font-size="16" fill="#7b5ea7" font-family="Source Sans 3" font-weight="800" >LATC</text><text x="428" y="40" font-size="16" fill="#c47b12" font-family="Source Sans 3" font-weight="800" >LMC</text><text x="312" y="150" font-size="15" fill="#2774ae" font-family="Source Sans 3" font-weight="800" >P* = min LATC = LMC</text></svg></div><div><div class="gcap">Market<span>profits pull in entrants</span></div><svg viewBox="0 0 540 260" aria-hidden="true"><line x1="60" y1="16" x2="60" y2="226" stroke="#8aa0b2" stroke-width="2.5"/><line x1="60" y1="226" x2="526" y2="226" stroke="#8aa0b2" stroke-width="2.5"/><text x="30" y="24" font-size="17" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >P</text><text x="512" y="252" font-size="17" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >Q</text><line x1="80.0" y1="40.0" x2="480.0" y2="210.0" stroke="#2774ae" stroke-width="5"/><line x1="80.0" y1="196.0" x2="430.0" y2="46.0" stroke="#c47b12" stroke-width="4.5" stroke-dasharray="7 6"/><line x1="170.0" y1="196.0" x2="520.0" y2="46.0" stroke="#c47b12" stroke-width="5"/><line x1="60.0" y1="118.6" x2="265.0" y2="118.6" stroke="#9b2c2c" stroke-width="2" stroke-dasharray="5 5"/><line x1="60.0" y1="138.1" x2="310.8" y2="138.1" stroke="#003b5c" stroke-width="2" stroke-dasharray="5 5"/><line x1="265.0" y1="118.6" x2="265.0" y2="226.0" stroke="#9b2c2c" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="310.8" y1="138.1" x2="310.8" y2="226.0" stroke="#003b5c" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="265.0" cy="118.6" r="6" fill="#9b2c2c"/><circle cx="310.8" cy="138.1" r="7" fill="#003b5c"/><text x="24" y="114" font-size="16" fill="#9b2c2c" font-family="Source Sans 3" font-weight="800" >P₀</text><text x="24" y="150" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >P₁</text><text x="450" y="196" font-size="18" fill="#2774ae" font-family="Source Sans 3" font-weight="800" >D</text><text x="436" y="50" font-size="17" fill="#c47b12" font-family="Source Sans 3" font-weight="800" >S₀</text><text x="458" y="86" font-size="17" fill="#c47b12" font-family="Source Sans 3" font-weight="800" >S₁</text><text x="330" y="222" font-size="1" fill="#003b5c" font-family="Source Sans 3" font-weight="800" ></text><text x="190" y="34" font-size="15" fill="#146c36" font-family="Source Sans 3" font-weight="700" >entry: supply shifts right, price falls</text></svg></div></div>
+<div class="eqline c">P* = min LATC = LMC · profit = 0</div>
+<ul>
+<li><b>P above P*:</b> profit, so new firms enter, supply shifts right, price falls back.</li>
+<li><b>P below P*:</b> loss, so firms exit, supply shifts left, price rises back.</li>
+<li>No entry, no exit only at P*, so it is the <b>unique</b> equilibrium.</li>
+</ul>
+<div class="callout"><b>TA Week 7, tree removal (PS3 Q2):</b> TC = 10,000 + 20Q + Q². ATC = <span class="sf"><span class="sn">10,000</span><span class="sd">Q</span></span> + 20 + Q and MC = 20 + 2Q. Set ATC = MC: Q² = 10,000, so <b>Q = 100 trees</b> per firm and <b>P = 20 + 2(100) = $220</b>.</div>
+<div class="split">
+<div class="mini"><strong>Demand shock</strong>Soy gets good press: demand shifts right, price rises, profit appears, farmers enter. Price returns to P*, but total quantity is higher.</div>
+<div class="mini"><strong>Economic profit</strong>Zero economic profit still covers the opportunity cost of capital and labor. Not accounting profit.</div>
+</div>
+</section>
+<section class="card"><h2><span class="num">5</span> Monopoly</h2>
+<p style="margin-top:8px;">One seller, <b>barriers to entry</b> (a patent or exclusive rights). Find the demand and the cost curves, derive MR, then set <b>MR = MC</b> and read the price off <b>demand</b>.</p>
+<div class="graphs2" style="grid-template-columns:1fr;gap:6px;"><div><div class="gcap">Profit: P* above ATC<span></span></div><svg viewBox="0 0 540 300" aria-hidden="true"><line x1="60" y1="22" x2="60" y2="258" stroke="#8aa0b2" stroke-width="2.5"/><line x1="60" y1="258" x2="526" y2="258" stroke="#8aa0b2" stroke-width="2.5"/><text x="30" y="30" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >P</text><text x="512" y="284" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >Q</text><polygon points="60.0,126.1 250.5,126.1 250.5,171.5 60.0,171.5" fill="#bfe3c8" opacity="0.9"/><path d="M126.0 85.5 L132.1 96.2 L138.2 105.5 L144.3 113.6 L150.3 120.8 L156.4 127.1 L162.5 132.8 L168.6 137.8 L174.7 142.4 L180.8 146.5 L186.9 150.2 L193.0 153.6 L199.0 156.6 L205.1 159.3 L211.2 161.7 L217.3 163.9 L223.4 165.8 L229.5 167.4 L235.6 168.9 L241.6 170.1 L247.7 171.1 L253.8 172.0 L259.9 172.6 L266.0 173.1 L272.1 173.3 L278.2 173.4 L284.3 173.4 L290.3 173.1 L296.4 172.7 L302.5 172.2 L308.6 171.5 L314.7 170.6 L320.8 169.6 L326.9 168.4 L332.9 167.1 L339.0 165.6 L345.1 164.0 L351.2 162.3 L357.3 160.4 L363.4 158.4 L369.5 156.2 L375.6 153.9 L381.6 151.4 L387.7 148.8 L393.8 146.1 L399.9 143.3 L406.0 140.3 L412.1 137.1 L418.2 133.9 L424.2 130.5 L430.3 127.0 L436.4 123.3 L442.5 119.5 L448.6 115.6 L454.7 111.6 L460.8 107.4 L466.9 103.1 L472.9 98.7 L479.0 94.1 L485.1 89.4 L491.2 84.6" fill="none" stroke="#7b5ea7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M86.4 183.3 L92.1 188.3 L97.8 193.0 L103.6 197.3 L109.3 201.3 L115.0 204.9 L120.7 208.3 L126.4 211.3 L132.2 214.0 L137.9 216.4 L143.6 218.5 L149.3 220.2 L155.0 221.6 L160.8 222.7 L166.5 223.5 L172.2 224.0 L177.9 224.1 L183.6 223.9 L189.4 223.4 L195.1 222.5 L200.8 221.4 L206.5 219.9 L212.2 218.1 L218.0 216.0 L223.7 213.5 L229.4 210.7 L235.1 207.6 L240.8 204.2 L246.6 200.5 L252.3 196.4 L258.0 192.0 L263.7 187.3 L269.4 182.3 L275.2 176.9 L280.9 171.3 L286.6 165.3 L292.3 158.9 L298.0 152.3 L303.8 145.3 L309.5 138.1 L315.2 130.4 L320.9 122.5 L326.6 114.3 L332.4 105.7 L338.1 96.8 L343.8 87.6 L349.5 78.0 L355.2 68.2 L361.0 58.0 L366.7 47.5 L372.4 36.6 L378.1 25.5" fill="none" stroke="#c47b12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M60.0 54.5 L67.3 57.3 L74.7 60.0 L82.0 62.8 L89.3 65.5 L96.7 68.3 L104.0 71.1 L111.3 73.8 L118.7 76.6 L126.0 79.3 L133.3 82.1 L140.7 84.8 L148.0 87.6 L155.3 90.3 L162.7 93.1 L170.0 95.9 L177.3 98.6 L184.7 101.4 L192.0 104.1 L199.3 106.9 L206.7 109.6 L214.0 112.4 L221.3 115.1 L228.7 117.9 L236.0 120.7 L243.3 123.4 L250.7 126.2 L258.0 128.9 L265.3 131.7 L272.7 134.4 L280.0 137.2 L287.3 139.9 L294.7 142.7 L302.0 145.5 L309.3 148.2 L316.7 151.0 L324.0 153.7 L331.3 156.5 L338.7 159.2 L346.0 162.0 L353.3 164.7 L360.7 167.5 L368.0 170.2 L375.3 173.0 L382.7 175.8 L390.0 178.5 L397.3 181.3 L404.7 184.0 L412.0 186.8 L419.3 189.5 L426.7 192.3 L434.0 195.0 L441.3 197.8 L448.7 200.6 L456.0 203.3 L463.3 206.1 L470.7 208.8 L478.0 211.6 L485.3 214.3 L492.7 217.1 L500.0 219.8" fill="none" stroke="#2774ae" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M60.0 54.5 L64.4 57.8 L68.8 61.1 L73.2 64.4 L77.6 67.7 L82.0 71.1 L86.4 74.4 L90.8 77.7 L95.2 81.0 L99.6 84.3 L104.0 87.6 L108.4 90.9 L112.8 94.2 L117.2 97.5 L121.6 100.8 L126.0 104.1 L130.4 107.4 L134.8 110.7 L139.2 114.0 L143.6 117.3 L148.0 120.7 L152.4 124.0 L156.8 127.3 L161.2 130.6 L165.6 133.9 L170.0 137.2 L174.4 140.5 L178.8 143.8 L183.2 147.1 L187.6 150.4 L192.0 153.7 L196.4 157.0 L200.8 160.3 L205.2 163.6 L209.6 166.9 L214.0 170.2 L218.4 173.6 L222.8 176.9 L227.2 180.2 L231.6 183.5 L236.0 186.8 L240.4 190.1 L244.8 193.4 L249.2 196.7 L253.6 200.0 L258.0 203.3 L262.4 206.6 L266.8 209.9 L271.2 213.2 L275.6 216.5 L280.0 219.8 L284.4 223.2 L288.8 226.5 L293.2 229.8 L297.6 233.1 L302.0 236.4 L306.4 239.7 L310.8 243.0 L315.2 246.3 L319.6 249.6 L324.0 252.9" fill="none" stroke="#d4574a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="250.5" y1="126.1" x2="250.5" y2="258.0" stroke="#003b5c" stroke-width="2" stroke-dasharray="5 5"/><line x1="60.0" y1="126.1" x2="250.5" y2="126.1" stroke="#003b5c" stroke-width="2" stroke-dasharray="5 5"/><circle cx="250.5" cy="197.7" r="7" fill="#003b5c"/><circle cx="250.5" cy="126.1" r="7" fill="#003b5c"/><text x="24" y="132" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >P*</text><text x="239" y="282" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >Q*</text><text x="16" y="172" font-size="12" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >ATC</text><text x="425" y="182" font-size="18" fill="#2774ae" font-family="Source Sans 3" font-weight="800" >D</text><text x="335" y="245" font-size="18" fill="#d4574a" font-family="Source Sans 3" font-weight="800" >MR</text><text x="377" y="32" font-size="17" fill="#c47b12" font-family="Source Sans 3" font-weight="800" >MC</text><text x="86" y="155" font-size="17" fill="#146c36" font-family="Source Sans 3" font-weight="800" >Profit</text></svg></div><div><div class="gcap">Loss, but P* above AVC: keep operating in the short run<span></span></div><svg viewBox="0 0 540 300" aria-hidden="true"><line x1="60" y1="22" x2="60" y2="258" stroke="#8aa0b2" stroke-width="2.5"/><line x1="60" y1="258" x2="526" y2="258" stroke="#8aa0b2" stroke-width="2.5"/><text x="30" y="30" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >P</text><text x="512" y="284" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >Q</text><polygon points="60.0,141.2 198.2,141.2 198.2,92.6 60.0,92.6" fill="#ffe27a" opacity="0.85"/><polygon points="60.0,92.6 198.2,92.6 198.2,106.4 60.0,106.4" fill="#f2a9a0" opacity="0.9"/><path d="M132.1 32.7 L138.2 41.9 L144.3 50.0 L150.3 57.2 L156.4 63.5 L162.5 69.2 L168.6 74.3 L174.7 78.8 L180.8 82.9 L186.9 86.7 L193.0 90.0 L199.0 93.0 L205.1 95.7 L211.2 98.1 L217.3 100.3 L223.4 102.2 L229.5 103.9 L235.6 105.3 L241.6 106.5 L247.7 107.5 L253.8 108.4 L259.9 109.0 L266.0 109.5 L272.1 109.7 L278.2 109.8 L284.3 109.8 L290.3 109.5 L296.4 109.1 L302.5 108.6 L308.6 107.9 L314.7 107.0 L320.8 106.0 L326.9 104.8 L332.9 103.5 L339.0 102.0 L345.1 100.4 L351.2 98.7 L357.3 96.8 L363.4 94.8 L369.5 92.6 L375.6 90.3 L381.6 87.8 L387.7 85.2 L393.8 82.5 L399.9 79.7 L406.0 76.7 L412.1 73.6 L418.2 70.3 L424.2 66.9 L430.3 63.4 L436.4 59.7 L442.5 56.0 L448.6 52.0 L454.7 48.0 L460.8 43.8 L466.9 39.5 L472.9 35.1 L479.0 30.5 L485.1 25.8" fill="none" stroke="#7b5ea7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M112.8 118.6 L119.1 121.1 L125.4 123.5 L131.7 125.7 L138.0 127.8 L144.3 129.7 L150.6 131.6 L156.9 133.3 L163.3 134.9 L169.6 136.3 L175.9 137.6 L182.2 138.8 L188.5 139.8 L194.8 140.8 L201.1 141.5 L207.4 142.2 L213.7 142.7 L220.0 143.1 L226.3 143.4 L232.6 143.5 L238.9 143.5 L245.2 143.4 L251.5 143.1 L257.9 142.8 L264.2 142.2 L270.5 141.6 L276.8 140.8 L283.1 139.9 L289.4 138.9 L295.7 137.7 L302.0 136.4 L308.3 135.0 L314.6 133.4 L320.9 131.7 L327.2 129.9 L333.5 127.9 L339.8 125.8 L346.1 123.6 L352.5 121.3 L358.8 118.8 L365.1 116.2 L371.4 113.4 L377.7 110.6 L384.0 107.6 L390.3 104.4 L396.6 101.2 L402.9 97.8 L409.2 94.3 L415.5 90.6 L421.8 86.8 L428.1 82.9 L434.4 78.9 L440.7 74.7 L447.1 70.4 L453.4 66.0 L459.7 61.4 L466.0 56.7 L472.3 51.9 L478.6 46.9 L484.9 41.8 L491.2 36.6" fill="none" stroke="#3a9a8a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M86.4 119.8 L92.1 124.7 L97.8 129.4 L103.6 133.7 L109.3 137.7 L115.0 141.4 L120.7 144.7 L126.4 147.7 L132.2 150.4 L137.9 152.8 L143.6 154.9 L149.3 156.6 L155.0 158.1 L160.8 159.1 L166.5 159.9 L172.2 160.4 L177.9 160.5 L183.6 160.3 L189.4 159.8 L195.1 158.9 L200.8 157.8 L206.5 156.3 L212.2 154.5 L218.0 152.4 L223.7 149.9 L229.4 147.1 L235.1 144.0 L240.8 140.6 L246.6 136.9 L252.3 132.8 L258.0 128.4 L263.7 123.7 L269.4 118.7 L275.2 113.4 L280.9 107.7 L286.6 101.7 L292.3 95.4 L298.0 88.7 L303.8 81.8 L309.5 74.5 L315.2 66.9 L320.9 58.9 L326.6 50.7 L332.4 42.1 L338.1 33.2" fill="none" stroke="#c47b12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M60.0 54.5 L67.3 57.3 L74.7 60.0 L82.0 62.8 L89.3 65.5 L96.7 68.3 L104.0 71.1 L111.3 73.8 L118.7 76.6 L126.0 79.3 L133.3 82.1 L140.7 84.8 L148.0 87.6 L155.3 90.3 L162.7 93.1 L170.0 95.9 L177.3 98.6 L184.7 101.4 L192.0 104.1 L199.3 106.9 L206.7 109.6 L214.0 112.4 L221.3 115.1 L228.7 117.9 L236.0 120.7 L243.3 123.4 L250.7 126.2 L258.0 128.9 L265.3 131.7 L272.7 134.4 L280.0 137.2 L287.3 139.9 L294.7 142.7 L302.0 145.5 L309.3 148.2 L316.7 151.0 L324.0 153.7 L331.3 156.5 L338.7 159.2 L346.0 162.0 L353.3 164.7 L360.7 167.5 L368.0 170.2 L375.3 173.0 L382.7 175.8 L390.0 178.5 L397.3 181.3 L404.7 184.0 L412.0 186.8 L419.3 189.5 L426.7 192.3 L434.0 195.0 L441.3 197.8 L448.7 200.6 L456.0 203.3 L463.3 206.1 L470.7 208.8 L478.0 211.6 L485.3 214.3 L492.7 217.1 L500.0 219.8" fill="none" stroke="#2774ae" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M60.0 54.5 L64.4 57.8 L68.8 61.1 L73.2 64.4 L77.6 67.7 L82.0 71.1 L86.4 74.4 L90.8 77.7 L95.2 81.0 L99.6 84.3 L104.0 87.6 L108.4 90.9 L112.8 94.2 L117.2 97.5 L121.6 100.8 L126.0 104.1 L130.4 107.4 L134.8 110.7 L139.2 114.0 L143.6 117.3 L148.0 120.7 L152.4 124.0 L156.8 127.3 L161.2 130.6 L165.6 133.9 L170.0 137.2 L174.4 140.5 L178.8 143.8 L183.2 147.1 L187.6 150.4 L192.0 153.7 L196.4 157.0 L200.8 160.3 L205.2 163.6 L209.6 166.9 L214.0 170.2 L218.4 173.6 L222.8 176.9 L227.2 180.2 L231.6 183.5 L236.0 186.8 L240.4 190.1 L244.8 193.4 L249.2 196.7 L253.6 200.0 L258.0 203.3 L262.4 206.6 L266.8 209.9 L271.2 213.2 L275.6 216.5 L280.0 219.8 L284.4 223.2 L288.8 226.5 L293.2 229.8 L297.6 233.1 L302.0 236.4 L306.4 239.7 L310.8 243.0 L315.2 246.3 L319.6 249.6 L324.0 252.9" fill="none" stroke="#d4574a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="198.2" y1="106.4" x2="198.2" y2="258.0" stroke="#003b5c" stroke-width="2" stroke-dasharray="5 5"/><line x1="60.0" y1="106.4" x2="198.2" y2="106.4" stroke="#003b5c" stroke-width="2" stroke-dasharray="5 5"/><circle cx="198.2" cy="158.4" r="7" fill="#003b5c"/><circle cx="198.2" cy="106.4" r="7" fill="#003b5c"/><text x="24" y="112" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >P*</text><text x="186" y="282" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >Q*</text><text x="16" y="89" font-size="12" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >ATC</text><text x="425" y="182" font-size="18" fill="#2774ae" font-family="Source Sans 3" font-weight="800" >D</text><text x="335" y="245" font-size="18" fill="#d4574a" font-family="Source Sans 3" font-weight="800" >MR</text><text x="377" y="-32" font-size="17" fill="#c47b12" font-family="Source Sans 3" font-weight="800" >MC</text><text x="16" y="153" font-size="12" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >AVC</text></svg></div></div>
+<div class="legend"><span><i class="sw" style="background:#2774ae"></i>Demand</span><span><i class="sw" style="background:#d4574a"></i>MR</span><span><i class="sw" style="background:#c47b12"></i>MC</span><span><i class="sw" style="background:#7b5ea7"></i>ATC</span><span><i class="sw" style="background:#3a9a8a"></i>AVC</span></div>
+<div class="legend" style="margin-top:2px;"><span><i class="sw" style="background:#f2a9a0"></i>Loss if operate (red)</span><span><i class="sw" style="background:#ffe27a"></i>Fixed cost (red + yellow)</span></div>
+<ul>
+<li>P* above ATC: profit = (P* − ATC) × Q*. Barriers keep it there <b>every period</b>.</li>
+<li>If the cost curves are higher so P* is below ATC but above AVC, keep operating in the short run. In the long run the firm shuts down: zero profit.</li>
+</ul>
+<div class="callout"><b>Monopoly vs. perfect competition (TA Week 8):</b> monopoly sells <b>fewer units at a higher price</b> (Q<sub>M</sub> &lt; Q<sub>PC</sub>, P<sub>M</sub> &gt; P<sub>PC</sub>). Consumers lose, the firm gains, total surplus falls by a <b>deadweight loss</b> triangle nobody captures.</div>
+<p class="small" style="margin-top:6px;">No true monopoly exists: every product has a substitute, even for natural monopolies.</p>
+</section></div>
+<div class="row r3">
+<section class="card"><h2><span class="num">6</span> Monopolistic competition</h2>
+<p style="margin-top:8px;">Many firms, a bit of differentiation, <b>no barriers</b>. The short run looks like a monopolist (MR = MC, price off demand, profit). The long run looks like perfect competition.</p>
+<svg viewBox="0 0 540 300" aria-hidden="true"><line x1="60" y1="22" x2="60" y2="258" stroke="#8aa0b2" stroke-width="2.5"/><line x1="60" y1="258" x2="526" y2="258" stroke="#8aa0b2" stroke-width="2.5"/><text x="30" y="30" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >P</text><text x="512" y="284" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >Q</text><path d="M126.0 64.5 L132.1 76.5 L138.2 86.9 L144.3 96.0 L150.3 104.0 L156.4 111.1 L162.5 117.5 L168.6 123.2 L174.7 128.3 L180.8 132.9 L186.9 137.1 L193.0 140.8 L199.0 144.2 L205.1 147.3 L211.2 150.0 L217.3 152.4 L223.4 154.5 L229.5 156.4 L235.6 158.0 L241.6 159.4 L247.7 160.5 L253.8 161.5 L259.9 162.2 L266.0 162.7 L272.1 163.0 L278.2 163.1 L284.3 163.0 L290.3 162.8 L296.4 162.3 L302.5 161.7 L308.6 160.9 L314.7 159.9 L320.8 158.8 L326.9 157.5 L332.9 156.0 L339.0 154.4 L345.1 152.6 L351.2 150.6 L357.3 148.5 L363.4 146.2 L369.5 143.8 L375.6 141.2 L381.6 138.4 L387.7 135.5 L393.8 132.5 L399.9 129.3 L406.0 125.9 L412.1 122.4 L418.2 118.8 L424.2 115.0 L430.3 111.0 L436.4 106.9 L442.5 102.7 L448.6 98.3 L454.7 93.7 L460.8 89.0 L466.9 84.2 L472.9 79.2 L479.0 74.1 L485.1 68.9 L491.2 63.5" fill="none" stroke="#7b5ea7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M86.4 174.2 L92.1 179.8 L97.8 185.0 L103.6 189.9 L109.3 194.4 L115.0 198.5 L120.7 202.2 L126.4 205.6 L132.2 208.7 L137.9 211.3 L143.6 213.7 L149.3 215.6 L155.0 217.2 L160.8 218.4 L166.5 219.3 L172.2 219.8 L177.9 219.9 L183.6 219.7 L189.4 219.2 L195.1 218.2 L200.8 216.9 L206.5 215.2 L212.2 213.2 L218.0 210.8 L223.7 208.1 L229.4 205.0 L235.1 201.5 L240.8 197.7 L246.6 193.5 L252.3 188.9 L258.0 184.0 L263.7 178.7 L269.4 173.1 L275.2 167.1 L280.9 160.7 L286.6 154.0 L292.3 146.9 L298.0 139.4 L303.8 131.6 L309.5 123.4 L315.2 114.9 L320.9 106.0 L326.6 96.7 L332.4 87.1 L338.1 77.1 L343.8 66.8 L349.5 56.1 L355.2 45.0 L361.0 33.6" fill="none" stroke="#c47b12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M77.6 50.3 L116.3 64.1 L155.0 77.9 L193.8 91.7 L232.5 105.5 L271.2 119.3 L309.9 133.1 L348.6 146.9 L387.4 160.7 L426.1 174.6 L464.8 188.4" fill="none" stroke="#2774ae" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"/><path d="M77.6 119.6 L121.6 130.3 L165.6 141.0 L209.6 151.7 L253.6 162.4 L297.6 173.1 L341.6 183.8 L385.6 194.5 L429.6 205.2 L473.6 215.9 L517.6 226.6" fill="none" stroke="#2774ae" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M77.6 123.9 L102.2 135.9 L126.9 147.8 L151.5 159.8 L176.2 171.8 L200.8 183.8 L225.4 195.8 L250.1 207.8 L274.7 219.8 L299.4 231.7 L324.0 243.7" fill="none" stroke="#d4574a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="236.0" y1="158.1" x2="236.0" y2="258.0" stroke="#003b5c" stroke-width="2" stroke-dasharray="5 5"/><line x1="60.0" y1="158.1" x2="236.0" y2="158.1" stroke="#003b5c" stroke-width="2" stroke-dasharray="5 5"/><circle cx="236.0" cy="158.1" r="8" fill="#003b5c"/><text x="68" y="182" font-size="15" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >P₃ = ATC₃</text><text x="222" y="282" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >Q₃</text><text x="86" y="41" font-size="15" fill="#2774ae" font-family="Source Sans 3" font-weight="700" >D₁ (profits attract entry)</text><text x="403" y="189" font-size="18" fill="#2774ae" font-family="Source Sans 3" font-weight="800" >D₃</text><text x="78" y="154" font-size="17" fill="#d4574a" font-family="Source Sans 3" font-weight="800" >MR₃</text><text x="350" y="78" font-size="17" fill="#c47b12" font-family="Source Sans 3" font-weight="800" >MC</text><text x="452" y="84" font-size="16" fill="#7b5ea7" font-family="Source Sans 3" font-weight="800" >ATC</text></svg>
+<ul>
+<li>Profit attracts entrants. Your <b>costs stay the same</b>, but your demand shifts <b>inward</b> and gets <b>more horizontal</b> (customers are more price-elastic).</li>
+<li>Re-maximize each time. Entry stops when <b>P = ATC</b>: zero profit, no one enters or leaves.</li>
+</ul>
+<div class="callout"><b>Gas stations:</b> same fuel, differentiated only by location. You can raise price a little above the competition, but not much. Another station across the street splits your customers.</div>
+</section>
+<section class="card"><h2><span class="num">7</span> Oligopoly: Cournot (quantities)</h2>
+<p style="margin-top:8px;">Few firms, barriers to entry, <b>interdependent</b> decisions. Airbus (A) and Boeing (B): same good, MC = 10 for both, <b>P = 100 − Q<sub>M</sub></b>, Q<sub>M</sub> = Q<sub>A</sub> + Q<sub>B</sub>. Firms pick quantities at the same time.</p>
+<div class="eqline">Residual demand: P = 100 − Q<sub>A</sub> − Q<sub>B</sub><br>MR = 100 − Q<sub>B</sub> − 2Q<sub>A</sub> = MC = 10<br><span style="color:#0d4f78">Reaction function: Q<sub>A</sub> = 45 − 0.5Q<sub>B</sub></span></div>
+<p class="small" style="margin-top:6px;">If Boeing makes 50, Airbus makes 20. If Boeing makes 20, Airbus makes 35. Boeing’s reaction function is symmetric.</p>
+<svg viewBox="0 0 540 330" aria-hidden="true"><line x1="66" y1="26" x2="66" y2="282" stroke="#8aa0b2" stroke-width="2.5"/><line x1="66" y1="282" x2="520" y2="282" stroke="#8aa0b2" stroke-width="2.5"/><text x="36" y="34" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800" ></text><text x="506" y="308" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800" ></text><text x="30" y="18" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >QA (Airbus)</text><text x="430" y="318" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >QB (Boeing)</text><line x1="66.0" y1="158.2" x2="471.0" y2="282.0" stroke="#2774ae" stroke-width="5"/><line x1="66.0" y1="34.5" x2="268.5" y2="282.0" stroke="#146c36" stroke-width="5"/><line x1="234.8" y1="240.8" x2="234.8" y2="209.8" stroke="#9b2c2c" stroke-width="2.5" stroke-dasharray="4 3"/><line x1="234.8" y1="209.8" x2="214.5" y2="209.8" stroke="#9b2c2c" stroke-width="2.5" stroke-dasharray="4 3"/><line x1="66.0" y1="240.8" x2="234.8" y2="240.8" stroke="#9b2c2c" stroke-width="2.5" stroke-dasharray="4 3"/><circle cx="66.0" cy="240.8" r="5" fill="#9b2c2c"/><circle cx="201.0" cy="199.5" r="10" fill="#003b5c"/><line x1="201.0" y1="199.5" x2="201.0" y2="282.0" stroke="#003b5c" stroke-width="2" stroke-dasharray="5 5"/><line x1="66.0" y1="199.5" x2="201.0" y2="199.5" stroke="#003b5c" stroke-width="2" stroke-dasharray="5 5"/><text x="228" y="172" font-size="17" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >Cournot (30, 30)</text><text x="36" y="246" font-size="14" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >15</text><text x="36" y="204" font-size="14" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >30</text><text x="36" y="163" font-size="14" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >45</text><text x="36" y="40" font-size="14" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >90</text><text x="191" y="302" font-size="14" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >30</text><text x="258" y="302" font-size="14" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >45</text><text x="461" y="302" font-size="14" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >90</text><text x="241" y="257" font-size="14" fill="#9b2c2c" font-family="Source Sans 3" font-weight="700" >37.5</text><text x="242" y="214" font-size="14" fill="#9b2c2c" font-family="Source Sans 3" font-weight="700" >26.25</text><text x="291" y="112" font-size="15" fill="#146c36" font-family="Source Sans 3" font-weight="800" >Boeing: QB = 45 − 0.5QA</text><text x="291" y="130" font-size="14" fill="#146c36" font-family="Source Sans 3" font-weight="700" >(plotted as QA = 90 − 2QB)</text><text x="309" y="210" font-size="15" fill="#2774ae" font-family="Source Sans 3" font-weight="800" >Airbus: QA = 45 − 0.5QB</text></svg>
+<div class="callout"><b>Equilibrium:</b> Q<sub>A</sub> = Q<sub>B</sub> = 30, Q<sub>M</sub> = 60, <b>P = 40</b>. Each is best-responding to the other, so nobody wants to change.</div>
+</section>
+<section class="card"><h2><span class="num">8</span> Oligopoly: Bertrand (prices)</h2>
+<p style="margin-top:8px;">Firms pick <b>prices</b>; buyers choose where to buy. At P = 40 each sells 30. Shave to 39 and you take all 61 units, so rivals undercut again and again until <b>P = MC = 10</b>, 45 units each, zero profit. Going to 9.99 loses money.</p>
+<svg viewBox="0 0 540 300" aria-hidden="true"><line x1="66" y1="20" x2="66" y2="256" stroke="#8aa0b2" stroke-width="2.5"/><line x1="66" y1="256" x2="520" y2="256" stroke="#8aa0b2" stroke-width="2.5"/><text x="36" y="28" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >P</text><text x="506" y="282" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >Q</text><path d="M66.0 26.0 L291.0 141.0" fill="none" stroke="#2774ae" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><line x1="66.0" y1="233.0" x2="516.0" y2="233.0" stroke="#c47b12" stroke-width="4"/><text x="102" y="225" font-size="16" fill="#c47b12" font-family="Source Sans 3" font-weight="800" >MC = 10</text><text x="129" y="42" font-size="16" fill="#2774ae" font-family="Source Sans 3" font-weight="800" >D: P = 100 − Q</text><circle cx="268.5" cy="129.5" r="9" fill="#9b2c2c"/><line x1="268.5" y1="129.5" x2="268.5" y2="256.0" stroke="#9b2c2c" stroke-width="1.8" stroke-dasharray="4 4"/><line x1="66.0" y1="129.5" x2="268.5" y2="129.5" stroke="#9b2c2c" stroke-width="1.8" stroke-dasharray="4 4"/><text x="280" y="120" font-size="16" fill="#9b2c2c" font-family="Source Sans 3" font-weight="800" >Monopoly</text><circle cx="336.0" cy="164.0" r="9" fill="#003b5c"/><line x1="336.0" y1="164.0" x2="336.0" y2="256.0" stroke="#003b5c" stroke-width="1.8" stroke-dasharray="4 4"/><line x1="66.0" y1="164.0" x2="336.0" y2="164.0" stroke="#003b5c" stroke-width="1.8" stroke-dasharray="4 4"/><text x="348" y="154" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >Cournot duopoly</text><circle cx="471.0" cy="233.0" r="9" fill="#146c36"/><line x1="471.0" y1="233.0" x2="471.0" y2="256.0" stroke="#146c36" stroke-width="1.8" stroke-dasharray="4 4"/><line x1="66.0" y1="233.0" x2="471.0" y2="233.0" stroke="#146c36" stroke-width="1.8" stroke-dasharray="4 4"/><text x="463" y="201" font-size="16" fill="#146c36" font-family="Source Sans 3" font-weight="800" text-anchor="end" >Perfect competition = Bertrand</text><text x="32" y="170" font-size="14" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >40</text><text x="32" y="136" font-size="14" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >55</text><text x="32" y="253" font-size="14" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >10</text><text x="258" y="276" font-size="14" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >45</text><text x="326" y="276" font-size="14" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >60</text><text x="461" y="276" font-size="14" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >90</text></svg>
+<table class="ft" style="margin-top:6px;font-size:16px;">
+<tr><th>Structure</th><th>P</th><th>Q</th><th>Profits · consumer surplus</th></tr>
+<tr><td>Perfect competition</td><td>10</td><td>90</td><td>Zero · highest</td></tr>
+<tr><td>Bertrand (2 firms)</td><td>10</td><td>90</td><td>Same as perfect comp.</td></tr>
+<tr><td>Cournot (2 firms)</td><td>40</td><td>60</td><td>Some · in the middle</td></tr>
+<tr><td>Monopoly</td><td>55</td><td>45</td><td>Highest · suffers most</td></tr>
+</table>
+<div class="callout"><b>Which is right?</b> Both are logically sound; they assume different things. Real concentrated industries never look like perfect competition, so <b>Cournot fits the data far better</b>.</div>
+</section></div>
+<div class="row r2">
+<section class="card"><h2><span class="num">9</span> Game theory: payoff tables</h2>
+<p style="margin-top:8px;">Game theory covers situations where <b>your outcome depends on what others do</b>. A <b>payoff table</b> lists every player’s “happiness” under every combination of actions. Payoffs are listed (row player, column player).</p>
+<div class="split" style="grid-template-columns:1fr 1fr;">
+<div class="mini"><strong>Best response</strong>The optimal action given a hypothetical action by the others.</div>
+<div class="mini"><strong>Dominant strategy</strong>An action that is a best response to <b>every</b> action of the others.</div>
+</div>
+<div class="callout" style="margin-top:8px;"><b>Nash equilibrium:</b> a combination of actions where <b>no player wants to deviate</b>.</div>
+<div class="twocol" style="margin-top:8px;">
+<div><div class="gcap">Prisoner’s dilemma<span>Snitching is dominant. Gold cell = Nash equilibrium.</span></div><table class="pay"><tr><td class="hd" style="background:none"></td><td class="hd" colspan="2">Prisoner 2</td></tr>
+<tr><td class="hd" style="background:none"></td><td class="rh">Keep quiet</td><td class="rh">Snitch</td></tr>
+<tr><td class="rh">Keep quiet</td><td>(−1, −1)</td><td>(−3, 0)</td></tr>
+<tr><td class="rh">Snitch</td><td>(0, −3)</td><td class="ne">(−2, −2)</td></tr></table></div>
+<div>
+<div class="mini" style="margin-top:6px;"><strong>Why it matters</strong>Both go to jail 2 years each. If both kept quiet, each would do <b>1 year fewer</b>. Selfish choices leave everyone worse off, the opposite of the invisible hand.</div>
+<div class="mini" style="margin-top:8px;"><strong>How people escape it</strong>Communication or commitment, social norms (guilt, peer pressure), and <b>repetition and reputation</b>.</div>
+</div></div>
+<div class="twocol" style="margin-top:8px;">
+<div><div class="gcap">Split or Steal (game show)<span>Payoffs to (Steven, Sarah). Stealing is a dominant strategy.</span></div><table class="pay sm"><tr><td class="hd" style="background:none"></td><td class="hd" colspan="2">Sarah</td></tr><tr><td class="hd" style="background:none"></td><td class="rh">Split</td><td class="rh">Steal</td></tr><tr><td class="rh">Steven: Split</td><td>(£50,000, £50,000)</td><td>(£0, £100,000)</td></tr><tr><td class="rh">Steven: Steal</td><td>(£100,000, £0)</td><td>(£0, £0)</td></tr></table></div>
+<div class="mini" style="margin-top:6px;"><strong>Not covered</strong>Mixed strategies (picking an action with some probability) and sequential games (moving one after the other). Class question: how would you bring human emotions into the Split or Steal problem?</div>
+</div>
+<div class="callout"><b>Takeaway:</b> anticipate how others may act, then work out your best response. Class (Nov 7): will you go left or right, pick the high price or the low price?</div>
+</section>
+<section class="card"><h2><span class="num">10</span> Cournot as a game, and collusion</h2>
+<p style="margin-top:8px;">Simplify: each firm may pick only <b>Q = 22.5</b> (half of the monopolist’s 45) or <b>Q = 30</b> (the Cournot quantity). Payoffs are profits, (Airbus, Boeing).</p>
+<table class="pay"><tr><td class="hd" style="background:none"></td><td class="hd" colspan="2">Boeing</td></tr>
+<tr><td class="hd" style="background:none"></td><td class="rh">Monopolist Q<br>(22.5)</td><td class="rh">Cournot Q<br>(30)</td></tr>
+<tr><td class="rh">Monopolist Q (22.5)</td><td>(1012.5, 1012.5)</td><td>(843.75, 1125)</td></tr>
+<tr><td class="rh">Cournot Q (30)</td><td>(1125, 843.75)</td><td class="ne">(900, 900)</td></tr></table>
+<p class="small" style="margin-top:8px;text-align:center;"><b>Cournot Q is dominant.</b> Both end at (900, 900), though both would earn 1012.5 acting like one monopolist. Same logic as the prisoner’s dilemma.</p>
+<div class="mini" style="margin-top:8px;"><strong>Why 22.5?</strong>If Airbus and Boeing merged into one firm, it would pick the monopoly quantity of <b>45</b> (MR = MC). Splitting that in half gives 22.5 each: they behave like one monopolist, keeping quantities low and prices high. Cournot’s 30 each is bigger than that.</div>
+<div class="split">
+<div class="mini"><strong>Tacit collusion</strong>Competitors “cooperate” without communicating (e.g., tit-for-tat). Not necessarily illegal.</div>
+<div class="mini"><strong>Explicit collusion</strong>Firms communicate (e.g., price fixing). <b>Illegal per se.</b></div>
+</div>
+<div class="callout"><b>ADM price-fixing scandal:</b> the lysine price-fixing conspiracy at Archer Daniels Midland. Collusion helps the firms, but <b>customers are worse off and there is a deadweight loss</b>.</div>
+</section></div>
+<div class="row r3">
+<section class="card"><h2><span class="num">11</span> Regulation: surplus and deadweight loss</h2>
+<p style="margin-top:8px;">Regulation comes as <b>price controls</b> (ceilings, floors), <b>quantity controls</b>, and <b>taxes, subsidies or tariffs</b>. For each, ask two things: <b>who wins and loses?</b> and <b>is there a deadweight loss?</b></p>
+<div class="split">
+<div class="mini"><strong>Consumer surplus</strong>Area below demand, above the price.</div>
+<div class="mini"><strong>Producer surplus</strong>Area above supply, below the price.</div>
+</div>
+<div class="callout"><b>Deadweight loss</b> = surplus that could have been captured by someone but is captured by no one, because fewer units trade than the efficient quantity.</div>
+<div class="eqline" style="margin-top:10px;">Avocados: D: P = 70 − 2Q, S: P = 10 + Q<br>Equilibrium: Q* = 20, P* = 30<br>CS = ½ × 20 × (70 − 30) = <b>400</b><br>PS = ½ × 20 × (30 − 10) = <b>200</b></div>
+<div class="eqline" style="margin-top:8px;">Only 16 units sell: WTP = 70 − 2(16) = 38, cost = 10 + 16 = 26<br>DWL = ½ × (20 − 16) × (38 − 26) = <b>24</b></div>
+<p class="small" style="margin-top:8px;">Two causes of DWL in this course: a <b>monopoly</b> (market power) and a <b>tax</b>.</p>
+</section>
+<section class="card"><h2><span class="num">12</span> Taxes: who bears them</h2>
+<p style="margin-top:8px;">Per-unit tax <b>t</b>. Quantity falls. Buyers pay <b>P<sub>B</sub></b> (with tax), sellers keep <b>P<sub>S</sub></b>.</p>
+<div class="eqline c">P<sub>B</sub> = P<sub>S</sub> + t</div>
+<svg viewBox="0 0 540 360" aria-hidden="true"><line x1="70" y1="18" x2="70" y2="330" stroke="#8aa0b2" stroke-width="2.5"/><line x1="70" y1="330" x2="520" y2="330" stroke="#8aa0b2" stroke-width="2.5"/><text x="40" y="26" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >P</text><text x="506" y="356" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >Q</text><polygon points="70.0,166.6 278.0,166.6 278.0,201.0 70.0,201.0" fill="#ffe27a" opacity="0.9"/><polygon points="70.0,201.0 278.0,201.0 278.0,218.2 70.0,218.2" fill="#ffd24a" opacity="0.9"/><polygon points="278.0,166.6 330.0,201.0 278.0,201.0" fill="#ef9a90" opacity="0.95"/><polygon points="278.0,201.0 330.0,201.0 278.0,218.2" fill="#ef9a90" opacity="0.95"/><path d="M70.0 29.0 L291.0 175.2 L512.0 321.4" fill="none" stroke="#2774ae" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M70.0 287.0 L278.0 218.2 L486.0 149.4" fill="none" stroke="#c47b12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><line x1="278.0" y1="166.6" x2="278.0" y2="330.0" stroke="#003b5c" stroke-width="2" stroke-dasharray="5 5"/><line x1="330.0" y1="201.0" x2="330.0" y2="330.0" stroke="#003b5c" stroke-width="2" stroke-dasharray="5 5"/><line x1="70.0" y1="166.6" x2="278.0" y2="166.6" stroke="#003b5c" stroke-width="1.8" stroke-dasharray="4 4"/><line x1="70.0" y1="201.0" x2="330.0" y2="201.0" stroke="#003b5c" stroke-width="1.8" stroke-dasharray="4 4"/><line x1="70.0" y1="218.2" x2="278.0" y2="218.2" stroke="#003b5c" stroke-width="1.8" stroke-dasharray="4 4"/><circle cx="330.0" cy="201.0" r="6" fill="#003b5c"/><circle cx="278.0" cy="166.6" r="6" fill="#003b5c"/><circle cx="278.0" cy="218.2" r="6" fill="#003b5c"/><text x="10" y="169" font-size="13" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >P_B 38</text><text x="10" y="206" font-size="13" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >P₀ 30</text><text x="10" y="230" font-size="13" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >P_S 26</text><text x="254" y="350" font-size="14" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >Q₁ 16</text><text x="326" y="350" font-size="14" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >Q₀ 20</text><text x="168" y="188" font-size="20" fill="#6a5200" font-family="Source Sans 3" font-weight="800" >A</text><text x="168" y="218" font-size="20" fill="#6a5200" font-family="Source Sans 3" font-weight="800" >C</text><text x="285" y="195" font-size="13" fill="#7b1f1f" font-family="Source Sans 3" font-weight="800" >B</text><text x="285" y="211" font-size="13" fill="#7b1f1f" font-family="Source Sans 3" font-weight="800" >D</text><text x="421" y="249" font-size="18" fill="#2774ae" font-family="Source Sans 3" font-weight="800" >D</text><text x="421" y="197" font-size="18" fill="#c47b12" font-family="Source Sans 3" font-weight="800" >S</text></svg>
+<p class="small" style="margin-top:4px;"><b>Consumers lose A + B. Producers lose C + D. Government gets A + C. Deadweight loss = B + D.</b></p>
+<div class="callout"><b>TA Week 8, t = $12:</b> 70 − 2Q = (10 + Q) + 12, so Q = 16, P<sub>B</sub> = 38, P<sub>S</sub> = 26. Buyers pay $8 more (⅔ of the tax), sellers get $4 less (⅓). Revenue = 12 × 16 = 192, DWL = 24.</div>
+</section>
+<section class="card"><h2><span class="num">13</span> Incidence, minimum wage, taxi medallions</h2>
+<div class="split" style="margin-top:10px;">
+<div class="mini"><strong>Remittance ≠ incidence</strong>Who sends the check does not matter in this model. <b>Incidence</b> falls on the <b>more inelastic</b> side, and DWL is smaller when one side is inelastic.</div>
+<div class="mini"><strong>Same answer either way</strong>PS3 Q3: D: P = 200 − 0.2Q, S: P = 100 + 0.3Q, $20 tax. Tax on firms or on buyers: Q = 160, P<sub>B</sub> = $168, P<sub>S</sub> = $148. Buyers bear <b><span class="sf"><span class="sn">2</span><span class="sd">5</span></span></b>, sellers <b><span class="sf"><span class="sn">3</span><span class="sd">5</span></span></b>.</div>
+</div>
+<div class="callout"><b>Extreme case:</b> perfectly inelastic supply, so CS is unchanged, PS falls, and there is <b>no deadweight loss</b>. Perfectly inelastic demand (water): consumers bear it all.</div>
+<div class="split">
+<div class="mini"><strong>Minimum wage (price floor)</strong>Some workers win (A), some lose (D). Firms lose (A + B). DWL = B + D. Circumvention: informal labor, cutting benefits.</div>
+<div class="mini"><strong>Evidence</strong>NJ raised its minimum from $4.25 to $5.05 (Apr 1992). Across 27 top studies, employment effects are <b>very small</b>. With data, economists updated their beliefs.</div>
+</div>
+<div class="split">
+<div class="mini"><strong>Taxi medallions (quantity control)</strong>Fixed medallions capped NYC trips at 0.5M. After Uber and Lyft, quantity more than doubled.</div>
+<div class="mini"><strong>Winners and losers</strong>Riders win (A + B). Some drivers lose (A), some win (C). Efficiency gain = B + C. Medallion owners were the biggest losers.</div>
+</div>
+<div class="callout"><b>Takeaways:</b> regulation takes many forms, creates winners and losers, and can create deadweight loss.</div>
+</section></div>
+<section class="card">
+<h2><span class="num gold">✓</span> Sample Test Questions</h2>
+<p class="small" style="margin-top:6px;">From the Sample Final Exam. These eight are the ones that test Module 4: market structures, game theory, and monopoly.</p>
+<div class="row r3" style="margin-top:10px;"><div class="mini qcard"><div class="tag">Q3 · collusion</div><p class="qtext">What company was involved in the famous price-fixing case we saw in class, and what was the product that they were colluding on?</p><ol class="choices" type="a"><li class="ans">Archer-Daniels-Midland; lysine</li><li>JBS; beef</li><li>Air France; airline tickets</li><li>Heineken; beer</li><li>Michael Foods; eggs</li></ol><div class="callout"><b>Answer: (a).</b> The class watched a video on the ADM lysine price-fixing scandal. Explicit collusion is illegal per se.</div></div><div class="mini qcard"><div class="tag">Q10 · Nash equilibrium</div><p class="qtext">How many Nash equilibrium or equilibria (if any) are in this game? (Consider pure strategies only.)</p><table class="pay sm"><tr><td class="hd" style="background:none"></td><td class="hd" colspan="2">Fred</td></tr>
+<tr><td class="hd" style="background:none"></td><td class="rh">Opera</td><td class="rh">Bowling</td></tr>
+<tr><td class="rh">Wilma: Opera</td><td>5, 3</td><td>0, 0</td></tr>
+<tr><td class="rh">Wilma: Bowling</td><td>0, 0</td><td>2, 5</td></tr></table><ol class="choices" type="a"><li>None</li><li>One</li><li class="ans">Two</li><li>Three</li><li>Four</li></ol><div class="callout"><b>Answer: (c).</b> Two: both play Opera (5, 3), or both play Bowling (2, 5). At each, neither player gains by switching.</div></div><div class="mini qcard"><div class="tag">Q12 · monopoly vs. perfect competition</div><p class="qtext">Imagine that a market goes from perfect competition to perfect monopoly. Which of the following is NOT true:</p><ol class="choices" type="a"><li>There would be a deadweight loss</li><li class="ans">The equilibrium quantity would increase</li><li>Consumer surplus would decrease</li><li>The price would increase</li><li>Producer surplus would increase</li></ol><div class="callout"><b>Answer: (b).</b> Quantity would fall. The monopolist raises price, which cuts quantity, to reach MR = MC.</div></div></div>
+<div class="row r3" style="margin-top:12px;"><div class="mini qcard"><div class="tag">Q13 · price taker vs. price searcher</div><p class="qtext">A difference between a price taker and a price searcher is that:</p><ol class="choices" type="a"><li>the taker always makes smaller profits</li><li>the taker has a greater demand for his or her product</li><li class="ans">the slope of the demand curves that he or she faces</li><li>All statements are incorrect (i.e. “none of the above”).</li></ol><div class="callout"><b>Answer: (c).</b> A searcher faces a downward-sloping demand curve. A taker faces a horizontal line.</div></div><div class="mini qcard"><div class="tag">Q17 · shut-down rule</div><p class="qtext">Pink’s Hot Dogs: all fixed costs are sunk. At the profit-maximizing quantity, P = $10, MC = $5, AVC = $5, ATC = $11. Operate or shut down for the year?</p><ol class="choices" type="a"><li class="ans">Operate, because the price is higher than the average variable cost.</li><li>Shut down, because the price is lower than the average total cost.</li><li>Operate, because the price is higher than the marginal cost.</li><li>Shut down, because the price is equal to the marginal cost.</li></ol><div class="callout"><b>Answer: (a).</b> Operate while P ≥ AVC (10 &gt; 5). The firm loses money since P &lt; ATC, but shutting down loses even more.</div></div><div class="mini qcard"><div class="tag">Q18 · dominant strategy</div><p class="qtext">Payoff matrix for two firms investing in R&amp;D in the diaper business. Which statement is correct?</p><table class="pay sm"><tr><td class="hd" style="background:none"></td><td class="hd" colspan="2">Kimberly Clark</td></tr>
+<tr><td class="hd" style="background:none"></td><td class="rh">Invest in R&amp;D</td><td class="rh">Do not invest</td></tr>
+<tr><td class="rh">P&amp;G: Invest</td><td>40, 20</td><td>80, −20</td></tr>
+<tr><td class="rh">P&amp;G: Do not</td><td>−20, 60</td><td>60, 40</td></tr></table><ol class="choices" type="a"><li>P&amp;G’s dominant strategy is to invest in R&amp;D; Kimberly Clark’s is not to invest.</li><li>P&amp;G’s dominant strategy is not to invest; Kimberly Clark’s is to invest.</li><li>The dominant strategy for both is not to engage in R&amp;D.</li><li class="ans">The dominant strategy for both is to engage in R&amp;D.</li></ol><div class="callout"><b>Answer: (d).</b> Whatever Kimberly Clark does, P&amp;G does better investing (40 &gt; −20, 80 &gt; 60). The same holds for Kimberly Clark (20 &gt; −20, 60 &gt; 40).</div></div></div>
+<div class="row r2" style="margin-top:12px;grid-template-columns:1fr 1fr;"><div class="mini qcard"><div class="tag">Q21 · price taker, short run (data for Q19 to Q21)</div><p class="qtext">Firm X operates in a price takers’ market with the cost data below. If the price of X is $26, the firm will:</p><div style="max-width:430px;margin:0 auto;"><table class="qt"><tr><th>Output</th><th>AFC</th><th>AVC</th><th>ATC</th><th>MC</th></tr><tr><td>1</td><td>80.00</td><td>20.00</td><td>100.00</td><td>20</td></tr><tr><td>2</td><td>40.00</td><td>18.50</td><td>58.00</td><td>16</td></tr><tr><td>3</td><td>26.66</td><td>17.37</td><td>44.00</td><td>16</td></tr><tr><td>4</td><td>20.00</td><td>16.25</td><td>36.25</td><td>13</td></tr><tr><td>5</td><td>16.00</td><td>15.40</td><td>31.40</td><td>12</td></tr><tr><td>6</td><td>13.33</td><td>15.00</td><td>28.33</td><td>13</td></tr><tr><td>7</td><td>11.42</td><td>14.87</td><td>26.29</td><td>14</td></tr><tr><td>8</td><td>10.00</td><td>16.13</td><td>26.13</td><td>25</td></tr><tr><td>9</td><td>8.88</td><td>17.68</td><td>26.56</td><td>30</td></tr><tr><td>10</td><td>8.00</td><td>19.30</td><td>27.30</td><td>34</td></tr><tr><td>11</td><td>7.27</td><td>21.18</td><td>28.45</td><td>40</td></tr><tr><td>12</td><td>6.66</td><td>23.34</td><td>30.00</td><td>47</td></tr><tr><td>13</td><td>6.15</td><td>25.77</td><td>31.92</td><td>55</td></tr></table></div><ol class="choices" type="a"><li>shut down in the short run.</li><li class="ans">produce 8 units at an economic loss of $1.04.</li><li>produce 9 units at an economic loss of $5.</li><li>produce 8 units at an economic loss of $9.</li></ol><div class="callout"><b>Answer: (b).</b> Choose the output where MC is closest to P without exceeding it: 8 units (MC = 25). Loss = 8 × (26 − 26.13) ≈ $1.04. P &gt; AVC (16.13), so it does not shut down.</div></div><div class="mini qcard"><div class="tag">Q23 · monopoly profit</div><p class="qtext">What would you be willing to pay for the right to produce this good, for which the cost and revenue conditions are drawn?</p><div style="max-width:430px;margin:0 auto;"><svg viewBox="0 0 400 270" aria-hidden="true"><line x1="52" y1="14" x2="52" y2="252" stroke="#8aa0b2" stroke-width="2.5"/><line x1="52" y1="252" x2="380" y2="252" stroke="#8aa0b2" stroke-width="2.5"/><text x="22" y="22" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800" ></text><text x="366" y="278" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800" ></text><line x1="52.0" y1="150.0" x2="380.0" y2="150.0" stroke="#3a6ea5" stroke-width="4"/><line x1="52.0" y1="196.0" x2="300.0" y2="196.0" stroke="#3a6ea5" stroke-width="3"/><line x1="60.0" y1="30.0" x2="380.0" y2="190.0" stroke="#2774ae" stroke-width="4"/><line x1="60.0" y1="30.0" x2="250.0" y2="196.0" stroke="#c47b12" stroke-width="4"/><line x1="180.0" y1="90.0" x2="180.0" y2="196.0" stroke="#003b5c" stroke-width="1.8" stroke-dasharray="4 4"/><line x1="52.0" y1="90.0" x2="180.0" y2="90.0" stroke="#003b5c" stroke-width="1.8" stroke-dasharray="4 4"/><line x1="180.0" y1="90.0" x2="180.0" y2="150.0" stroke="#003b5c" stroke-width="1.8"/><text x="36" y="36" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >a</text><text x="36" y="96" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >h</text><text x="36" y="156" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >e</text><text x="36" y="202" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >i</text><text x="188" y="86" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >b</text><text x="160" y="168" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >d</text><text x="296" y="172" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >c</text><text x="174" y="218" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >f</text><text x="254" y="218" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800" >g</text><circle cx="180.0" cy="90.0" r="4" fill="#003b5c"/><circle cx="180.0" cy="150.0" r="4" fill="#003b5c"/><circle cx="300.0" cy="150.0" r="4" fill="#003b5c"/><text x="318" y="142" font-size="15" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >AC = MC</text><text x="208" y="68" font-size="15" fill="#2774ae" font-family="Source Sans 3" font-weight="800" >Demand</text><text x="212" y="224" font-size="15" fill="#c47b12" font-family="Source Sans 3" font-weight="800" >MR</text></svg></div><ol class="choices" type="a"><li>abh</li><li class="ans">hbde</li><li>edif</li><li>bdc</li><li>dfg</li></ol><div class="callout"><b>Answer: (b).</b> The monopoly profit rectangle <b>hbde</b>. abh is consumer surplus, edif is total variable cost, and bdc is the deadweight loss of not being at P = MC.</div></div></div>
+</section>
+<footer>Built only from Module 4 course materials: M4 slides, class captions, live-class captions (Nov 7 and Nov 14), TA Office Hours 6, 7 and 8, and the sample final with solutions.</footer>
+</div><script>document.title = "H=" + document.documentElement.scrollHeight;</script></body></html>

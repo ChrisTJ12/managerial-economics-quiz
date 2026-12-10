@@ -1,0 +1,565 @@
+--- M1 ## 1 Think like an economist
+There is no formula in this section. The only "equation" is the idea that decisions are about trade-offs, which comes back as \(MB = MC\) in section 3.
+
+--- M1 ## 2 Firm value
+The slide titled "Goal: Maximize Long-Term Profitability" writes firm value as a sum over years:
+
+$$V = (R_0 - C_0) + \frac{R_1 - C_1}{1 + r} + \frac{R_2 - C_2}{(1 + r)^2} + \frac{R_3 - C_3}{(1 + r)^3} + \dots$$
+
+- \(V\): value of the firm (present discounted value of future profits).
+- Subscript: the year (0 is today).
+- \(R_t\): revenue in year \(t\). \(C_t\): cost in year \(t\). So \(R_t - C_t\) is that year's profit.
+- \(r\): discount rate (think of the market interest rate; the finance course covers how to choose it).
+- \(1 + r\): why a dollar tomorrow is worth less than a dollar today.
+
+--- M1 ## 3 Marginal analysis
+$$MC = \frac{\Delta TC}{\Delta Q} = \frac{TC_{\text{new}} - TC_{\text{old}}}{Q_{\text{new}} - Q_{\text{old}}}$$
+
+- \(MC\): marginal cost, the extra cost of one more unit.
+- \(TC\): total cost. \(\Delta\): "change in". \(Q\): quantity.
+
+$$MB = MC \quad \text{(optimal scale)}$$
+
+- \(MB\): marginal benefit (for a firm, the extra revenue from one more unit).
+- Rule: if \(MB > MC\), do more; if \(MB < MC\), do less; at \(MB = MC\), stop.
+
+If the table never shows \(MB\) exactly equal to \(MC\), stop at the last unit whose \(MB\) is still above its \(MC\).
+
+--- M1 ## 4 Supply and demand
+There is no calculation here. The shape of the curves:
+- Demand slopes down: \(\frac{\Delta Q_D}{\Delta P} < 0\).
+- Supply slopes up: \(\frac{\Delta Q_S}{\Delta P} > 0\).
+- Excess supply at price \(P > P_e\): \(Q_S > Q_D\). Excess demand at price \(P < P_e\): \(Q_D > Q_S\).
+
+--- M1 ## 5 Willingness to pay
+- Quantity demanded at price \(P\) = number of buyers with \(WTP \ge P\) (many buyers, one unit each), or number of units whose marginal WTP is at least \(P\) (one buyer, many units).
+- Rule for who buys: buy if \(WTP \ge P\).
+
+--- M1 ## 6 Consumer surplus
+Discrete:
+$$CS = \sum_{\text{buyers}} (WTP_i - P)$$
+
+Continuous, linear demand:
+$$CS = \frac{1}{2} \times Q \times (P_{\text{choke}} - P)$$
+
+- \(WTP_i\): buyer \(i\)'s willingness to pay. \(P\): price paid.
+- \(Q\): quantity sold at price \(P\) (the base of the triangle).
+- \(P_{\text{choke}}\): the price where quantity demanded is zero (the intercept of the inverse demand on the price axis). The height of the triangle is \(P_{\text{choke}} - P\).
+
+Revenue (the rectangle under the price):
+$$\text{Revenue} = P \times Q$$
+
+--- M1 ## 7 Market equilibrium
+$$Q_D = Q_S \quad \Longrightarrow \quad P^*$$
+$$Q^* = Q_D(P^*) = Q_S(P^*)$$
+
+- \(Q_D\): quantity demanded, \(Q_S\): quantity supplied, \(P^*\) and \(Q^*\): equilibrium price and quantity (also written \(P_e, Q_e\)).
+- Excess supply at \(P > P^*\): \(Q_S - Q_D > 0\). Excess demand at \(P < P^*\): \(Q_D - Q_S > 0\).
+
+--- M1 ## 8 Comparative statics
+There are no calculations, only direction rules:
+
+| Shift | Equilibrium price | Equilibrium quantity |
+|---|---|---|
+| Demand right | up | up |
+| Demand left | down | down |
+| Supply right | down | up |
+| Supply left | up | down |
+| Both right | ? | up |
+| Both left | ? | down |
+| Demand right, supply left | up | ? |
+| Demand left, supply right | down | ? |
+
+(The last two rows follow from combining the single-shift rows. The TA's general rule is that with both shifting you know exactly one of the two directions.)
+
+--- M1 ## 9 Mathematical representation of demand and supply
+General line, and the demand/supply version:
+$$Y = b + aX \qquad Q = b + aP$$
+
+Inverse form (price as a function of quantity):
+$$P = \alpha - \beta Q_D \;\; \text{(demand)} \qquad P = \gamma + \delta Q_S \;\; \text{(supply)}$$
+
+- \(\alpha\): vertical (price) intercept of demand. \(\beta\): slope magnitude of inverse demand.
+- \(\gamma\): price intercept of supply. \(\delta\): slope of inverse supply.
+
+Equilibrium from the inverse forms (set prices equal):
+$$\alpha - \beta Q^* = \gamma + \delta Q^* \;\Longrightarrow\; Q^* = \frac{\alpha - \gamma}{\beta + \delta}$$
+
+--- M1 ## 10 Change in quantity demanded vs. change in demand
+There is no new formula. The related ones:
+- Substitutes: cross-price elasticity \(> 0\) (pricier substitute raises demand for my good). Complements: cross-price elasticity \(< 0\). (Module 2.)
+- Normal good: income elasticity \(> 0\), so higher income raises demand. Inferior good: income elasticity \(< 0\). (Module 2.)
+
+--- M1 ## New: Fixed supply (a vertical supply curve)
+Vertical supply: \(Q_S = \bar{Q}\) (a constant, for any price).
+Equilibrium: \(Q^* = \bar{Q}\). Then \(P^*\) comes from demand: if \(Q_D = a - bP\), then \(P^* = \frac{a - \bar{Q}}{b}\).
+
+--- M1 ## New: Revenue when the price changes
+$$TR = P \times Q \qquad \Delta TR = P_1 Q_1 - P_0 Q_0$$
+
+- \(TR\): total revenue. \(P_0, Q_0\): old price and quantity. \(P_1, Q_1\): new price and quantity.
+
+--- M1 ## New: Gender pay gap and the promotion margin
+None.
+
+--- M2 ## 1 What elasticity measures
+General definition:
+$$E = \frac{\%\Delta Q}{\%\Delta P}$$
+
+**Method 1, base-point** (the first point is the base):
+$$E = \frac{\dfrac{Q_1 - Q_0}{Q_0}}{\dfrac{P_1 - P_0}{P_0}}$$
+
+**Method 1, arc (midpoint)** (divide by the averages):
+$$E = \frac{\dfrac{Q_1 - Q_0}{\frac{Q_0 + Q_1}{2}}}{\dfrac{P_1 - P_0}{\frac{P_0 + P_1}{2}}}$$
+
+**Method 2, whole curve (point elasticity):**
+$$E = \frac{dQ}{dP} \times \frac{P}{Q}$$
+
+- \(Q_0, P_0\): quantity and price at the starting (base) point. \(Q_1, P_1\): quantity and price at the new point.
+- \(\%\Delta Q\): percent change in quantity demanded. \(\%\Delta P\): percent change in price.
+- \(\frac{dQ}{dP}\): the slope of the demand curve with **Q on the left** (Q as a function of P). For \(Q = a - bP\), it is \(-b\).
+- \(\frac{P}{Q}\): the ratio of price to quantity at the point you care about.
+
+--- M2 ## 2 Income and cross-price elasticity
+$$E_{\text{income}} = \frac{\%\Delta Q}{\%\Delta \text{income}} \qquad E_{\text{cross}} = \frac{\%\Delta Q_{\text{my good}}}{\%\Delta P_{\text{other good}}}$$
+
+- \(\%\Delta Q\): percent change in quantity demanded of the good in question.
+- \(\%\Delta\text{income}\): percent change in consumers' income.
+- \(\%\Delta P_{\text{other good}}\): percent change in the *other* good's price.
+
+Sign rules: income elasticity \(> 0\) normal, \(> 1\) luxury, \(< 0\) inferior. Cross-price elasticity \(> 0\) substitute, \(< 0\) complement.
+
+--- M2 ## 3 Own-price elasticity
+$$E = \frac{\%\Delta Q}{\%\Delta P} \quad (\text{always} < 0)$$
+
+- Elastic: \(E < -1\), i.e., \(|E| > 1\). Inelastic: \(-1 < E < 0\), i.e., \(|E| < 1\). Unit elastic: \(E = -1\).
+
+To predict a quantity change from a known elasticity:
+$$\%\Delta Q = E \times \%\Delta P$$
+
+--- M2 ## 4 Elasticity changes along a linear demand curve
+For \(Q = a - bP\):
+$$E(P) = -b \times \frac{P}{Q} = \frac{-bP}{a - bP}$$
+
+- The slope is the constant \(-b\). \(P\) and \(Q\) are the price and quantity at the point.
+- Unit elasticity (\(E = -1\)) at \(P = \frac{a}{2b}\) and \(Q = \frac{a}{2}\) (the midpoint; my algebra from the formula above).
+
+--- M2 ## 5 Elasticity from a full demand curve
+$$E = \frac{dQ}{dP} \times \frac{P}{Q}$$
+
+For \(Q = A - B \cdot P\): \(\frac{dQ}{dP} = -B\), so
+$$E = -B \times \frac{P}{Q}$$
+
+Four steps: (1) get \(Q = \dots\) (flip the inverse demand); (2) take \(\frac{dQ}{dP}\), the coefficient of \(P\); (3) find \(Q\) at the given \(P\); (4) plug in.
+
+Constant-elasticity demand \(Q = A \cdot P^{\varepsilon}\) has \(E = \varepsilon\) at every point (see "New: Constant-elasticity demand").
+
+--- M2 ## 6 Total revenue and elasticity
+$$TR = P \times Q \qquad \%\Delta TR \approx \%\Delta P + \%\Delta Q$$
+
+| Demand | Price up | Price down |
+|---|---|---|
+| Elastic, \(E < -1\) | TR falls | TR rises |
+| Unit elastic, \(E = -1\) | TR unchanged | TR unchanged |
+| Inelastic, \(-1 < E < 0\) | TR rises | TR falls |
+
+--- M2 ## 7 Marginal revenue: the three-step method
+$$MR = \frac{dTR}{dQ} \qquad TR = P(Q) \times Q$$
+
+For a linear inverse demand \(P = \alpha - \beta Q\):
+$$TR = \alpha Q - \beta Q^2 \quad \Rightarrow \quad MR = \alpha - 2\beta Q$$
+
+- \(\alpha\): price-axis intercept. \(\beta\): slope magnitude of the inverse demand.
+- Derivative rules used: \(\frac{d}{dQ}(\text{constant}) = 0\), \(\frac{d}{dQ}(bQ) = b\), \(\frac{d}{dQ}(cQ^2) = 2cQ\).
+
+--- M2 ## 8 Marginal revenue and price
+$$MR = P \times \left(1 - \frac{1}{|E|}\right)$$
+
+- \(P\): price at the point. \(|E|\): the *absolute value* of the own-price elasticity at that point.
+
+For \(Q = a - bP\), i.e., \(P = \frac{a}{b} - \frac{Q}{b}\): \(MR = \frac{a}{b} - \frac{2Q}{b}\). MR hits 0 at \(Q = \frac{a}{2}\), the midpoint.
+
+Run it backwards to get elasticity from a price and an MR (TA Week 3 slide, "use 2"):
+$$E = -\frac{P}{P - MR}$$
+
+--- M2 ## 9 Profit maximization: MR = MC
+$$\text{Profit} = TR - TC \qquad \frac{d(\text{Profit})}{dQ} = MR - MC = 0 \;\Rightarrow\; MR = MC$$
+
+- \(MC = \frac{dTC}{dQ}\). Then price from inverse demand at \(Q^*\): \(P^* = P(Q^*)\).
+- If \(MR > MC\): raise \(Q\) (lower the price). If \(MR < MC\): cut \(Q\) (raise the price).
+
+--- M2 ## 10 Markup rule (Ramsey pricing)
+$$P^* = \frac{MC}{1 - \dfrac{1}{|E|}}$$
+
+- \(MC\): marginal cost. \(|E|\): absolute value of own-price elasticity (greater than 1).
+- Derivation: \(MR = P(1 - \frac{1}{|E|}) = MC\), then divide by \(\left(1 - \frac{1}{|E|}\right)\).
+
+Same rule, rearranged as the **"markup as a share of price" form** (the course just calls it the markup rule): the markup as a share of the price equals one over the elasticity:
+$$\frac{P - MC}{P} = \frac{1}{|E|}$$
+
+(TA Week 3 slide: "set \(MR = MC\) \(\Rightarrow\) \(\frac{P - MC}{P} = -\frac{1}{E_D}\)".) **Two sign conventions, one rule:** the professor's slides write the formula with \(|E|\); the lecture notes write \(P = \frac{MC}{1 + \frac{1}{E_D}}\) with the signed (negative) \(E_D\). They are the same thing.
+
+--- M2 ## 11 Estimating demand with linear regression
+$$Q = a + bP \qquad E = b \times \frac{P}{Q}$$
+
+- \(a\): intercept. \(b\): estimated price coefficient (negative for demand). \(Q\) here is the predicted quantity at price \(P\).
+- OLS: choose \(a\) and \(b\) to minimize \(\sum (\text{error})^2\).
+
+--- M2 ## 12 Reading regression output
+$$Q = a + b_1 P + b_2 P_{\text{comp}} + b_3 \,\text{Income} + \dots$$
+
+- Each \(b_i\): the change in \(Q\) from a one-unit rise in that variable, holding the others fixed.
+- Significance rule of thumb: \(|t| > 2\).
+- \(R^2\): fraction of the variation in \(Q\) explained.
+
+--- M2 ## 13 Three ways to learn demand
+There are no new formulas. The survey method builds the demand staircase from stated WTP (see Module 1, section 5), then applies \(MR = MC\).
+
+--- M2 ## 14 Correlation is not causation
+None. This is a logic section.
+
+--- M2 ## 15 Opportunity cost and relevant costs
+$$\text{Accounting profit} = \text{Revenue} - \text{Costs (explicit)}$$
+$$\text{Economic profit} = \text{Revenue} - \text{Costs} - \text{Opportunity cost}$$
+
+- Opportunity cost: the value of the next best alternative (e.g., the salary you give up).
+
+--- M2 ## ★ TA takeaways for Module 2
+$$E = \frac{\%\Delta Q}{\%\Delta P} \qquad E = \frac{dQ}{dP}\times\frac{P}{Q} \qquad MR = P\left(1 - \frac{1}{|E|}\right) \qquad MR = \frac{dTR}{dQ}$$
+
+--- M2 ## New: Break-even quantity
+$$Q_{BE} = \frac{FC}{P - AVC} \qquad \text{Profit} = (P - AVC) \times Q - FC$$
+
+- \(FC\): fixed cost. \(AVC\): average variable cost per unit. \(P - AVC\): contribution per unit.
+
+--- M2 ## New: Revenue-maximizing price vs. profit-maximizing price
+$$\text{Max revenue: } MR = 0 \;\Rightarrow\; E = -1 \qquad \text{Max profit: } MR = MC$$
+
+--- M2 ## New: Choke price and demand with several variables
+$$P_{\text{choke}}: \; Q(P) = 0 \qquad E_{\text{cross}} = \frac{\partial Q}{\partial P_{\text{other}}} \times \frac{P_{\text{other}}}{Q}$$
+
+--- M2 ## New: Constant-elasticity (iso-elastic) demand
+$$Q = A \cdot P^{\varepsilon} \;\Rightarrow\; E = \varepsilon \text{ at every point}$$
+
+--- M2 ## New: Why elasticity matters for policy (inelastic demand)
+$$\%\Delta Q = E \times \%\Delta P$$ with a small \(|E|\), a big \(\%\Delta P\) gives a small \(\%\Delta Q\).
+
+--- M3 ## 1 Simple vs. complex pricing
+$$\text{Revenue under simple pricing} = P \times Q$$
+
+- \(P\): the single price. \(Q\): quantity demanded at \(P\).
+- Upper triangle: consumer surplus. Lower triangle: unexploited market (people with WTP below \(P\)).
+
+--- M3 ## 2 First-degree price discrimination
+- Simple pricing: pick \(Q\) with \(MR = MC\); price from demand.
+- First-degree: sell until demand meets marginal cost: \(P_{\text{demand}}(Q) = MC\).
+- Profit under first-degree = area between the demand curve and the MC line, up to the quantity where demand meets MC. With linear demand \(P = a - bQ\) and constant MC: $$\text{Profit} = \frac{1}{2} \times Q^{\text{pd}} \times (a - MC), \qquad Q^{\text{pd}} = \frac{a - MC}{b}$$
+  where \(a\) is the choke price and \(b\) the slope of the inverse demand. (My formula, the area of the triangle in the slide's picture.)
+
+--- M3 ## 3 Segment pricing (third-degree)
+For each segment \(i\), treat it as its own profit-maximization problem:
+$$MR_i(Q_i) = MC \quad \text{then} \quad P_i = P_i(Q_i)$$
+
+- \(MR_i\): marginal revenue in segment \(i\). \(MC\): marginal cost (the same in each segment if the product is the same).
+- Higher \(|E_i|\) leads to a lower price: \(P_i = \frac{MC}{1 - \frac{1}{|E_i|}}\) (markup rule, Module 2).
+
+--- M3 ## 4 Versioning (second-degree)
+None. The TA said versioning is **definition only, no quantitative work**.
+
+--- M3 ## 5 Impediments to segment pricing
+For an arbitrage question, the TA's decision rule is a profit comparison:
+$$\text{Segment pricing profit} - \text{monitoring cost} \quad \text{vs.} \quad \text{Uniform pricing profit}$$
+Pick the larger.
+
+--- M3 ## 6 Adding demand curves
+$$Q_{\text{joint}}(P) = Q_1(P) + Q_2(P) \quad (\text{each term} \ge 0)$$
+
+With \(Q_{SM} = 100 - 0.5P\) and \(Q_W = 150 - P\):
+$$Q_{\text{joint}} = 250 - 1.5P \quad \text{for } P < 150$$
+
+- A negative quantity counts as zero.
+- Inverse demand for each: \(P_{SM} = 200 - 2Q\), \(P_W = 150 - Q\).
+- If there are \(N\) identical customers each with demand \(Q_i\), the market demand is \(N \times Q_i\).
+
+--- M3 ## 7 Volume pricing: flat fee
+For \(P = a - Q\) and \(MC = 0\):
+$$\text{Simple: } MR = a - 2Q = 0 \Rightarrow Q = \frac{a}{2},\; P = \frac{a}{2},\; \text{profit} = \frac{a^2}{4}$$
+$$\text{Flat fee} = \text{area under demand} = \frac{1}{2} \times a \times a = \frac{a^2}{2}$$
+
+(For \(a = 20\): simple profit \(= \frac{400}{4} = 100\), flat fee \(= \frac{400}{2} = 200\).) The customer's usage under a flat fee: set \(P = 0\) in the demand curve and solve for \(Q\).
+
+--- M3 ## 8 Two-part tariff (MoviePass)
+$$\text{Usage fee} = MC \qquad \text{Fixed fee} = CS \text{ at that usage fee} = \frac{1}{2} \times Q \times (P_{\text{choke}} - MC)$$
+
+where \(Q = Q(P = MC)\) is the quantity the customer buys when the unit price is \(MC\).
+
+$$\text{Profit per customer} = \text{Fixed fee} \quad (\text{usage revenue}-\text{usage cost} = 0)$$
+
+- \(P_{\text{choke}}\): the price at which quantity demanded is zero (the vertical intercept of inverse demand).
+- If there are \(N\) identical customers, multiply by \(N\).
+
+--- M3 ## 9 TA takeaways: pricing
+$$MR = MC \Rightarrow Q^*,\quad P^* = P(Q^*) \qquad \text{Fixed fee} = \frac{1}{2} (P_{\text{choke}} - MC)\, Q(MC)$$
+
+--- M3 ## 10 Auction formats
+Notation: \(v_i\) value of bidder \(i\), \(b_i\) bid, \(p\) final price. Seller revenue \(= p\).
+$$\text{Surplus}_i = \begin{cases} v_i - p & \text{if } i \text{ wins} \\ 0 & \text{if } i \text{ does not win} \end{cases}$$
+
+$$E[\text{revenue}] = v_{2nd} \quad \text{(all four formats, private values)}$$
+
+| Format | How it works | Best bidding | E[revenue] |
+|---|---|---|---|
+| English | Public ascending bids | Bid up to your value (\(b_i = v_i\)) | \(v_{2nd}\) |
+| Second-price sealed | Best bid wins, pays 2nd best | Bid exactly your value (\(b_i = v_i\)) | \(v_{2nd}\) |
+| First-price sealed | Best bid wins, pays own bid | Bid below your value (\(b_i < v_i\)) | \(v_{2nd}\) |
+| Dutch | Price falls until someone buys | Wait until the price is below your value | \(v_{2nd}\) |
+
+--- M3 ## 11 Bidding in a first-price auction
+$$\Pr(\text{win}) = \frac{B}{10}, \qquad E[\text{surplus}] = \frac{B}{10} \times (10 - B)$$
+
+With 3 bidders (two rivals):
+$$\Pr(\text{win}) = \left(\frac{B}{10}\right)^2, \qquad E[\text{surplus}] = \left(\frac{B}{10}\right)^2 (10 - B)$$
+
+- \(B\): your bid. The value is $10 and rivals' bids are uniform on $0 to $10.
+
+--- M3 ## 12 Private vs. common values, winner's curse
+None. The key relation is conceptual: in a common-value auction, winning is *bad news* about your estimate (you were the most optimistic).
+
+--- M3 ## 13 The production function
+$$Q = F(K, L, M, \dots)$$
+$$\text{Cobb-Douglas (not on the exam):}\; Q = A K^{\alpha} L^{1-\alpha}$$
+
+- \(Q\): output. \(K\): capital. \(L\): labor. \(M\): materials. \(A\): total factor productivity. \(\alpha\): capital's income share.
+
+--- M3 ## 14 Short run, long run, diminishing returns
+$$MP_L = \frac{\Delta Q}{\Delta L}$$
+
+- \(\Delta Q\): change in output. \(\Delta L\): change in the number of workers (capital fixed).
+
+--- M3 ## 15 Returns to scale
+$$\text{Double all inputs: } F(2K, 2L, 2M) \;\begin{cases} = 2F & \text{constant} \\ > 2F & \text{increasing} \\ < 2F & \text{decreasing} \end{cases}$$
+
+--- M3 ## 16 Dictionary of costs
+$$TC = FC + VC \qquad MC = \frac{\Delta TC}{\Delta Q} = \frac{dTC}{dQ}$$
+$$ATC = \frac{TC}{Q} \qquad AFC = \frac{FC}{Q} \qquad AVC = \frac{VC}{Q} \qquad ATC = AFC + AVC$$
+
+- \(FC\): fixed cost. \(VC\): variable cost. \(TC\): total cost. \(Q\): quantity.
+- Calculus: the derivative of a constant is 0, of \(bQ\) is \(b\), of \(cQ^2\) is \(2cQ\).
+
+--- M3 ## 17 Cost curves (textbook example)
+For \(TC = 1000 + 100Q + 10Q^2\):
+$$MC = 100 + 20Q \quad ATC = \frac{1000}{Q} + 100 + 10Q \quad AVC = 100 + 10Q \quad AFC = \frac{1000}{Q}$$
+
+Minimum ATC: \(MC = ATC\). (Solving this is my algebra: \(100 + 20Q = \frac{1000}{Q} + 100 + 10Q\) gives \(10Q = \frac{1000}{Q}\), so \(Q = 10\) and \(ATC = MC = 300\). The slides show the picture, not this number.)
+
+--- M3 ## 18 Fixed costs vs. sunk costs
+None. A decision rule: compare the *remaining* (avoidable) cost with the expected revenue.
+
+--- M3 ## 19 Economies of scale and scope
+$$\text{Economies of scale: } \frac{TC}{Q} \text{ falls as } Q \text{ rises}$$
+$$P\left(1 - \frac{1}{E_d}\right) = MC \;\Rightarrow\; E_d = \frac{P}{P - MC} = \frac{1100}{600} \approx 1.83$$
+
+- \(E_d\): elasticity in absolute value (the slide writes it without the minus sign).
+
+--- M3 ## 20 Principle of cost effectiveness
+$$\text{Cost-effectiveness} = \frac{\text{benefit}}{\text{cost}} = \frac{\text{productivity index}}{\text{wage per hour}}$$
+
+--- M3 ## 21 TA takeaways: costs
+$$MC = \frac{dTC}{dQ} = 5 + Q \qquad AVC = 5 + 0.5Q \qquad ATC = \frac{10}{Q} + 5 + 0.5Q$$
+
+--- M3 ## New: Pricing from a total-WTP table (marginal WTP)
+$$\text{Marginal WTP}_n = \text{Total WTP}_n - \text{Total WTP}_{n-1}$$
+$$\text{Simple pricing profit}(P) = (P - MC) \times \#\{n : \text{MWTP}_n \ge P\}$$
+$$\text{Flat fee works if } \text{Fee} \le \text{Total WTP}$$
+
+--- M3 ## New: Segment pricing vs. uniform pricing with arbitrage (US/Brazil problem)
+$$\text{Option 1 (segment, monitored): } \pi = \pi_{US} + \pi_{BR} - \text{monitoring fee}$$
+$$\text{Option 2 (uniform): } \pi = TR(Q_T) - TC_T(Q_T) \text{ with } Q_T = Q_A + Q_B,\; MC_T = MC$$
+
+--- M3 ## New: Price discrimination in the wild (FIFA 22) and skimming
+None.
+
+--- M4 ## 1 Four market structures
+$$\text{Profit-maximizing rule in every structure: } MR = MC$$
+
+- \(MR\): marginal revenue (extra revenue from one more unit). \(MC\): marginal cost (extra cost of one more unit).
+- What changes with the structure is how you get \(MR\): for a price taker \(MR = P\); for a price searcher \(MR < P\) (Section 2).
+
+--- M4 ## 2 Price taker vs. price searcher
+$$\text{Price taker: } MR = P$$
+$$\text{Price searcher, linear inverse demand } P = a - bQ: \quad MR = a - 2bQ$$
+$$MR = \frac{\Delta TR}{\Delta Q} = \frac{P_0 (Q_1 - Q_0)}{Q_1 - Q_0} = P_0 \quad \text{(price taker)}$$
+
+- \(a\): choke price (intercept of inverse demand). \(b\): slope of inverse demand. \(Q\): quantity.
+- \(\Delta TR\): change in total revenue. \(\Delta Q\): change in quantity.
+
+--- M4 ## 3 Perfect competition: short run
+$$\text{Profit} = (P - ATC) \times Q^*$$
+$$\text{Operate if } P \ge AVC; \quad \text{shut down if } P < AVC$$
+$$\text{Loss from operating} = (ATC - P)\,Q, \quad \text{loss from shutting down} = TFC = (ATC - AVC)\,Q$$
+$$\text{Operate minus shut down} = (P - AVC)\,Q$$
+
+- \(P\): market price (equals \(MR\)). \(Q^*\): optimal quantity. \(ATC\): average total cost. \(AVC\): average variable cost. \(TFC\): total fixed cost.
+
+--- M4 ## 4 Perfect competition: long run
+$$P^* = \min LATC = LMC \quad\Rightarrow\quad \text{profit} = 0$$
+$$\text{Number of firms} = \frac{\text{market quantity}}{\text{quantity per firm}}$$
+$$ATC = MC \quad \text{(for a firm at the bottom of its ATC curve)}$$
+
+- \(LATC\): long-run average total cost. \(LMC\): long-run marginal cost. \(P^*\): long-run price.
+
+--- M4 ## 5 Monopoly
+$$MR = MC \;\Rightarrow\; Q^*; \quad P^* \text{ from demand at } Q^*$$
+$$\text{Profit} = (P^* - ATC) \times Q^*$$
+$$\text{Linear demand } P = a - bQ,\ \text{constant } MC:\quad Q_M = \frac{a - MC}{2b},\quad P_M = \frac{a + MC}{2}$$
+
+- \(Q_M\), \(P_M\): monopoly quantity and price. \(a, b\): intercept and slope of inverse demand. The last line is my algebra from \(a - 2bQ = MC\); it matches the Airbus/Boeing numbers below.
+
+--- M4 ## 6 Monopolistic competition
+$$\text{Short run: } MR = MC,\ P \text{ from demand; profit} = (P - ATC)\,Q$$
+$$\text{Long-run equilibrium: } P_3 = ATC_3 \Rightarrow \text{profit} = 0$$
+
+- \(P_k, Q_k, ATC_k\): price, quantity and average cost after the \(k\)-th round of demand shifts.
+
+--- M4 ## 7 Oligopoly: Cournot (quantities)
+$$MR_A = 100 - Q_B - 2Q_A = MC = 10 \;\Rightarrow\; Q_A = 45 - 0.5\,Q_B$$
+$$Q_B = 45 - 0.5\,Q_A$$
+$$\text{Equilibrium: } Q_A = Q_B = 30,\quad Q_M = 60,\quad P = 100 - 60 = 40$$
+$$\text{Profit}_A = Q_A\,(P - MC) = 30 \times (40 - 10) = 900$$
+
+- \(Q_A, Q_B\): Airbus and Boeing quantities. \(Q_M\): market quantity. \(MC\): marginal cost, 10 for both. \(P\): price.
+- Solving: \(Q_A = 45 - 0.5(45 - 0.5\,Q_A) = 22.5 + 0.25\,Q_A\), so \(0.75\,Q_A = 22.5\) and \(Q_A = 30\). (My algebra; it matches the slide's equilibrium.)
+
+--- M4 ## 8 Oligopoly: Bertrand (prices)
+$$\text{Bertrand equilibrium: } P = MC = 10,\quad Q_M = 100 - 10 = 90,\quad Q_A = Q_B = 45,\quad \text{profit} = 0$$
+$$\text{Undercutting from 40 to 39: } Q = 100 - 39 = 61$$
+
+- \(P\): price. \(MC\): marginal cost. \(Q_M\): market quantity from demand \(P = 100 - Q_M\).
+
+--- M4 ## 9 Game theory: payoff tables
+$$\text{Best response: pick } a_i \text{ to maximize } u_i(a_i, a_{-i}) \text{ for a given } a_{-i}$$
+$$\text{Nash equilibrium: } u_i(a_i^*, a_{-i}^*) \ge u_i(a_i, a_{-i}^*) \text{ for every player } i \text{ and every alternative } a_i$$
+
+- \(a_i\): player \(i\)'s action. \(a_{-i}\): the other players' actions. \(u_i\): player \(i\)'s payoff. The star marks the equilibrium actions. (This is the course's "no one wants to deviate" in symbols.)
+
+--- M4 ## 10 Cournot as a game, and collusion
+$$P = 100 - Q_A - Q_B, \qquad \pi_A = Q_A\,(P - 10), \qquad \pi_B = Q_B\,(P - 10)$$
+
+- \(P\): price. \(Q_A, Q_B\): quantities. \(\pi_A, \pi_B\): profits. \(10\): marginal cost.
+
+--- M4 ## 11 Regulation: surplus and deadweight loss
+$$CS = \frac{1}{2} \times Q^* \times (P_{\text{choke}} - P^*)$$
+$$PS = \frac{1}{2} \times Q^* \times (P^* - P_{\text{supply intercept}})$$
+$$DWL = \frac{1}{2} \times (Q^* - Q_1) \times (WTP_{Q_1} - Cost_{Q_1})$$
+
+- \(Q^*\): equilibrium quantity. \(P^*\): equilibrium price. \(P_{\text{choke}}\): the demand intercept on the price axis. \(Q_1\): the lower quantity actually traded. \(WTP_{Q_1}\): price on demand at \(Q_1\). \(Cost_{Q_1}\): price on supply at \(Q_1\).
+
+--- M4 ## 12 Taxes: who bears them
+$$P_B = P_S + t$$
+$$\text{Tax revenue} = t \times Q_T$$
+$$\text{Buyers' share} = \frac{P_B - P_0}{t}, \qquad \text{Sellers' share} = \frac{P_0 - P_S}{t}$$
+$$DWL = \frac{1}{2}\, t\,(Q_0 - Q_T)$$
+
+- \(t\): per-unit tax. \(P_B\): price buyers pay. \(P_S\): price sellers receive. \(P_0\), \(Q_0\): price and quantity without the tax. \(Q_T\): quantity with the tax.
+- My algebra, for linear demand \(P = a - bQ\) and supply \(P = c + dQ\): \(Q_T = \frac{a - c - t}{b + d}\), buyers' share \(= \frac{b}{b + d}\), sellers' share \(= \frac{d}{b + d}\), and \(DWL = \frac{t^2}{2(b + d)}\). It reproduces both TA examples below (2/3 and 24; 2/5 and 400), but the course itself does not use these shortcuts.
+
+--- M4 ## 13 Incidence, minimum wage, taxi medallions
+$$\text{Buyers' share} = \frac{P_B - P_0}{t}, \qquad \text{Sellers' share} = \frac{P_0 - P_S}{t}, \qquad \text{shares sum to } 1$$
+$$\text{Minimum wage areas: workers } +A - D,\ \text{firms } -(A + B),\ DWL = B + D$$
+$$\text{Taxi: riders } +(A + B),\ \text{efficiency gain} = B + C$$
+
+- \(A, B, C, D\): the areas on the class diagrams (labeled differently in each picture).
+
+--- M4 ## New: Why price fixing is risky, and the ice-cream game
+$$\text{Low-price payoff} > \text{High-price payoff, whatever the rival does} \;\Rightarrow\; \text{low is dominant}$$
+
+- Compare 125 vs. 100 (rival high) and 75 vs. 50 (rival low).
+
+--- M4 ## New: The beauty contest (guessing what others will do)
+$$\text{Winning number} = \frac{2}{3} \times \text{average}$$
+$$\text{Level } k \text{ guess} = 50 \times \left(\frac{2}{3}\right)^{k}$$
+
+- \(k\): the level of thinking (\(k = 0\) is a guess of 50 on average). The second line is my compact version of the chain 50, 33.33, 22.2, 14.8.
+
+--- M4 ## New: Tariffs as taxes (the Nov 14 live class)
+$$\text{Tariff revenue} = t \times Q_T, \qquad \text{DWL} = B + D$$
+
+- \(t\): tariff per unit. \(Q_T\): quantity imported with the tariff.
+
+--- M4 ## New: The labor market view of the minimum wage
+$$\text{Labor surplus} = L_S - L_1 \quad (\text{at } w_{\min} > w_0)$$
+
+- \(L_S\): workers wanting jobs at \(w_{\min}\). \(L_1\): jobs firms offer at \(w_{\min}\).
+
+--- M5 ## 1 Measuring market power
+$$HHI = s_1^2 + s_2^2 + \dots + s_N^2$$
+$$0 < HHI < 1$$
+
+- \(s_i\): market share of firm \(i\), a number between 0 and 1 (revenue share). \(N\): number of firms.
+- My algebra (not stated in the slides): if all \(N\) firms have equal shares, each \(s_i = \frac{1}{N}\), so \(HHI = \frac{1}{N}\). One firm gives 1.
+
+--- M5 ## 2 Define the market first
+$$\text{Market share} = \frac{\text{firm's revenue}}{\text{total revenue in the defined market}}$$
+
+- The denominator is whatever the market definition says. A *broader* market has a *larger* denominator, so the same firm gets a *smaller* share.
+
+--- M5 ## 3 Effects of market power
+$$\text{Monopoly profit} = (P_M - MC) \times Q_M \quad (\text{since } ATC = MC)$$
+$$DWL = \frac{1}{2} \times (Q_{PC} - Q_M) \times (P_M - MC)$$
+
+- \(P_M, Q_M\): monopoly price and quantity. \(P_{PC}, Q_{PC}\): perfectly competitive price and quantity. \(MC\): marginal cost.
+- The DWL formula is the triangle with base \(Q_{PC} - Q_M\) and height \(P_M - MC\). (It applies when demand is linear and \(MC\) is flat, as in the TA's practice.)
+
+--- M5 ## 4 Barriers to entry
+No formulas. The logic is the long-run result from Module 4: with free entry, profit is zero; with barriers, profit can persist.
+
+$$\text{Barriers to entry} \;\Rightarrow\; \text{long-run economic profit can be positive}$$
+
+--- M5 ## 5 Switching costs
+$$\text{Apple's surplus} = V_i - P_i$$
+$$\text{Samsung must match: } V_S - P_S^* = V_i - P_i \;\Rightarrow\; P_S^* = P_i - (V_i - V_S)$$
+$$\text{With switching cost } X: \quad V_S - P_S - X = V_i - P_i \;\Rightarrow\; P_S = P_S^* - X$$
+
+- \(V_i, V_S\): willingness to pay for the iPhone and the Samsung phone. \(P_i\): Apple's price. \(P_S^*\): Samsung's maximum price without switching costs. \(X\): switching cost. The middle line is my rearrangement of the slide's "the two areas should be the same size".
+
+--- M5 ## TA takeaways: monopoly and welfare
+$$\text{Competitive: } P = MC, \quad CS = \frac{1}{2} \times Q_{PC} \times (P_{\text{choke}} - MC)$$
+$$\text{Monopoly: } MR = a - 2bQ = MC \;\Rightarrow\; Q_M, \quad P_M = a - b\,Q_M$$
+$$\text{Profit} = (P_M - MC)\,Q_M, \qquad DWL = \frac{1}{2}\,(Q_{PC} - Q_M)\,(P_M - MC)$$
+
+- \(P_{\text{choke}}\): the price at which demand reaches zero (the intercept). \(a, b\): intercept and slope of inverse demand.
+
+--- M5 ## 6 Asymmetric information
+$$\text{Moral hazard} = \text{private information about the action} \;+\; \text{conflict of preferences}$$
+$$\text{Share of dishonest dentists} = \frac{50}{180} \approx 28\%$$
+
+--- M5 ## 7 Solutions to the principal-agent problem
+$$\text{Seller's net} = \text{price} \times (1 - \text{commission rate}), \qquad \text{Realtor's pay} = \text{price} \times \text{commission rate}$$
+
+- Commission rate = 5% = 0.05.
+
+--- M5 ## 8 Re-aligning incentives
+No formulas. The key logic: pay the agent for what the principal cares about, and watch for tasks that are not measured.
+
+--- M5 ## 9 Insurance and moral hazard
+No formulas.
+
+--- M5 ## 10 Adverse selection
+$$\text{Bid (offer)} = \frac{\text{sum of values of the cars still for sale}}{\text{number of cars still for sale}}$$
+
+- An owner sells only if the offer is at least what the car is worth to them.
+
+--- M5 ## 11 Review of course themes
+$$\text{Firm value} = \text{net present value of profits}, \qquad \text{right price (and right quantity): } MR = MC, \qquad MB = MC$$
+
+- NPV: net present value (Module 1).
+
+--- M5 ## New: Exam logistics and strategy (Saturday, December 12)
+No formulas.
+
+--- M5 ## New: Is it worth it? (UCSC cutoff study, Bleemer and Mehta 2021)
+No formulas. Cutoff: average grade above 2.8.
+
+--- M5 ## New: Principal-agent cheat table (every example in one place)
+No formulas.
+

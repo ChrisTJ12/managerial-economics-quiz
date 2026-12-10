@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Managerial Economics · Modules 1–5 interactive study guide</title>
+<script>document.documentElement.className = 'js';</script>
+<style>
+/*FONTS*/
+/*FLYER_CSS*/
+/*GUIDE_CSS*/
+/*CALC_CSS*/
+</style>
+</head>
+<body>
+<noscript><style>#cview[hidden]{display:block !important} .vseg{display:none}</style><div class="nojs-msg">Interactive charts, the card panels and search need JavaScript. Everything else, including every flyer section, formula and definition, is shown below. If this opened in a file preview (for example on iPhone), open it in Safari to get the interactive version.</div></noscript>
+<nav class="topnav" aria-label="Modules">
+  <div class="tn-in">
+    <a class="tn-brand" href="#top">ME<span> · Final guide</span></a>
+    <div class="vseg" role="tablist" aria-label="Guide or Calculators">
+      <button type="button" role="tab" id="vsGuide" data-view="guide" aria-selected="true" aria-controls="gview">Guide</button>
+      <button type="button" role="tab" id="vsCalc" data-view="calc" aria-selected="false" aria-controls="cview">Calculators</button>
+    </div>
+    <div class="tn-mods"><!--NAV_MODS--><a href="#formulas" data-mod="formulas" class="tn-x" title="All formulas">ƒ<span> Formulas</span></a><a href="#defs" data-mod="defs" class="tn-x" title="All definitions">Aa<span> Definitions</span></a></div>
+    <div class="tn-search" id="tnSearch" role="search">
+      <button type="button" class="tn-sbtn" id="searchOpen" aria-label="Search" aria-expanded="false" aria-controls="gsearch">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="tn-sfield">
+        <svg class="tn-sico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <input type="search" id="gsearch" placeholder="Search…" aria-label="Search the guide" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+        <span class="tn-scount" id="searchCount" aria-live="polite"></span>
+        <button type="button" class="tn-sclear" id="searchClear" aria-label="Clear search" hidden>×</button>
+        <kbd class="tn-skbd" aria-hidden="true">/</kbd>
+      </div>
+    </div>
+  </div>
+  <div class="tn-sresult" id="searchResult" aria-live="polite" hidden></div>
+  <div class="tn-where" id="where" aria-live="polite"></div>
+</nav>
+<main class="gpage" id="top">
+<!--FINDER-->
+<div class="view" id="gview" role="tabpanel" aria-labelledby="vsGuide">
+  <div class="intro">
+    <div class="intro-k">Managerial Economics · FEMBA 405 · Final exam Saturday, Dec 12</div>
+    <p>All five study flyers on one page. Tap a card to open it. Each card has charts you can play with, extra notes, and formula and definition boxes. Each module starts with a formula sheet.</p>
+  </div>
+<!--MODULES-->
+  <section class="gview" id="formulas">
+    <div class="gv-h"><h2>All formulas</h2><span>Tap any formula to jump to its section.</span></div>
+    <!--ALL_FORMULAS-->
+  </section>
+  <section class="gview" id="defs">
+    <div class="gv-h"><h2>All definitions</h2><input type="search" id="defsearch" placeholder="Filter definitions…" aria-label="Filter definitions"></div>
+    <!--ALL_DEFS-->
+    <p class="gv-empty" id="defempty" hidden>No definitions match.</p>
+  </section>
+  <footer class="gfoot"><!--BUILD_INFO--></footer>
+</div>
+<div class="view cview" id="cview" role="tabpanel" aria-labelledby="vsCalc" hidden>
+<!--CALC_VIEW-->
+</div>
+</main>
+<dialog class="focus-panel fpm" id="fp" tabindex="-1" aria-labelledby="fpTitle">
+  <div class="fp-head">
+    <div class="fp-ttl"><span class="fp-badge" id="fpBadge"></span><h2 id="fpTitle"></h2></div>
+    <span class="fp-pos" id="fpPos" aria-live="polite"></span>
+    <button type="button" class="fp-btn fp-prev" id="fpPrev" aria-label="Previous card"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="fp-btn fp-next" id="fpNext" aria-label="Next card"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="fp-btn fp-close" id="fpClose" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="fp-body" id="fpBody"></div>
+</dialog>
+<script>
+/*WIDGETS_JS*/
+</script>
+<script>
+var MOD_LABELS = /*MOD_LABELS*/;
+var SYNONYMS = /*SYNONYMS*/;
+var TERM_INDEX = /*TERMS*/;
+/*GUIDE_JS*/
+/*SEARCH_JS*/
+/*CALC_JS*/
+/*VIEWS_JS*/
+</script>
+</body>
+</html>

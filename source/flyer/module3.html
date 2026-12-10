@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Module 3 Study Flyer</title>
+<style>
+  @font-face {
+    font-family: "Source Sans 3";
+    src: url("file:///usr/share/fonts/truetype/sand-box/google/Source Sans 3/SourceSans3-VariableFont_wght.ttf");
+    font-weight: 200 900;
+  }
+  @font-face {
+    font-family: "Fraunces";
+    src: url("file:///usr/share/fonts/truetype/sand-box/google/Fraunces/Fraunces-VariableFont_SOFT,WONK,opsz,wght.ttf");
+    font-weight: 300 900;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1800px; height: auto; }
+  body {
+    font-family: "Source Sans 3", sans-serif;
+    background: #f3efe4;
+    color: #1c2833;
+  }
+  .page {
+    width: 1800px;
+    height: auto;
+    padding: 36px 40px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .page > * { flex-shrink: 0; }
+  header {
+    background: #003b5c;
+    color: white;
+    border-radius: 22px;
+    padding: 26px 36px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    position: relative;
+    overflow: visible;
+  }
+  header::after {
+    content: "";
+    position: absolute;
+    right: -40px; top: -60px;
+    width: 280px; height: 280px;
+    background: #ffd100;
+    opacity: 0.16;
+    border-radius: 50%;
+  }
+  .kicker {
+    font-size: 22px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #ffd100;
+    font-weight: 700;
+  }
+  h1 {
+    font-family: "Fraunces", serif;
+    font-weight: 650;
+    font-size: 58px;
+    line-height: 1.15;
+    margin-top: 6px;
+  }
+  .sub {
+    margin-top: 8px;
+    font-size: 24px;
+    color: #d6e4ee;
+  }
+  .badge {
+    background: #ffd100;
+    color: #003b5c;
+    font-weight: 800;
+    font-size: 22px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    z-index: 1;
+    white-space: nowrap;
+  }
+
+  .row { display: grid; gap: 16px; }
+  .r3 { grid-template-columns: 1fr 1fr 1fr; }
+  .r2 { grid-template-columns: 1.15fr 0.85fr; }
+  .r4 { grid-template-columns: repeat(4, 1fr); }
+
+  .card {
+    background: #fffdf8;
+    border-radius: 20px;
+    padding: 18px 20px 16px;
+    border: 1.5px solid #e4dccb;
+    box-shadow: 0 1px 0 rgba(0,59,92,0.04);
+    min-height: 0;
+  }
+  .card h2 {
+    font-family: "Fraunces", serif;
+    font-size: 30px;
+    color: #003b5c;
+    font-weight: 650;
+    line-height: 1.1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .num {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: #2774ae;
+    color: white;
+    font-family: "Source Sans 3", sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+  .num.gold { background: #c8960a; }
+  p, li { font-size: 21px; line-height: 1.28; }
+  ul { padding-left: 22px; margin-top: 8px; }
+  li { margin: 4px 0; }
+  .small { font-size: 18px; color: #3d4c59; line-height: 1.3; }
+  .tag {
+    display: inline-block;
+    background: #e7f1f8;
+    color: #0d4f78;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+  }
+  .callout {
+    margin-top: 10px;
+    background: #fff6d6;
+    border-left: 6px solid #e0b000;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 19px;
+    line-height: 1.28;
+  }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .mini {
+    background: #f6f3ea;
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .mini strong { display: block; color: #003b5c; font-size: 18px; margin-bottom: 2px; }
+  svg { display: block; width: 100%; height: auto; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 6px; font-size: 17px; font-weight: 650; }
+  .sw { display: inline-block; width: 22px; height: 6px; border-radius: 3px; vertical-align: middle; margin-right: 6px; }
+  .examples h2 { margin-bottom: 8px; }
+  .ex {
+    background: #fffdf8;
+    border: 1.5px solid #e4dccb;
+    border-radius: 18px;
+    padding: 14px 16px 14px;
+  }
+  .ex .label {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #2774ae;
+  }
+  .ex h3 {
+    font-family: "Fraunces", serif;
+    font-size: 26px;
+    color: #003b5c;
+    margin: 2px 0 6px;
+  }
+  .ex p { font-size: 18.5px; line-height: 1.28; }
+  .pillrow { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .pill {
+    background: #eef4f8;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #003b5c;
+  }
+  .pill.up { background: #e5f4ea; color: #146c36; }
+  .pill.down { background: #fdecea; color: #9b2c2c; }
+  .pill.amb { background: #fff3cd; color: #7a5b00; }
+
+  .formula {
+    text-align: center;
+    font-size: 34px;
+    font-weight: 700;
+    color: #003b5c;
+    margin: 6px 0 8px;
+    letter-spacing: 0.01em;
+  }
+  .formula sub, .eqsub { font-size: 0.62em; }
+  .eqpair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .eqbox {
+    background: #f6f3ea;
+    border-radius: 12px;
+    padding: 10px 12px 12px;
+    text-align: center;
+  }
+  .eqbox .who {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .eqbox .eq {
+    font-size: 28px;
+    font-weight: 750;
+    color: #003b5c;
+  }
+  .bulletline { font-size: 20px; line-height: 1.32; margin-top: 8px; }
+  .graphs2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+  .gcap {
+    text-align: center;
+    font-size: 17px;
+    font-weight: 800;
+    color: #003b5c;
+    margin-bottom: 2px;
+    line-height: 1.2;
+  }
+  .gcap span { display: block; font-weight: 650; color: #3d4c59; font-size: 16px; }
+
+  .qcard .tag { margin-bottom: 8px; }
+  .qtext { font-size: 20px; line-height: 1.28; font-weight: 650; color: #1c2833; }
+  ol.choices { margin: 8px 0 0 22px; padding: 0; }
+  ol.choices li { font-size: 18px; line-height: 1.28; margin: 3px 0; }
+  ol.choices li.ans { font-weight: 800; color: #146c36; }
+
+  footer {
+    text-align: center;
+    font-size: 16px;
+    color: #5c6b76;
+  }
+  .tbl { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 17px; }
+  .tbl th { background: #e7f1f8; color: #0d4f78; text-align: left; font-size: 15px; letter-spacing: 0.04em; text-transform: uppercase; padding: 5px 7px; }
+  .tbl td { padding: 5px 7px; border-top: 1.5px solid #e4dccb; line-height: 1.22; vertical-align: top; }
+  .tbl td:first-child { font-weight: 800; color: #003b5c; }
+  .wtp { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 17px; text-align: center; }
+  .wtp td, .wtp th { border: 1.5px solid #e4dccb; padding: 4px 2px; }
+  .wtp th { background: #e7f1f8; color: #0d4f78; font-size: 15px; }
+  .wtp td.k { background: #f6f3ea; font-weight: 800; color: #003b5c; text-align: left; padding-left: 8px; }
+  /* stacked fractions: numerator over a horizontal bar over denominator */
+  .sf { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; text-align: center; line-height: 1.08; margin: 0 0.06em; }
+  .sf > .sn { border-bottom: 0.055em solid currentColor; padding: 0 0.18em 0.03em; }
+  .sf > .sd { padding: 0.04em 0.18em 0; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <div class="kicker">Managerial Economics · FEMBA 405 · Ricardo Perez-Truglia</div>
+      <h1>Module 3 study flyer</h1>
+      <div class="sub">Complex pricing, auctions and costs · only from 99 Class Slide Decks</div>
+    </div>
+    <div class="badge">Visual study sheet</div>
+  </header>
+<div class="row r3"><section class="card"><h2><span class="num">1</span> Simple vs. complex pricing</h2><p style="margin-top:8px;"><b>Simple pricing:</b> one price per unit, no matter how many, where, or when. <b>Complex pricing:</b> any strategy with more than a single price.</p><svg viewBox="0 0 520 250" aria-hidden="true"><line x1="48" y1="18" x2="48" y2="210" stroke="#8aa0b2" stroke-width="2"/><line x1="48" y1="210" x2="500" y2="210" stroke="#8aa0b2" stroke-width="2"/><text x="18" y="28" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >$</text><text x="482" y="236" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >Q</text>
+<polygon points="48,30 48,120 259,120" fill="#bcd7ec" opacity="0.8"/>
+<polygon points="259,120 259,210 470,210" fill="#c9e8d2" opacity="0.9"/>
+<rect x="48" y="120" width="211" height="90" fill="#ffe27a" opacity="0.9"/>
+<line x1="48" y1="30" x2="470" y2="210" stroke="#2774ae" stroke-width="5" stroke-linecap="round"/>
+<text x="62" y="100" font-size="15" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >Consumer surplus</text><text x="62" y="174" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >Revenue</text><text x="62" y="194" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >P × Q</text>
+<text x="285" y="186" font-size="15" fill="#146c36" font-family="Source Sans 3" font-weight="700" >Unexploited</text><text x="285" y="203" font-size="15" fill="#146c36" font-family="Source Sans 3" font-weight="700" >markets</text>
+<text x="30" y="125" font-size="17" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >P</text><text x="252" y="232" font-size="17" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >Q</text><text x="430" y="170" font-size="18" fill="#2774ae" font-family="Source Sans 3" font-weight="800" >D</text>
+</svg><div class="legend"><span><i class="sw" style="background:#2774ae"></i>Demand</span><span><i class="sw" style="background:#ffe27a"></i>Revenue you get</span><span><i class="sw" style="background:#bcd7ec"></i>Consumer surplus</span><span><i class="sw" style="background:#c9e8d2"></i>Unexploited market</span></div><div class="callout"><b>Goal of complex pricing: shrink the two triangles.</b></div><p class="small" style="margin-top:8px;">Zero marginal cost (software) keeps the picture clean. Flavors: first-degree, segment pricing, versioning, volume pricing.</p></section><section class="card"><h2><span class="num">2</span> First-degree price discrimination</h2><p style="margin-top:8px;">Charge each customer <b>exactly their willingness to pay</b>: Alice 8, Bob 7, Candy 6, and so on. Stop when WTP drops below marginal cost (Gina’s WTP is 1, MC is 2).</p><svg viewBox="0 0 520 250" aria-hidden="true"><line x1="48" y1="18" x2="48" y2="210" stroke="#8aa0b2" stroke-width="2"/><line x1="48" y1="210" x2="500" y2="210" stroke="#8aa0b2" stroke-width="2"/><text x="18" y="28" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >$</text><text x="482" y="236" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >Q</text>
+<polygon points="48,30 48,150 329,150" fill="#ffe27a" opacity="0.9"/>
+<line x1="48" y1="30" x2="470" y2="210" stroke="#2774ae" stroke-width="5" stroke-linecap="round"/>
+<line x1="48" y1="150" x2="490" y2="150" stroke="#c47b12" stroke-width="5" stroke-linecap="round"/>
+<line x1="189" y1="150" x2="189" y2="210" stroke="#003b5c" stroke-dasharray="5 5" stroke-width="2"/>
+<line x1="329" y1="150" x2="329" y2="210" stroke="#003b5c" stroke-dasharray="5 5" stroke-width="2"/>
+<circle cx="329" cy="150" r="8" fill="#003b5c"/><circle cx="189" cy="150" r="6" fill="#8aa0b2"/>
+<text x="62" y="104" font-size="15" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >Profit: the whole</text><text x="62" y="122" font-size="15" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >area above MC</text>
+<text x="96" y="48" font-size="18" fill="#2774ae" font-family="Source Sans 3" font-weight="800" >D</text><text x="446" y="142" font-size="18" fill="#c47b12" font-family="Source Sans 3" font-weight="800" >MC</text>
+<text x="112" y="228" font-size="15" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >MR = MC</text><text x="280" y="228" font-size="15" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >D = MC</text>
+</svg><div class="legend"><span><i class="sw" style="background:#2774ae"></i>Demand</span><span><i class="sw" style="background:#c47b12"></i>Marginal cost</span><span><i class="sw" style="background:#ffe27a"></i>Profit</span></div><div class="callout"><b>Single monopoly price</b> in the lecture example: 3 units at a price of 6 (MR = MC). Perfect discrimination captures <b>all the value created</b>, and <b>quantity sold rises</b>.</div><p class="small" style="margin-top:6px;">Needs to know each WTP (TA: and to stop resale). “Discrimination” is a technical term here.</p></section><section class="card"><h2><span class="num">3</span> Segment pricing (third-degree)</h2><p style="margin-top:8px;">Split demand into <b>groups</b> and charge each its own price. Higher price for the group with higher WTP (less elastic).</p><svg viewBox="0 0 520 250" aria-hidden="true">
+<line x1="48" y1="30" x2="48" y2="210" stroke="#8aa0b2" stroke-width="2"/><line x1="48" y1="210" x2="250" y2="210" stroke="#8aa0b2" stroke-width="2"/>
+<line x1="300" y1="30" x2="300" y2="210" stroke="#8aa0b2" stroke-width="2"/><line x1="300" y1="210" x2="500" y2="210" stroke="#8aa0b2" stroke-width="2"/>
+<rect x="48" y="115" width="101" height="95" fill="#bcd7ec" opacity="0.9"/>
+<rect x="300" y="147" width="100" height="63" fill="#c9e8d2" opacity="0.95"/>
+<line x1="48" y1="32" x2="250" y2="202" stroke="#2774ae" stroke-width="5" stroke-linecap="round"/>
+<line x1="300" y1="95" x2="500" y2="205" stroke="#2774ae" stroke-width="5" stroke-linecap="round"/>
+<text x="48" y="22" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >Connecticut: highest WTP</text><text x="300" y="22" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >Mississippi: lowest WTP</text>
+<text x="58" y="168" font-size="15" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >CT revenue</text><text x="308" y="184" font-size="15" fill="#146c36" font-family="Source Sans 3" font-weight="700" >MS revenue</text>
+<text x="2" y="119" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >P<tspan font-size='11' dy='3'>CT</tspan></text><text x="268" y="151" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >P<tspan font-size='11' dy='3'>MS</tspan></text>
+<text x="140" y="232" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >Q</text><text x="390" y="232" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >Q</text>
+</svg><div class="callout"><b>Total revenue = blue + green rectangles</b>, which beats the single yellow rectangle of simple pricing.</div><div class="split" style="margin-top:8px;"><div class="mini"><strong>More elastic, so a discount</strong>Seniors (movies, carwash): retired, time to shop, tight budget. Students. Mexican citizens: 25% off at a Playa del Carmen theme park. Coupons.</div><div class="mini"><strong>Easy to verify</strong>Seniors: ID or a glance. Students: ID, or a transcript for Amazon Prime’s 50% off. Citizenship: ID.</div></div></section></div>
+<div class="row r3"><section class="card"><h2><span class="num">4</span> Versioning (second-degree)</h2><p style="margin-top:8px;">Create <b>two versions</b>: a premium one for inelastic buyers, a basic one for elastic buyers. <b>Customers self-select.</b></p><div class="split" style="margin-top:8px;"><div class="mini"><strong>Windows 10</strong>Home: basic, lower price. Professional: advanced, <b>+$60</b>. Businesses are not paying themselves, so they are less elastic.</div><div class="mini"><strong>Barbie (same MC)</strong>Farmer $9.99 · Robotics $13.99 · Yves Saint Laurent $150. Richer, busier parents are more inelastic.</div></div><div class="callout"><b>Make the basic version worse on purpose.</b> Windows Home is Pro with features disabled. FedEx delays second-day packages. Coach is uncomfortable so business travelers do not trade down.</div><p class="small" style="margin-top:8px;"><b>Segment vs. versioning:</b> segment pricing sells one product at different prices to groups. Versioning makes two slightly different products.</p><table class="tbl"><tr><th>Degree</th><th>Who sets the price level</th></tr><tr><td>1st</td><td>Each customer’s exact WTP</td></tr><tr><td>2nd · versioning</td><td>Seller offers versions, buyers self-select (TA: Microsoft Office family, business, student)</td></tr><tr><td>3rd · segment</td><td>Seller sees a group trait (student, senior, LA resident)</td></tr></table></section><section class="card"><h2><span class="num">5</span> Impediments to segment pricing</h2><ul style="margin-top:8px;"><li><b>Hard to know</b> which groups are more elastic.</li><li><b>Verification:</b> ID is easy, a transcript is harder.</li><li><b>Arbitrage:</b> if resellable, discount buyers sell to inelastic ones on Amazon or eBay.</li><li><b>Legal:</b> Sherman Act, Clayton Act, Robinson-Patman Act, plus state and local rules.</li><li><b>Ethical:</b> e.g., charging people with disabilities more, even if legal.</li><li><b>Consumer anger.</b></li></ul><div class="callout"><b>Orbitz.</b> A Wall Street Journal test showed different hotels on Mac vs. PC. Prices were identical (Catalina Hotel $209 on both). Orbitz said Mac users were 40% more likely to book 4 or 5 star hotels, so recommendations differed. Backlash anyway.</div><p class="small" style="margin-top:8px;"><b>Takeaway:</b> segment pricing helps profit, but weigh the ethical, legal, and reputational costs first.</p><div class="mini" style="margin-top:10px;"><strong>Sample final link (Q25)</strong>Different elasticities call for different prices. Easy resale between the two markets can make discrimination unprofitable.</div></section><section class="card"><h2><span class="num">6</span> Adding demand curves</h2><p style="margin-top:8px;">Add <b>quantities horizontally</b>, price by price.</p><div class="eqpair"><div class="eqbox"><div class="who" style="color:#5c6b76;">Santa Monica</div><div class="eq" style="font-size:22px;">Q = 100 − 0.5P</div><div class="small">P = 200 − 2Q</div></div><div class="eqbox"><div class="who" style="color:#c47b12;">Westwood</div><div class="eq" style="font-size:22px;">Q = 150 − P</div><div class="small">P = 150 − Q</div></div></div><svg viewBox="0 0 520 250" aria-hidden="true"><line x1="48" y1="18" x2="48" y2="210" stroke="#8aa0b2" stroke-width="2"/><line x1="48" y1="210" x2="500" y2="210" stroke="#8aa0b2" stroke-width="2"/><text x="18" y="28" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="700" ></text><text x="482" y="236" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >Q</text><text x="60" y="16" font-size="15" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >P ($)</text>
+<line x1="48.0" y1="30.0" x2="220.8" y2="210.0" stroke="#8aa0b2" stroke-width="4" stroke-linecap="round"/>
+<line x1="48.0" y1="75.0" x2="307.2" y2="210.0" stroke="#c47b12" stroke-width="4" stroke-linecap="round"/>
+<polyline points="48.0,30.0 91.2,75.0 480.0,210.0" fill="none" stroke="#2774ae" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="91.2" cy="75.0" r="7" fill="#003b5c"/>
+<text x="14" y="35.0" font-size="14" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >200</text><text x="14" y="80.0" font-size="14" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >150</text>
+<text x="106" y="64" font-size="15" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >kink at P = 150: Westwood kicks in</text>
+<text x="232" y="198" font-size="16" fill="#5c6b76" font-family="Source Sans 3" font-weight="800" >SM</text><text x="318" y="198" font-size="16" fill="#c47b12" font-family="Source Sans 3" font-weight="800" >W</text><text x="392" y="166" font-size="17" fill="#2774ae" font-family="Source Sans 3" font-weight="800" >Joint</text>
+</svg><table class="tbl"><tr><th>Price</th><th>SM</th><th>W</th><th>Joint</th></tr><tr><td>$200</td><td>0</td><td>0</td><td>0</td></tr><tr><td>$190</td><td>5</td><td>0</td><td>5</td></tr><tr><td>$150</td><td>25</td><td>0</td><td>25</td></tr><tr><td>$100</td><td>50</td><td>50</td><td>100</td></tr><tr><td>$50 (TA)</td><td>75</td><td>100</td><td>175</td></tr></table><p class="small" style="margin-top:6px;">Negative quantity counts as <b>zero</b>.</p></section></div>
+<div class="row r3"><section class="card"><h2><span class="num">7</span> Volume pricing: flat fee</h2><p style="margin-top:8px;">One customer, <b>many units</b>. Netflix example: MC = 0, annual demand <b>P = 20 − Q</b>.</p><table class="tbl"><tr><th>Plan</th><th>What happens</th><th>Profit</th></tr><tr><td>Simple</td><td>MR = MC at 10 movies, price $10</td><td>$100</td></tr><tr><td>Flat fee</td><td>Customer watches all 20 movies; value = ½ × 20 × 20 = $200; charge $200</td><td><b>$200</b></td></tr></table><div class="callout"><b>Flat fee works when MC = 0:</b> it takes 100% of the value, twice the simple profit.</div><div class="split" style="margin-top:8px;"><div class="mini"><strong>Bundle</strong>Watch 20 movies for $200. Same $200.</div><div class="mini"><strong>Sliding scale</strong>$19.5 for the 1st, $18.5 for the 2nd, $17.5 for the 3rd … Same $200.</div></div><p class="small" style="margin-top:8px;">Demand reads as WTP per movie: $20 for the favorite, $0 for the one the customer likes least.</p><p class="small" style="margin-top:6px;"><b>Warm-up (in class):</b> an airline “unlimited flights for $X” fee makes people fly too much. Lifetime passes: American, 1980s, from $250,000; United, 1990s, from $290,000.</p></section><section class="card"><h2><span class="num">8</span> Two-part tariff (MoviePass)</h2><p style="margin-top:8px;">Now <b>MC = $10</b> per movie, same demand P = 20 − Q.</p><svg viewBox="0 0 520 250" aria-hidden="true"><line x1="48" y1="18" x2="48" y2="210" stroke="#8aa0b2" stroke-width="2"/><line x1="48" y1="210" x2="500" y2="210" stroke="#8aa0b2" stroke-width="2"/><text x="18" y="28" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="700" ></text><text x="482" y="236" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >Q</text><text x="60" y="16" font-size="15" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >P ($)</text>
+<polygon points="48,30 48,120 259,120" fill="#ffe27a" opacity="0.95"/>
+<polygon points="259,120 470,120 470,210" fill="#f6c9c4" opacity="0.9"/>
+<line x1="48" y1="30" x2="470" y2="210" stroke="#2774ae" stroke-width="5" stroke-linecap="round"/>
+<line x1="48" y1="120" x2="490" y2="120" stroke="#c47b12" stroke-width="5" stroke-linecap="round"/>
+<line x1="259" y1="120" x2="259" y2="210" stroke="#003b5c" stroke-dasharray="5 5" stroke-width="2"/>
+<text x="62" y="92" font-size="15" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >Fixed fee = CS</text><text x="62" y="109" font-size="15" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >= $50</text>
+<text x="346" y="150" font-size="15" fill="#9b2c2c" font-family="Source Sans 3" font-weight="700" >Excess use</text><text x="378" y="168" font-size="14" fill="#9b2c2c" font-family="Source Sans 3" font-weight="700" >(WTP &lt; MC)</text>
+<text x="26" y="125" font-size="14" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >$10</text><text x="246" y="232" font-size="14" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >10</text><text x="462" y="232" font-size="14" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >20</text><text x="14" y="34" font-size="14" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >$20</text>
+<text x="440" y="112" font-size="15" fill="#c47b12" font-family="Source Sans 3" font-weight="800" text-anchor="end">MC = usage fee</text><text x="96" y="40" font-size="18" fill="#2774ae" font-family="Source Sans 3" font-weight="800" >D</text>
+</svg><table class="tbl"><tr><th>Plan</th><th>Revenue</th><th>Cost</th><th>Profit</th></tr><tr><td>Simple ($15 × 5)</td><td>$75</td><td>$50</td><td>$25</td></tr><tr><td>Flat fee $200</td><td>$200</td><td>$200</td><td>$0</td></tr><tr><td>$50 + $10 per movie</td><td>$150</td><td>$100</td><td><b>$50</b></td></tr></table><p class="small" style="margin-top:6px;">With positive MC, a flat fee causes <b>excess use</b>. Starbucks latte ≈ <b>$1.2 + $0.15 per ounce</b> (Tall about $3, Grande $3.60, Venti $4.10): a hidden two-part tariff, so bigger sizes get a quantity discount.</p></section><section class="card"><h2><span class="num">9</span> TA takeaways: pricing</h2><div class="tag" style="margin-top:8px;">TA Office Hours, Week 5</div><div class="callout" style="margin-top:0;"><b>Two-part tariff rule:</b> usage fee = <b>MC</b>. Fixed fee = <b>consumer surplus at that usage fee</b> = ½ × (choke price − MC) × Q. Always use one if MC &gt; 0. Flat fee = whole area under demand (MC = 0 case).</div><ul><li><b>CS</b> = ½ × base × height, height = choke price − price. Choke price: Q demanded is 0.</li><li>“Optimal price” means <b>MR = MC</b>, then plug Q back into <b>inverse demand</b> (MC is not the price).</li><li>Combined market (uniform price): sum demands, and <b>MC stays the same</b>. Do not double it.</li><li>Arbitrage: compare <b>segment pricing minus monitoring cost</b> vs. <b>uniform pricing</b>. Pick the higher profit.</li><li>N customers with per-customer demand: <b>multiply by N</b>.</li></ul><div class="split" style="margin-top:8px;"><div class="mini"><strong>Supercomputer (PS2 Q2)</strong>MC = 2. Business Q = 10 − P: fee 32. Academic Q = 8 − P: fee 18. ×10 each = <b>500</b> vs. 245 with one price.</div><div class="mini"><strong>Know the definition</strong>Versioning (second-degree) is definition only, no quantitative work.</div></div></section></div>
+<div class="row r3"><section class="card"><h2><span class="num">10</span> Auction formats</h2><p style="margin-top:8px;">Auctions are the ultimate price-discrimination tool: they get buyers to <b>reveal</b> WTP. Notation: v<sub>i</sub> value, b<sub>i</sub> bid, p price. Surplus = v<sub>i</sub> − p if you win, 0 if not.</p><table class="tbl"><tr><th>Format</th><th>Best bidding</th><th>E[revenue]</th></tr><tr><td>English<br><span class="small">bids go up, in public</span></td><td>Bid up to your value (b = v)</td><td>v<sub>2nd</sub></td></tr><tr><td>Second-price sealed<br><span class="small">best bid wins, pays 2nd best</span></td><td>Bid exactly your value (b = v)</td><td>v<sub>2nd</sub></td></tr><tr><td>First-price sealed<br><span class="small">best bid wins, pays own</span></td><td>Bid <b>below</b> value (b &lt; v)</td><td>v<sub>2nd</sub></td></tr><tr><td>Dutch<br><span class="small">price falls until someone buys</span></td><td>Wait for price to fall <b>below</b> value</td><td>v<sub>2nd</sub></td></tr></table><div class="callout"><b>Revenue equivalence theorem:</b> with private values, rational and risk-neutral bidders, all formats give the <b>same expected revenue</b>. So choose the format that is most practical for bidders.</div></section><section class="card"><h2><span class="num">11</span> Bidding in a first-price auction</h2><p style="margin-top:8px;">Value $10, one rival bidding uniformly between $0 and $10. Bid B: win with probability <b><span class="sf"><span class="sn">B</span><span class="sd">10</span></span></b>, surplus if you win = <b>10 − B</b>.</p><svg viewBox="0 0 520 250" aria-hidden="true"><line x1="48" y1="18" x2="48" y2="210" stroke="#8aa0b2" stroke-width="2"/><line x1="48" y1="210" x2="500" y2="210" stroke="#8aa0b2" stroke-width="2"/><text x="18" y="28" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="700" ></text><text x="482" y="236" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >Bid</text><text x="60" y="16" font-size="15" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >Pr(win)</text>
+<rect x="259" y="120" width="211" height="90" fill="#ffe27a" opacity="0.95"/>
+<line x1="48" y1="210" x2="470" y2="30" stroke="#2774ae" stroke-width="5" stroke-linecap="round"/>
+<line x1="259" y1="120" x2="259" y2="210" stroke="#003b5c" stroke-dasharray="5 5" stroke-width="2"/>
+<circle cx="259" cy="120" r="8" fill="#003b5c"/>
+<circle cx="90" cy="192" r="6" fill="#9b2c2c"/><circle cx="428" cy="48" r="6" fill="#9b2c2c"/>
+<text x="278" y="152" font-size="15" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >Expected surplus</text><text x="278" y="170" font-size="15" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >= area of rectangle</text><text x="278" y="188" font-size="15" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >B = 5 → 0.5 × 5 = 2.5</text>
+<text x="62" y="120" font-size="16" fill="#2774ae" font-family="Source Sans 3" font-weight="800" >Pr(win) = </text><g font-family="Source Sans 3" font-weight="800" font-size="15" fill="#2774ae" text-anchor="middle"><text x="147" y="113">B</text><line x1="139" y1="117.5" x2="155" y2="117.5" stroke="#2774ae" stroke-width="1.4"/><text x="147" y="133">10</text></g>
+<text x="60" y="186" font-size="14" fill="#9b2c2c" font-family="Source Sans 3" font-weight="700" >B = 1</text><text x="380" y="40" font-size="14" fill="#9b2c2c" font-family="Source Sans 3" font-weight="700" >B = 9</text>
+<text x="256" y="232" font-size="14" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >5</text><text x="464" y="232" font-size="14" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >10</text><text x="30" y="36" font-size="14" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >1</text><text x="10" y="125" font-size="14" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >0.5</text>
+</svg><p class="small" style="margin-top:6px;"><b>Trade-off:</b> bid high and you win often but earn little; bid low and you earn a lot but rarely win. Optimal bid <b>B = 5</b>. Bids of $1 and $9 each give only 0.9.</p><div class="callout"><b>3 bidders:</b> Pr(win) = (<span class="sf"><span class="sn">B</span><span class="sd">10</span></span>)², so bid <b>more aggressively</b> (optimal bid 6.66).</div><p class="small" style="margin-top:6px;"><b>Second-price intuition:</b> if your bid goes up or down, your surplus stays the same or gets worse, so bid your true value. Number of bidders does not matter.</p></section><section class="card"><h2><span class="num">12</span> Private vs. common values, winner’s curse</h2><div class="split" style="margin-top:10px;"><div class="mini"><strong>Private values</strong>Buyers differ in how much they like the good. Art: art lovers have different tastes.</div><div class="mini"><strong>Common values</strong>Same true value, but nobody knows it. Oil field: unknown reserves.</div></div><div class="callout"><b>Winner’s curse (common values).</b> Wired’s coin-tank contest: 602 guesses, actual value <b>$379.54</b>. Guesses are fine on average, but one wild over-estimate wins the auction and loses a lot.</div><ul><li>Bidding a bit below your guess, as in private values, is a <b>terrible idea</b>. Even 50% shading is a disaster.</li><li><b>Shade much more</b> than in a private-value auction. <b>More bidders means more shading.</b></li></ul><div class="split" style="margin-top:8px;"><div class="mini"><strong>Zillow</strong>Home-buying business lost <b>$500M</b>, 25% of stock value, 25% of workforce. Under-estimates lose the auction; over-estimates win it.</div><div class="mini"><strong>Exam note (Oct 31 class)</strong>No numerical auction exercises. Intuition: first-price means bid below value; learn what changes with more bidders.</div></div><p class="small" style="margin-top:8px;">Regular auction: buyers compete. Reverse auction: sellers compete (class covers regular only).</p></section></div>
+<div class="row r3"><section class="card"><h2><span class="num">13</span> The production function</h2><div class="formula" style="font-size:30px;">Q = F(K, L, M, etc.)</div><div class="split" style="margin-top:0px;"><div class="mini"><strong>Q</strong>Output (e.g., units produced)</div><div class="mini"><strong>K · L · M</strong>Capital (machines) · Labor (workers) · Materials</div></div><div class="callout"><b>Table example (workers × machines):</b> 1 worker + 1 machine = <b>93</b>. Keep 1 worker, go to 2 machines = <b>120</b>. Keep 1 machine, go to 10 workers = <b>388</b>.</div><p class="small" style="margin-top:10px;"><b>Cobb-Douglas</b> (famous, but <b>not on problem sets or the exam</b>):</p><div class="formula" style="font-size:30px;">Q = A K<sup style="font-size:.6em">α</sup> L<sup style="font-size:.6em">1−α</sup></div><div class="split" style="margin-top:0px;"><div class="mini"><strong>A</strong>Total factor productivity. Double A, double output from the same inputs.</div><div class="mini"><strong>α (0 to 1)</strong>Income share of capital. 0: only labor. 0.5: equal. 1: only capital.</div></div></section><section class="card"><h2><span class="num">14</span> Short run, long run, diminishing returns</h2><div class="split" style="margin-top:8px;"><div class="mini"><strong>Long run</strong>All inputs can change.</div><div class="mini"><strong>Short run</strong>At least one input is fixed.</div></div><p class="small" style="margin-top:8px;">It depends on context: Rivian capital takes about 2 years, LASIK labor (an eye surgeon) about 1 year.</p><div class="formula" style="font-size:30px;">MP<sub>L</sub> = <span class="sf"><span class="sn">ΔQ</span><span class="sd">ΔL</span></span></div><svg viewBox="0 0 520 250" aria-hidden="true"><line x1="48" y1="210" x2="500" y2="210" stroke="#8aa0b2" stroke-width="2"/><text x="48" y="16" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >MP<tspan font-size='11' dy='3'>L</tspan><tspan dy='-3'> as workers go up (K = 1 machine)</tspan></text><rect x="78" y="60.0" width="60" height="150.0" rx="6" fill="#2774ae" opacity="1.00"/><text x="108" y="54.0" font-size="17" fill="#003b5c" font-family="Source Sans 3" font-weight="800" text-anchor="middle">30</text><text x="108" y="230" font-size="14" fill="#3d4c59" font-family="Source Sans 3" font-weight="700" text-anchor="middle">5→6</text><rect x="160" y="70.0" width="60" height="140.0" rx="6" fill="#2774ae" opacity="0.88"/><text x="190" y="64.0" font-size="17" fill="#003b5c" font-family="Source Sans 3" font-weight="800" text-anchor="middle">28</text><text x="190" y="230" font-size="14" fill="#3d4c59" font-family="Source Sans 3" font-weight="700" text-anchor="middle">6→7</text><rect x="242" y="85.0" width="60" height="125.0" rx="6" fill="#2774ae" opacity="0.76"/><text x="272" y="79.0" font-size="17" fill="#003b5c" font-family="Source Sans 3" font-weight="800" text-anchor="middle">25</text><text x="272" y="230" font-size="14" fill="#3d4c59" font-family="Source Sans 3" font-weight="700" text-anchor="middle">7→8</text><rect x="324" y="100.0" width="60" height="110.0" rx="6" fill="#2774ae" opacity="0.64"/><text x="354" y="94.0" font-size="17" fill="#003b5c" font-family="Source Sans 3" font-weight="800" text-anchor="middle">22</text><text x="354" y="230" font-size="14" fill="#3d4c59" font-family="Source Sans 3" font-weight="700" text-anchor="middle">8→9</text><rect x="406" y="110.0" width="60" height="100.0" rx="6" fill="#2774ae" opacity="0.52"/><text x="436" y="104.0" font-size="17" fill="#003b5c" font-family="Source Sans 3" font-weight="800" text-anchor="middle">20</text><text x="436" y="230" font-size="14" fill="#3d4c59" font-family="Source Sans 3" font-weight="700" text-anchor="middle">9→10</text></svg><div class="callout"><b>Law of diminishing marginal returns:</b> with capital fixed, MP<sub>L</sub> stays positive but falls (263 → 293 → 321 → 346 → 368 → 388). Workers start getting in each other’s way.</div><p class="small" style="margin-top:6px;">Malthus used this short-run logic for long-run predictions and forgot technological change.</p></section><section class="card"><h2><span class="num">15</span> Returns to scale</h2><p style="margin-top:8px;">Long run only. <b>Double all inputs</b>, then compare output:</p><div class="pillrow"><span class="pill amb">Exactly doubles: constant</span><span class="pill up">More than doubles: increasing</span><span class="pill down">Less than doubles: decreasing</span></div><div class="callout"><b>Table check:</b> 1 worker + 1 machine = 93. Double to 2 + 2 = <b>190</b>. Constant would be 2 × 93 = 186. 190 &gt; 186, so <b>increasing</b> returns.</div><table class="tbl"><tr><th></th><th>Small plane</th><th>Big plane</th></tr><tr><td>Plane</td><td>Embraer ERJ-145, about $25M</td><td>Boeing 737, about $50M</td></tr><tr><td>Crew</td><td>1 pilot, couple of flight attendants</td><td>2 pilots, 4 flight attendants</td></tr><tr><td>Passengers</td><td>40</td><td><b>150</b></td></tr></table><p class="small" style="margin-top:6px;">Inputs double, output more than doubles: <b>increasing returns</b>. Bigger scale allows more efficient technology (shovel vs. excavator).</p><div class="mini" style="margin-top:8px;"><strong>Do not confuse</strong>Returns to scale = production side. Economies of scale = cost side.</div><p class="small" style="margin-top:8px;">Same pattern shows up in manufacturing, education, and even digging holes: a small hole takes a shovel, a big hole takes an excavator.</p></section></div>
+<div class="row r3"><section class="card"><h2><span class="num">16</span> Dictionary of costs</h2><div class="eqpair"><div class="eqbox"><div class="who" style="color:#003b5c;">Total</div><div class="eq" style="font-size:22px;">TC = FC + VC</div></div><div class="eqbox"><div class="who" style="color:#c47b12;">Marginal</div><div class="eq" style="font-size:22px;">MC = <span class="sf"><span class="sn">ΔTC</span><span class="sd">ΔQ</span></span> = <span class="sf"><span class="sn">dTC</span><span class="sd">dQ</span></span></div></div></div><div class="eqpair" style="grid-template-columns:1fr 1fr 1fr;"><div class="eqbox"><div class="who">ATC</div><div class="eq" style="font-size:22px;"><span class="sf"><span class="sn">TC</span><span class="sd">Q</span></span></div></div><div class="eqbox"><div class="who">AFC</div><div class="eq" style="font-size:22px;"><span class="sf"><span class="sn">FC</span><span class="sd">Q</span></span></div></div><div class="eqbox"><div class="who">AVC</div><div class="eq" style="font-size:22px;"><span class="sf"><span class="sn">VC</span><span class="sd">Q</span></span></div></div></div><div class="callout"><b>Example TC = 10 + 2Q + Q².</b> Table MC: Q 0→1 costs 13 − 10 = <b>3</b>; 1→2 is 18 − 13 = <b>5</b>. Calculus: MC = 2 + 2Q, so 4 at Q = 1.</div><p class="small" style="margin-top:6px;">Both are right. The table measures a step from 1 to 2; the derivative measures a step from 1.9999 to 2.</p><div class="mini" style="margin-top:8px;"><strong>Fixed vs. variable</strong>Variable means “variable with respect to quantity.” Samsung: R&amp;D is fixed; microchips and screens are variable.</div><div class="mini" style="margin-top:8px;"><strong>iPhone (in class)</strong>TC = FC + 500Q, so ATC = <span class="sf"><span class="sn">FC</span><span class="sd">Q</span></span> + 500 and MC = AVC = 500.</div></section><section class="card"><h2><span class="num">17</span> Cost curves (textbook example)</h2><p style="margin-top:8px;"><b>TC = 1000 + 100Q + 10Q²</b></p><svg viewBox="0 0 520 250" aria-hidden="true"><line x1="48" y1="18" x2="48" y2="210" stroke="#8aa0b2" stroke-width="2"/><line x1="48" y1="210" x2="500" y2="210" stroke="#8aa0b2" stroke-width="2"/><text x="18" y="28" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >$</text><text x="482" y="236" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >Q</text>
+<polyline points="102.0,91.2 110.4,107.1 118.7,119.3 127.1,128.9 135.5,136.7 143.9,143.1 152.2,148.4 160.6,153.0 169.0,157.0 177.3,160.4 185.7,163.4 194.1,166.1 202.4,168.5 210.8,170.6 219.2,172.5 227.6,174.3 235.9,175.9 244.3,177.3 252.7,178.7 261.0,179.9 269.4,181.0 277.8,182.1 286.1,183.1 294.5,184.0 302.9,184.8 311.2,185.6 319.6,186.4 328.0,187.1 336.4,187.8 344.7,188.4 353.1,189.0 361.5,189.5 369.8,190.1 378.2,190.6 386.6,191.1 395.0,191.5 403.3,191.9 411.7,192.4 420.1,192.8 428.4,193.1 436.8,193.5" fill="none" stroke="#8aa0b2" stroke-width="4" stroke-dasharray="2 6" stroke-linecap="round"/>
+<polyline points="102.0,172.9 110.4,171.7 118.7,170.6 127.1,169.4 135.5,168.3 143.9,167.1 152.2,166.0 160.6,164.8 169.0,163.7 177.3,162.5 185.7,161.4 194.1,160.2 202.4,159.1 210.8,157.9 219.2,156.8 227.6,155.6 235.9,154.5 244.3,153.3 252.7,152.2 261.0,151.0 269.4,149.9 277.8,148.7 286.1,147.6 294.5,146.4 302.9,145.3 311.2,144.1 319.6,143.0 328.0,141.8 336.4,140.7 344.7,139.5 353.1,138.3 361.5,137.2 369.8,136.0 378.2,134.9 386.6,133.7 395.0,132.6 403.3,131.4 411.7,130.3 420.1,129.1 428.4,128.0 436.8,126.8" fill="none" stroke="#146c36" stroke-width="4" stroke-linecap="round"/>
+<polyline points="102.0,54.1 110.4,68.9 118.7,79.9 127.1,88.3 135.5,94.9 143.9,100.2 152.2,104.4 160.6,107.8 169.0,110.6 177.3,112.9 185.7,114.8 194.1,116.3 202.4,117.5 210.8,118.5 219.2,119.3 227.6,119.9 235.9,120.3 244.3,120.6 252.7,120.8 261.0,120.9 269.4,120.9 277.8,120.8 286.1,120.6 294.5,120.4 302.9,120.1 311.2,119.7 319.6,119.3 328.0,118.9 336.4,118.4 344.7,117.9 353.1,117.3 361.5,116.7 369.8,116.1 378.2,115.5 386.6,114.8 395.0,114.1 403.3,113.4 411.7,112.7 420.1,111.9 428.4,111.1 436.8,110.3" fill="none" stroke="#2774ae" stroke-width="5" stroke-linecap="round"/>
+<polyline points="102.0,165.4 110.4,163.1 118.7,160.8 127.1,158.5 135.5,156.2 143.9,153.9 152.2,151.6 160.6,149.3 169.0,147.0 177.3,144.7 185.7,142.4 194.1,140.1 202.4,137.8 210.8,135.5 219.2,133.2 227.6,130.9 235.9,128.6 244.3,126.3 252.7,124.0 261.0,121.7 269.4,119.4 277.8,117.1 286.1,114.8 294.5,112.5 302.9,110.2 311.2,107.9 319.6,105.6 328.0,103.3 336.4,101.0 344.7,98.7 353.1,96.4 361.5,94.1 369.8,91.8 378.2,89.5 386.6,87.2 395.0,84.9 403.3,82.6 411.7,80.3 420.1,78.0 428.4,75.7 436.8,73.4" fill="none" stroke="#c47b12" stroke-width="5" stroke-linecap="round"/>
+<line x1="264.0" y1="120.9" x2="264.0" y2="46" stroke="#003b5c" stroke-dasharray="5 5" stroke-width="2"/>
+<circle cx="264.0" cy="120.9" r="8" fill="#003b5c"/>
+<text x="274" y="40" font-size="15" fill="#003b5c" font-family="Source Sans 3" font-weight="700" >min ATC: MC crosses ATC</text>
+<text x="488" y="77.38" font-size="16" fill="#c47b12" font-family="Source Sans 3" font-weight="800" >MC</text><text x="488" y="112.50500000000001" font-size="16" fill="#2774ae" font-family="Source Sans 3" font-weight="800" >ATC</text><text x="488" y="136.84" font-size="16" fill="#146c36" font-family="Source Sans 3" font-weight="800" >AVC</text><text x="488" y="197.665" font-size="16" fill="#5c6b76" font-family="Source Sans 3" font-weight="800" >AFC</text>
+</svg><div class="legend"><span><i class="sw" style="background:#c47b12"></i>MC = 100 + 20Q</span><span><i class="sw" style="background:#2774ae"></i>ATC = <span class="sf"><span class="sn">1000</span><span class="sd">Q</span></span> + 100 + 10Q</span><span><i class="sw" style="background:#146c36"></i>AVC = 100 + 10Q</span><span><i class="sw" style="background:#8aa0b2"></i>AFC = <span class="sf"><span class="sn">1000</span><span class="sd">Q</span></span></span></div><div class="callout"><b>MC crosses ATC at the minimum of ATC.</b> MC below ATC pulls ATC down. MC above ATC pulls it up. AFC keeps falling as Q grows.</div></section><section class="card"><h2><span class="num">18</span> Fixed costs vs. sunk costs</h2><div class="callout" style="margin-top:10px;"><b>Fixed:</b> does not depend on Q. <b>Sunk:</b> fixed <i>and</i> not recoverable. Course default: fixed costs are sunk unless stated. Often only <b>partly</b> sunk (Samsung can sell patents).</div><p style="margin-top:8px;"><b>Ignore sunk costs</b> (the sunk cost fallacy is people failing to). Waterworld: revenue expected about $150M.</p><table class="tbl"><tr><th>When</th><th>Budget</th><th>Sunk</th></tr><tr><td>June</td><td>$100M</td><td>$16M</td></tr><tr><td>September</td><td>$140M</td><td>$50M</td></tr><tr><td>December</td><td>$175M</td><td>$100M</td></tr></table><div class="callout"><b>December decision:</b> only the <b>$75M</b> to finish is relevant, and $75M &lt; $150M revenue. Finish: lose $25M. Stop: lose the $100M already spent.</div><div class="mini" style="margin-top:8px;"><strong>TA Week 6</strong>Total fixed cost is also called sunk cost: you pay it however many units you make (renting a factory or machines).</div></section></div>
+<div class="row r3"><section class="card"><h2><span class="num">19</span> Economies of scale and scope</h2><ul style="margin-top:8px;"><li><b>Economies of scale:</b> average cost <b>falls</b> as output rises (“cheaper by the dozen”).</li><li><b>Constant:</b> average cost is the same at every output.</li><li><b>Diseconomies:</b> average cost rises.</li></ul><div class="callout"><b>Economies of scope:</b> one firm makes a portfolio of related products more cheaply than separate firms would.</div><div class="split" style="margin-top:8px;"><div class="mini"><strong>Scale ≠ returns to scale</strong>Scale is a cost concept. Returns to scale is a technology concept.</div><div class="mini"><strong>iPhone elasticity</strong>P = $1,100, MC = $500: P(1 − <span class="sf"><span class="sn">1</span><span class="sd">E<sub>d</sub></span></span>) = MC gives <b>E<sub>d</sub> = 1.83</b>.</div></div><p class="small" style="margin-top:8px;"><b>Take-away:</b> calculating marginal cost is easier than estimating marginal revenue. iPhone MC guesses should also count labor, shipping, customer service, warranty.</p></section><section class="card"><h2><span class="num">20</span> Principle of cost effectiveness</h2><p style="margin-top:8px;">Do not just pick the cheapest input. Compare <b>benefit to cost</b>: output per dollar of labor.</p><table class="tbl"><tr><th>Plant</th><th>Wage per hour</th><th>Note</th></tr><tr><td>Spain</td><td>$12.66</td><td>Productivity index 100</td></tr><tr><td>Italy</td><td>–</td><td>Index 50: half of Spain’s output per hour</td></tr><tr><td>Mexico</td><td>$2.10</td><td><b>11.9</b> units per dollar, the best</td></tr><tr><td>Britain</td><td>$13.74</td><td>Cheaper wage than the US…</td></tr><tr><td>US</td><td>$16.98</td><td>…but more output per dollar</td></tr></table><div class="callout"><b>Lo barato sale caro:</b> the cheap option is the expensive one. Britain has the lower wage, but the US gives a bigger bang for the buck.</div><div class="mini" style="margin-top:10px;"><strong>Reading the table</strong>Productivity index: Spain = 100, so Italy at 50 produces half as much per hour. <span class="sf"><span class="sn">Benefit</span><span class="sd">cost</span></span> = output per labor dollar. Mexico is both cheapest and most cost-effective, but that is not always true.</div></section><section class="card"><h2><span class="num">21</span> TA takeaways: costs</h2><div class="tag" style="margin-top:8px;">TA Office Hours, Week 6</div><div class="callout" style="margin-top:0;"><b>Example TC = 10 + 5Q + 0.5Q².</b><br>FC = 10 · VC = 5Q + 0.5Q²<br>MC = <b>5 + Q</b><br>AVC = <b>5 + 0.5Q</b> (half MC’s slope)<br>ATC = <b><span class="sf"><span class="sn">10</span><span class="sd">Q</span></span> + 5 + 0.5Q</b></div><ul><li>Fixed cost = the term with <b>no Q</b>. Derivative of a constant is 0.</li><li><b>MC = ATC at the minimum of ATC.</b> MC below ATC: ATC falls. MC above: ATC rises. Same for AVC.</li><li>AFC falls as Q grows: a fixed number divided by a bigger Q.</li></ul><div class="mini" style="margin-top:8px;"><strong>GPA analogy</strong>ATC is your overall GPA; MC is the grade in one more class. If your GPA is 3.8 and the new grade is 4.0, your GPA rises.</div></section></div>
+<section class="card"><h2><span class="num gold">✓</span> Sample Test Questions</h2><p class="small" style="margin-top:6px;">From the Sample Final Exam. These six are the ones that test Module 3. Q4 and Q5 share the table below.</p><table class="wtp"><tr><th>Movies per year</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th></tr><tr><td class="k">Total WTP ($)</td><td>25</td><td>48</td><td>69</td><td>88</td><td>105</td><td>120</td><td>133</td><td>144</td><td>153</td><td>160</td><td>165</td><td>168</td><td>169</td><td>169</td></tr></table><div class="row" style="grid-template-columns:1fr 1.45fr 1fr;margin-top:12px;"><div class="mini qcard"><div class="tag">Q1 · first-degree price discrimination</div><p class="qtext">A monopolist firm was using simple pricing. Thanks to recent advances in machine learning, the firm will start to use first-degree price discrimination. Which of the following statements is incorrect:</p><ol class="choices" type="a"><li>The producer surplus will increase</li><li>The consumer surplus will decrease</li><li>The firm’s profits will increase</li><li>The total surplus will increase</li><li class="ans">The quantity sold will decrease</li></ol><div class="callout"><b>Answer: (e).</b> Under simple pricing the monopolist picks the MR = MC quantity. Under first-degree discrimination it picks the quantity where demand meets MC, which is <b>higher</b>.</div></div><div class="mini qcard"><div class="tag">Q4 · simple pricing from a WTP table</div><p class="qtext">Amazon Prime is deciding how to price its Prime Video service. Assume there is no competition in this market. The marginal cost to Amazon is assumed to be zero. The table above describes the preferences of the representative consumer (for example, the second row implies $48 of happiness from the two favorite movies). If Amazon charged a pay-per-movie price (simple pricing), what would be its optimal price for a movie?</p><ol class="choices" type="a"><li>$6</li><li>$11</li><li>$169</li><li>$0</li><li class="ans">$13</li></ol><div class="callout"><b>Answer: (e) $13.</b> Marginal WTP is the difference between totals ($25, then $23, …). At $13 the customer buys 7 movies: <b>7 × $13 = $91</b>.</div></div><div class="mini qcard"><div class="tag">Q5 · flat fee vs. simple pricing</div><p class="qtext">Same Amazon Prime table and zero marginal cost. If Amazon charged a flat fee of $125, what would its incremental profit be in comparison with the optimal pay-per-movie (simple) pricing?</p><ol class="choices" type="a"><li>$125</li><li class="ans">$34</li><li>$144</li><li>$25</li><li>$0</li></ol><div class="callout"><b>Answer: (b) $34.</b> Simple pricing earns $91. The customer takes the $125 flat fee (14 movies are worth $169). <b>$125 − $91 = $34.</b></div></div></div><div class="row" style="grid-template-columns:1.45fr 1fr 1fr;margin-top:12px;"><div class="mini qcard"><div class="tag">Q6 · private-value auctions</div><p class="qtext">Identify which of the following statements about a private-value auction is true:</p><ol class="choices" type="a"><li class="ans">In a first-price sealed-bid auction, each bidder should bid higher if they expect a greater number of bidders.</li><li>In a second-price sealed-bid auction, each bidder should bid higher if they face more competition.</li><li>The auctioneer can get higher expected revenues by using a first-price sealed bid auction instead of a second-price sealed bid auction.</li><li>Under a first-price sealed-bid auction, the auctioneer should expect revenues equal to the valuation of the bidder that values the good the most.</li><li>All statements are incorrect (i.e. “none of the above”).</li></ol><div class="callout"><b>Answer: (a).</b> The more competition you expect in a first-price auction, the higher you need to bid (class: 2 to 3 bidders).</div></div><div class="mini qcard"><div class="tag">Q11 · what counts as price discrimination</div><p class="qtext">Airlines use a host of strategies, to charge different passengers different prices for the same flight. Identify which of the following strategies does NOT constitute a form of price discrimination:</p><ol class="choices" type="a"><li>Offering business class and coach</li><li>Charging more for weekday than for weekend travel</li><li class="ans">Offering complimentary beverages</li><li>Charging more for last-minute tickets</li></ol><div class="callout"><b>Answer: (c).</b> Complimentary beverages will not help you price discriminate.</div></div><div class="mini qcard"><div class="tag">Q25 · segment pricing and elasticity</div><p class="qtext">Pursuing a policy of price discrimination will increase the profits of a price searcher who sells in two submarkets:</p><ol class="choices" type="a"><li>only if he or she sells more than one product</li><li class="ans">if the price elasticity of demand for his or her output differs in the two markets</li><li>if buyers in either submarket can easily resell his or her output to buyers in the other submarket</li><li>only during the short run when capital stock is fixed</li></ol><div class="callout"><b>Answer: (b).</b> Different elasticities call for different prices. Easy resale (arbitrage) can make discrimination unprofitable.</div></div></div></section>
+  <footer>Built only from 99 Class Slide Decks: Module 3 slides, captions, the Oct 31 live-class captions, TA Office Hours 5 and 6, and the sample final with solutions.</footer>
+</div>
+<script>
+document.title = "H=" + document.documentElement.scrollHeight;
+</script>
+</body>
+</html>

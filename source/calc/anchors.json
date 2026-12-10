@@ -1,0 +1,624 @@
+[
+ {
+  "anchor": "m2-elasticity-percent",
+  "module": "m2",
+  "tab": "Main - Elasticity",
+  "title": "Percent version",
+  "guide": [
+   "m2-s1",
+   "m2-s3"
+  ],
+  "guide_labels": [
+   "§1 What elasticity measures",
+   "§3 Own-price elasticity"
+  ]
+ },
+ {
+  "anchor": "m2-elasticity-point",
+  "module": "m2",
+  "tab": "Main - Elasticity",
+  "title": "Point version",
+  "guide": [
+   "m2-s5",
+   "m2-s11"
+  ],
+  "guide_labels": [
+   "§5 Elasticity from a full demand curve",
+   "§11 Estimating demand with regression"
+  ]
+ },
+ {
+  "anchor": "m2-elasticity-income",
+  "module": "m2",
+  "tab": "Main - Elasticity",
+  "title": "Income elasticity",
+  "guide": [
+   "m2-s2"
+  ],
+  "guide_labels": [
+   "§2 Income and cross-price elasticity"
+  ]
+ },
+ {
+  "anchor": "m2-elasticity-predict",
+  "module": "m2",
+  "tab": "Main - Elasticity",
+  "title": "Predict quantity and revenue",
+  "guide": [
+   "m2-s3",
+   "m2-s6",
+   "m1-n2"
+  ],
+  "guide_labels": [
+   "§3 Own-price elasticity",
+   "§6 Total revenue and elasticity",
+   "M1 Revenue when the price changes"
+  ]
+ },
+ {
+  "anchor": "m2-markup-mr",
+  "module": "m2",
+  "tab": "Main - MR and Markup",
+  "title": "MR at the current price",
+  "guide": [
+   "m2-s8",
+   "m2-s9"
+  ],
+  "guide_labels": [
+   "§8 Marginal revenue and price",
+   "§9 Profit maximization: MR = MC"
+  ]
+ },
+ {
+  "anchor": "m2-markup-price",
+  "module": "m2",
+  "tab": "Main - MR and Markup",
+  "title": "Optimal price from MC and elasticity",
+  "guide": [
+   "m2-s10",
+   "m2-s9",
+   "m2-n4"
+  ],
+  "guide_labels": [
+   "§10 Markup rule (Ramsey pricing)",
+   "§9 Profit maximization: MR = MC",
+   "Constant-elasticity demand"
+  ]
+ },
+ {
+  "anchor": "m2-markup-elasticity",
+  "module": "m2",
+  "tab": "Main - MR and Markup",
+  "title": "Elasticity implied by price and MC",
+  "guide": [
+   "m2-s10",
+   "m3-s19"
+  ],
+  "guide_labels": [
+   "§10 Markup rule (Ramsey pricing)",
+   "M3 §19 Economies of scale (iPhone, E = 1.83)"
+  ]
+ },
+ {
+  "anchor": "m2-linear-demand-best-price",
+  "module": "m2",
+  "tab": "Main - Linear Demand",
+  "title": "Best price and quantity",
+  "guide": [
+   "m2-s4",
+   "m2-s7",
+   "m2-s9",
+   "m1-s6",
+   "m4-s5",
+   "m3-s6",
+   "m2-n3"
+  ],
+  "guide_labels": [
+   "§4 Elasticity along linear demand",
+   "§7 Marginal revenue: three steps",
+   "§9 Profit maximization: MR = MC",
+   "M1 §6 Consumer surplus",
+   "M4 §5 Monopoly",
+   "M3 §6 Adding demand curves",
+   "Choke price and several variables"
+  ]
+ },
+ {
+  "anchor": "m2-linear-demand-tr-tc",
+  "module": "m2",
+  "tab": "Main - Linear Demand",
+  "title": "From TR and TC equations",
+  "guide": [
+   "m2-s7",
+   "m2-s9",
+   "m3-s16"
+  ],
+  "guide_labels": [
+   "§7 Marginal revenue: three steps",
+   "§9 Profit maximization: MR = MC",
+   "M3 §16 Dictionary of costs"
+  ]
+ },
+ {
+  "anchor": "m2-regression",
+  "module": "m2",
+  "tab": "Main - Regression Demand",
+  "title": "Demand from a regression",
+  "guide": [
+   "m2-s11",
+   "m2-s12",
+   "m2-s5"
+  ],
+  "guide_labels": [
+   "§11 Estimating demand with regression",
+   "§12 Reading regression output",
+   "§5 Elasticity from a full demand curve"
+  ]
+ },
+ {
+  "anchor": "m2-breakeven",
+  "module": "m2",
+  "tab": "Add - Breakeven",
+  "title": "Breakeven quantity",
+  "guide": [
+   "m2-n1"
+  ],
+  "guide_labels": [
+   "Break-even quantity"
+  ]
+ },
+ {
+  "anchor": "m3-segment-pricing-linear",
+  "module": "m3",
+  "tab": "Main - Segment Pricing",
+  "title": "Linear demand in two markets",
+  "guide": [
+   "m3-s3",
+   "m3-s5",
+   "m3-s6",
+   "m3-n2"
+  ],
+  "guide_labels": [
+   "§3 Segment pricing",
+   "§5 Impediments to segment pricing",
+   "§6 Adding demand curves",
+   "Segment vs uniform pricing (US/Brazil)"
+  ]
+ },
+ {
+  "anchor": "m3-segment-pricing-elasticity",
+  "module": "m3",
+  "tab": "Main - Segment Pricing",
+  "title": "Constant elasticity in two markets",
+  "guide": [
+   "m3-s3",
+   "m2-s10"
+  ],
+  "guide_labels": [
+   "§3 Segment pricing",
+   "§10 Markup rule (Ramsey pricing)"
+  ]
+ },
+ {
+  "anchor": "m3-two-part-tariff-groups",
+  "module": "m3",
+  "tab": "Main - Two-Part Tariff",
+  "title": "Two customer groups",
+  "guide": [
+   "m3-s8",
+   "m3-s9",
+   "m3-s7"
+  ],
+  "guide_labels": [
+   "§8 Two-part tariff",
+   "§9 TA takeaways: pricing",
+   "§7 Volume pricing: flat fee"
+  ]
+ },
+ {
+  "anchor": "m3-two-part-tariff-wtp",
+  "module": "m3",
+  "tab": "Main - Two-Part Tariff",
+  "title": "Willingness-to-pay table",
+  "guide": [
+   "m3-n1",
+   "m3-s7",
+   "m1-s5"
+  ],
+  "guide_labels": [
+   "Pricing from a total-WTP table",
+   "§7 Volume pricing: flat fee",
+   "M1 §5 Willingness to pay"
+  ]
+ },
+ {
+  "anchor": "m4-cost-table",
+  "module": "m4",
+  "tab": "Main - Cost Table",
+  "title": "Cost table: output, profit, operate or shut down",
+  "guide": [
+   "m4-s3",
+   "m4-s4",
+   "m3-s16",
+   "m3-s17",
+   "m4-s2"
+  ],
+  "guide_labels": [
+   "§3 Perfect competition: short run",
+   "§4 Perfect competition: long run",
+   "M3 §16 Dictionary of costs",
+   "M3 §17 Cost curves",
+   "§2 Price taker vs. price searcher"
+  ]
+ },
+ {
+  "anchor": "m4-tax-incidence",
+  "module": "m4",
+  "tab": "Add - Tax Incidence",
+  "title": "Per-unit tax: incidence and deadweight loss",
+  "guide": [
+   "m4-s12",
+   "m4-s13",
+   "m1-s7",
+   "m1-s9",
+   "m4-n3"
+  ],
+  "guide_labels": [
+   "§12 Taxes: who bears them",
+   "§13 Incidence, minimum wage, taxi medallions",
+   "M1 §7 Market equilibrium",
+   "M1 §9 Math of demand and supply",
+   "Tariffs as taxes"
+  ]
+ },
+ {
+  "anchor": "m4-cournot",
+  "module": "m4",
+  "tab": "Add - Cournot",
+  "title": "Cournot duopoly (and monopoly, competition, Bertrand)",
+  "guide": [
+   "m4-s7",
+   "m4-s8",
+   "m4-s5",
+   "m4-s10"
+  ],
+  "guide_labels": [
+   "§7 Oligopoly: Cournot",
+   "§8 Oligopoly: Bertrand",
+   "M4 §5 Monopoly",
+   "§10 Cournot as a game, and collusion"
+  ]
+ },
+ {
+  "anchor": "m4-game-2x2",
+  "module": "m4",
+  "tab": "Add - Game 2x2",
+  "title": "2x2 game: best responses and Nash equilibria",
+  "guide": [
+   "m4-s9",
+   "m4-s10",
+   "m4-n1"
+  ],
+  "guide_labels": [
+   "§9 Game theory: payoff tables",
+   "§10 Cournot as a game, and collusion",
+   "Price fixing and the ice-cream game"
+  ]
+ },
+ {
+  "anchor": "m5-hhi",
+  "module": "m5",
+  "tab": "Add - HHI",
+  "title": "Herfindahl-Hirschman Index (HHI)",
+  "guide": [
+   "m5-s1",
+   "m5-s2"
+  ],
+  "guide_labels": [
+   "§1 Measuring market power",
+   "§2 Define the market first"
+  ]
+ },
+ {
+  "anchor": "m1-marginal",
+  "module": "m1",
+  "tab": "Course catalog",
+  "title": "Marginal cost and how many units to do",
+  "guide": [
+   "m1-s3"
+  ],
+  "guide_labels": [
+   "M1 §3 Marginal analysis"
+  ]
+ },
+ {
+  "anchor": "m1-consumer-surplus",
+  "module": "m1",
+  "tab": "Course catalog",
+  "title": "Demand from willingness to pay, and consumer surplus",
+  "guide": [
+   "m1-s5",
+   "m1-s6"
+  ],
+  "guide_labels": [
+   "M1 §5 Willingness to pay",
+   "M1 §6 Consumer surplus"
+  ]
+ },
+ {
+  "anchor": "m1-flip-line",
+  "module": "m1",
+  "tab": "Course catalog",
+  "title": "Flip a demand or supply line",
+  "guide": [
+   "m1-s9",
+   "m1-s4"
+  ],
+  "guide_labels": [
+   "M1 §9 Math of demand and supply",
+   "M1 §4 Supply and demand"
+  ]
+ },
+ {
+  "anchor": "m1-equilibrium",
+  "module": "m1",
+  "tab": "Course catalog",
+  "title": "Market equilibrium and a demand shift",
+  "guide": [
+   "m1-s7",
+   "m1-s9",
+   "m1-s8",
+   "m1-s10"
+  ],
+  "guide_labels": [
+   "M1 §7 Market equilibrium",
+   "M1 §9 Math of demand and supply",
+   "M1 §8 Comparative statics",
+   "M1 §10 Change in quantity demanded vs. change in demand"
+  ]
+ },
+ {
+  "anchor": "m2-elasticity-cross",
+  "module": "m2",
+  "tab": "Course catalog",
+  "title": "Cross-price elasticity",
+  "guide": [
+   "m2-s2",
+   "m2-s5"
+  ],
+  "guide_labels": [
+   "§2 Income and cross-price elasticity",
+   "§5 Elasticity from a full demand curve"
+  ]
+ },
+ {
+  "anchor": "m2-economic-profit",
+  "module": "m2",
+  "tab": "Course catalog",
+  "title": "Economic profit vs accounting profit",
+  "guide": [
+   "m2-s15"
+  ],
+  "guide_labels": [
+   "§15 Opportunity cost and relevant costs"
+  ]
+ },
+ {
+  "anchor": "m2-revenue-max",
+  "module": "m2",
+  "tab": "Course catalog",
+  "title": "Revenue-maximizing and profit-maximizing price",
+  "guide": [
+   "m2-n2",
+   "m2-s9",
+   "m2-n3",
+   "m2-s6",
+   "m2-s7"
+  ],
+  "guide_labels": [
+   "Revenue-maximizing vs. profit-maximizing price",
+   "§9 Profit maximization: MR = MC",
+   "Choke price and several variables",
+   "§6 Total revenue and elasticity",
+   "§7 Marginal revenue: three steps"
+  ]
+ },
+ {
+  "anchor": "m3-cost-curves",
+  "module": "m3",
+  "tab": "Course catalog",
+  "title": "Cost curves from a TC equation",
+  "guide": [
+   "m3-s16",
+   "m3-s17",
+   "m3-s21",
+   "m4-s4"
+  ],
+  "guide_labels": [
+   "M3 §16 Dictionary of costs",
+   "M3 §17 Cost curves",
+   "M3 §21 TA takeaways: costs",
+   "§4 Perfect competition: long run"
+  ]
+ },
+ {
+  "anchor": "m3-production",
+  "module": "m3",
+  "tab": "Course catalog",
+  "title": "Marginal product and returns to scale",
+  "guide": [
+   "m3-s13",
+   "m3-s14",
+   "m3-s15"
+  ],
+  "guide_labels": [
+   "M3 §13 The production function",
+   "M3 §14 Diminishing returns",
+   "M3 §15 Returns to scale"
+  ]
+ },
+ {
+  "anchor": "m3-cost-effectiveness",
+  "module": "m3",
+  "tab": "Course catalog",
+  "title": "Cost-effectiveness: benefit per dollar",
+  "guide": [
+   "m3-s20"
+  ],
+  "guide_labels": [
+   "M3 §20 Principle of cost effectiveness"
+  ]
+ },
+ {
+  "anchor": "m3-sunk-cost",
+  "module": "m3",
+  "tab": "Course catalog",
+  "title": "Sunk costs: finish or stop",
+  "guide": [
+   "m3-s18",
+   "m2-s15"
+  ],
+  "guide_labels": [
+   "M3 §18 Fixed costs vs. sunk costs",
+   "§15 Opportunity cost and relevant costs"
+  ]
+ },
+ {
+  "anchor": "m3-add-demand",
+  "module": "m3",
+  "tab": "Course catalog",
+  "title": "Adding demand curves",
+  "guide": [
+   "m3-s6",
+   "m3-s3"
+  ],
+  "guide_labels": [
+   "§6 Adding demand curves",
+   "§3 Segment pricing"
+  ]
+ },
+ {
+  "anchor": "m3-one-customer",
+  "module": "m3",
+  "tab": "Course catalog",
+  "title": "One customer: simple price, flat fee, two-part tariff",
+  "guide": [
+   "m3-s2",
+   "m3-s7",
+   "m3-s8",
+   "m3-s9"
+  ],
+  "guide_labels": [
+   "§2 First-degree price discrimination",
+   "§7 Volume pricing: flat fee",
+   "§8 Two-part tariff",
+   "§9 TA takeaways: pricing"
+  ]
+ },
+ {
+  "anchor": "m4-price-taker",
+  "module": "m4",
+  "tab": "Course catalog",
+  "title": "Price taker: output, profit, shut down",
+  "guide": [
+   "m4-s3",
+   "m4-s2"
+  ],
+  "guide_labels": [
+   "§3 Perfect competition: short run",
+   "§2 Price taker vs. price searcher"
+  ]
+ },
+ {
+  "anchor": "m4-operate-shutdown",
+  "module": "m4",
+  "tab": "Course catalog",
+  "title": "Operate or shut down: per-unit numbers",
+  "guide": [
+   "m4-s3",
+   "m3-s18"
+  ],
+  "guide_labels": [
+   "§3 Perfect competition: short run",
+   "M3 §18 Fixed costs vs. sunk costs"
+  ]
+ },
+ {
+  "anchor": "m4-monopoly-vs-competition",
+  "module": "m4",
+  "tab": "Course catalog",
+  "title": "Monopoly vs perfect competition",
+  "guide": [
+   "m4-s5",
+   "m4-s11",
+   "m4-s1",
+   "m5-s3",
+   "m5-s6"
+  ],
+  "guide_labels": [
+   "M4 §5 Monopoly",
+   "§11 Regulation: surplus and deadweight loss",
+   "§1 Four market structures",
+   "M5 Effects of market power",
+   "M5 TA takeaways: monopoly and welfare"
+  ]
+ },
+ {
+  "anchor": "m4-surplus",
+  "module": "m4",
+  "tab": "Course catalog",
+  "title": "Consumer surplus, producer surplus and deadweight loss",
+  "guide": [
+   "m4-s11",
+   "m1-s6",
+   "m1-s7"
+  ],
+  "guide_labels": [
+   "§11 Regulation: surplus and deadweight loss",
+   "M1 §6 Consumer surplus",
+   "M1 §7 Market equilibrium"
+  ]
+ },
+ {
+  "anchor": "m4-beauty-contest",
+  "module": "m4",
+  "tab": "Course catalog",
+  "title": "Beauty contest: two thirds of the average",
+  "guide": [
+   "m4-n2"
+  ],
+  "guide_labels": [
+   "The beauty contest"
+  ]
+ },
+ {
+  "anchor": "m5-realtor",
+  "module": "m5",
+  "tab": "Course catalog",
+  "title": "Realtor commission: whose interest is whose",
+  "guide": [
+   "m5-s8",
+   "m5-s7",
+   "m5-n3"
+  ],
+  "guide_labels": [
+   "§7 Solutions to the principal-agent problem",
+   "§6 Asymmetric information",
+   "Principal-agent cheat table"
+  ]
+ },
+ {
+  "anchor": "m5-adverse-selection",
+  "module": "m5",
+  "tab": "Course catalog",
+  "title": "Adverse selection: the unravelling offer",
+  "guide": [
+   "m5-s11",
+   "m5-s7"
+  ],
+  "guide_labels": [
+   "§10 Adverse selection",
+   "§6 Asymmetric information"
+  ]
+ }
+]

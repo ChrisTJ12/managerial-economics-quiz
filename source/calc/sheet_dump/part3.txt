@@ -1,0 +1,206 @@
+===== Add - Breakeven
+A1: Breakeven Quantity
+A2: How many units you need to sell to cover fixed costs.
+A4: Formula
+A5: Breakeven: TR = TC  →  P × Q = FC + AVC × Q  →  Q = FC ÷ (P − AVC)
+A6: Profit at a quantity:   (P − AVC) × Q − FC
+A8: How to use it
+A9: 1. Type fixed cost, price and average variable cost in the same units (here, $ millions).
+A10: 2. Optionally type an expected quantity to see the profit there.
+A12: Calculator  (yellow cells with blue text are inputs; green cells are answers)
+A13: Fixed cost
+B13: 6000
+C13: Boeing 797: $6 billion = 6,000 ($ millions)
+A14: Price per unit
+B14: 140
+A15: Average variable cost per unit
+B15: 100
+A16: Expected quantity (optional)
+B16: 110
+A17: Breakeven quantity
+B17: =IF(B14<=B15,"Never breaks even",B13/(B14-B15))   -> 150
+C17: PS1 answer: 150 planes
+A18: Profit at expected quantity
+B18: =(B14-B15)*B16-B13   -> -1600
+C18: PS1 answer: −1,600 ($ −1.6 billion)
+===== Add - Tax Incidence
+A1: Per-Unit Tax: Incidence and Deadweight Loss
+A2: Who pays a tax and what it costs the market.
+A4: Formula
+A5: Demand:  P = a − b × Q        Supply:  P = c + d × Q
+A6: No tax:  Q0 = (a − c) ÷ (b + d),   P0 = a − b × Q0
+A7: Tax t per unit:  Q1 = (a − c − t) ÷ (b + d).   Buyers pay Pb = a − b × Q1.   Sellers keep Ps = Pb − t
+A8: Share of tax on buyers = (Pb − P0) ÷ t.   Tax revenue = t × Q1.   Deadweight loss = ½ × t × (Q0 − Q1)
+A9: It doesn't matter who sends the check. The burden falls more on the less elastic side.
+A11: How to use it
+A12: 1. Write demand and supply with P on the left. If given as Q = m − nP, then P = m/n − Q/n.
+A13: 2. Type a, b, c, d (b and d as positive numbers) and the tax per unit.
+A15: Calculator  (yellow cells with blue text are inputs; green cells are answers)
+A16: Demand intercept a
+B16: 200
+C16: PS3 teddy bears: P = 200 − 0.2Q
+A17: Demand slope b
+B17: 0.2
+A18: Supply intercept c
+B18: 100
+C18: Supply: P = 100 + 0.3Q
+A19: Supply slope d
+B19: 0.3
+A20: Tax per unit
+B20: 20
+A21: Quantity before tax
+B21: =(B16-B18)/(B17+B19)   -> 200
+C21: PS3: 200
+A22: Price before tax
+B22: =B16-B17*B21   -> 160
+C22: PS3: $160
+A23: Quantity after tax
+B23: =MAX(0,(B16-B18-B20)/(B17+B19))   -> 160
+C23: PS3: 160
+A24: Price buyers pay
+B24: =B16-B17*B23   -> 168
+C24: PS3: $168
+A25: Price sellers keep
+B25: =B24-B20   -> 148
+C25: PS3: $148
+A26: Share of tax paid by buyers
+B26: =IF(B20=0,0,(B24-B22)/B20)   -> 0.4
+C26: PS3: 40%
+A27: Share of tax paid by sellers
+B27: =1-B26   -> 0.6
+A28: Government tax revenue
+B28: =B20*B23   -> 3200
+A29: Deadweight loss
+B29: =0.5*B20*(B21-B23)   -> 400
+===== Add - Cournot
+A1: Cournot Duopoly (and Monopoly, Competition, Bertrand)
+A2: Two firms choosing quantities at the same time.
+A4: Formula
+A5: Market demand:  P = A − B × (q1 + q2)
+A6: Reaction function of firm 1:  q1 = (A − MC1) ÷ (2B) − q2 ÷ 2
+A7: Cournot equilibrium:  q1 = (A − 2·MC1 + MC2) ÷ (3B),   q2 = (A − 2·MC2 + MC1) ÷ (3B)
+A8: Monopoly:  Q = (A − MC) ÷ (2B), P = (A + MC) ÷ 2.     Perfect competition and Bertrand:  P = MC, Q = (A − MC) ÷ B
+A10: How to use it
+A11: 1. Write market demand as P = A − B × Q. Type A, B and each firm's marginal cost.
+A12: 2. The comparison uses firm 1's MC for monopoly and competition.
+A14: Calculator  (yellow cells with blue text are inputs; green cells are answers)
+A15: A (price when Q = 0)
+B15: 100
+C15: Airbus vs Boeing: P = 100 − Q
+A16: B (slope)
+B16: 1
+A17: MC of firm 1
+B17: 10
+A18: MC of firm 2
+B18: 10
+A19: Firm 1 reaction: intercept
+B19: =(B15-B17)/(2*B16)   -> 45
+C19: q1 = 45 − 0.5 × q2
+A20: Cournot q1
+B20: =MAX(0,(B15-2*B17+B18)/(3*B16))   -> 30
+C20: 30
+A21: Cournot q2
+B21: =MAX(0,(B15-2*B18+B17)/(3*B16))   -> 30
+C21: 30
+A22: Cournot price
+B22: =B15-B16*(B20+B21)   -> 40
+C22: $40
+A23: Firm 1 profit
+B23: =(B22-B17)*B20   -> 900
+C23: 900
+A24: Firm 2 profit
+B24: =(B22-B18)*B21   -> 900
+A25: Monopoly quantity
+B25: =(B15-B17)/(2*B16)   -> 45
+C25: 45
+A26: Monopoly price
+B26: =(B15+B17)/2   -> 55
+C26: $55
+A27: Competition / Bertrand quantity
+B27: =(B15-B17)/B16   -> 90
+C27: 90
+A28: Competition / Bertrand price
+B28: =B17   -> 10
+C28: $10, zero profit
+===== Add - Game 2x2
+A1: 2x2 Game: Best Responses and Nash Equilibria
+A2: Checks a payoff table for dominant strategies and Nash equilibria.
+A4: Formula
+A5: Best response: for each move by the other player, pick your move with the higher payoff.
+A6: Dominant strategy: the same move is your best response no matter what the other player does.
+A7: Nash equilibrium: a cell where both players are playing a best response (nobody wants to switch).
+A9: How to use it
+A10: 1. Type the names of each player's two moves.
+A11: 2. For each of the four cells, type the row player's payoff and the column player's payoff (first and second numbers in the table).
+A12: 3. Ties count as best responses for both moves.
+A14: Calculator  (yellow cells with blue text are inputs; green cells are answers)
+A15: Row player, move 1
+B15: Invest
+C15: Practice Q25: P&G (row) vs Kimberly-Clark (column)
+A16: Row player, move 2
+B16: Don't invest
+A17: Column player, move 1
+B17: Invest
+A18: Column player, move 2
+B18: Don't invest
+A19: Row payoff: row move 1, column move 1
+B19: 40
+A20: Column payoff: row move 1, column move 1
+B20: 20
+A21: Row payoff: row move 1, column move 2
+B21: 80
+A22: Column payoff: row move 1, column move 2
+B22: -20
+A23: Row payoff: row move 2, column move 1
+B23: -20
+A24: Column payoff: row move 2, column move 1
+B24: 60
+A25: Row payoff: row move 2, column move 2
+B25: 60
+A26: Column payoff: row move 2, column move 2
+B26: 40
+A28: Nash: (row 1, column 1)?
+B28: =IF(AND(B19>=B23,B20>=B22),"Yes","No")   -> Yes
+A29: Nash: (row 1, column 2)?
+B29: =IF(AND(B21>=B25,B22>=B20),"Yes","No")   -> No
+A30: Nash: (row 2, column 1)?
+B30: =IF(AND(B23>=B19,B24>=B26),"Yes","No")   -> No
+A31: Nash: (row 2, column 2)?
+B31: =IF(AND(B25>=B21,B26>=B24),"Yes","No")   -> No
+A32: Number of Nash equilibria
+B32: =COUNTIF(B28,"Yes")+COUNTIF(B29,"Yes")+COUNTIF(B30,"Yes")+COUNTIF(B31,"Yes")   -> 1
+C32: Opera vs Bowling (5,3 / 0,0 / 0,0 / 2,5) gives 2
+A33: Row player's dominant strategy
+B33: =IF(AND(B19>=B23,B21>=B25),B15,IF(AND(B23>=B19,B25>=B21),B16,"None"))   -> Invest
+A34: Column player's dominant strategy
+B34: =IF(AND(B20>=B22,B24>=B26),B17,IF(AND(B22>=B20,B26>=B24),B18,"None"))   -> Invest
+C34: Q25: both firms' dominant strategy is to invest
+===== Add - HHI
+A1: Herfindahl-Hirschman Index (HHI)
+A2: How concentrated a market is.
+A4: Formula
+A5: HHI = sum of each firm's market share squared, with shares as decimals (92% = 0.92).
+A6: Ranges from 0 to 1 (or 0 to 10,000 if shares are in whole percents). DOJ in class: 0.15 to 0.25 moderate, above 0.25 high.
+A7: The answer depends on how you define the market (Windows: 70% of desktops, under 1% of all computing devices).
+A9: How to use it
+A10: 1. Type each firm's market share as a percent. Leave unused rows blank.
+A12: Calculator  (yellow cells with blue text are inputs; green cells are answers)
+A13: Firm
+B13: Share
+A14: Google
+B14: 0.92
+A15: Bing
+B15: 0.02
+A16: Yahoo
+B16: 0.01
+A17: Baidu
+B17: 0.01
+A25: Total of shares entered
+B25: =SUM(B14:B23)   -> 0.9600000000000001
+A26: HHI (0 to 1)
+B26: =SUMPRODUCT(B14:B23,B14:B23)   -> 0.847
+C26: Search engines: 0.847
+A27: HHI (0 to 10,000 scale)
+B27: =B26*10000   -> 8470
+A28: Concentration
+B28: =IF(B26>0.25,"High",IF(B26>=0.15,"Moderate","Low"))   -> High

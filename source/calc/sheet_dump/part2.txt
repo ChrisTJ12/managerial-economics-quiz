@@ -1,0 +1,480 @@
+===== Main - Segment Pricing
+A1: Segment Pricing (Third-Degree Price Discrimination)
+A2: Different prices for different markets, compared with one uniform price.
+A4: Formula
+A5: Each market separately: set its own MR = MC.  With Q = a − bP:   P = (a/b + MC) ÷ 2,   Q = (a − b × MC) ÷ 2
+A6: Uniform price: add the demands, Q = (a1 + a2) − (b1 + b2) × P, then solve the same way.
+A7: Constant elasticity version (BMW):   MR = P × (1 − 1/|E|),   optimal P = MC ÷ (1 − 1/|E|).  The more elastic market gets the lower price.
+A8: Segment pricing only works if elasticities differ AND you can stop resale (arbitrage / parallel imports).
+A10: How to use it
+A11: 1. Write each market's demand as Q = a − b × P and type a and b for both markets.
+A12: 2. Type MC and the total fixed cost. Fixed cost doesn't change any price.
+A13: 3. Compare segment profit with uniform profit. If stopping arbitrage costs money (monitoring), it's subtracted from segment profit.
+A14: 4. The uniform calculation assumes both markets still buy at the uniform price. Check that it's below each market's choke price.
+A16: Calculator  (yellow cells with blue text are inputs; green cells are answers)
+A17: A. Linear demand in two markets  (example: PS2, US and Brazil)
+B17: Market 1
+C17: Market 2
+A18: a (quantity at price 0)
+B18: 2000000
+C18: 200000
+A19: b (drop in Q per $1)
+B19: 20000
+C19: 3000
+A20: Marginal cost (same in both)
+B20: 5
+C20: =B20   -> 5
+A21: Choke price a/b
+B21: =B18/B19   -> 100
+C21: =C18/C19   -> 66.66666666666667
+A22: Segment price
+B22: =(B21+B20)/2   -> 52.5
+C22: =(C21+C20)/2   -> 35.833333333333336
+D22: PS2: US $52.50, Brazil $35.83
+A23: Segment quantity
+B23: =MAX(0,(B18-B19*B20)/2)   -> 950000
+C23: =MAX(0,(C18-C19*C20)/2)   -> 92500
+A24: Variable profit (P − MC) × Q
+B24: =(B22-B20)*B23   -> 45125000
+C24: =(C22-C20)*C23   -> 2852083.3333333335
+A26: Totals and the uniform-price comparison
+A27: Total fixed cost
+B27: 41000000
+A28: Cost to block arbitrage (monitoring)
+B28: 1500000
+A29: Price gap between markets
+B29: =ABS(B22-C22)   -> 16.666666666666664
+D29: Parallel imports happen if this gap beats the cost of moving the product
+A30: Segment pricing profit (after monitoring)
+B30: =B24+C24-B27-B28   -> 5477083.333333336
+A31: Uniform price
+B31: =((B18+C18)/(B19+C19)+B20)/2   -> 50.32608695652174
+D31: PS2 answer: about $50.33
+A32: Uniform total quantity
+B32: =MAX(0,B18-B19*B31)+MAX(0,C18-C19*B31)   -> 1042500
+A33: Uniform pricing profit
+B33: =(B31-B20)*B32-B27   -> 6252445.652173914
+A34: Better choice
+B34: =IF(B30>B33,"Segment pricing + monitoring","Uniform pricing")   -> Uniform pricing
+A36: B. Constant elasticity in two markets  (example: BMW, US and Germany)
+B36: Market 1
+C36: Market 2
+A37: Current price
+B37: 36000
+C37: 36000
+A38: Marginal cost
+B38: 20000
+C38: 20000
+A39: Elasticity E
+B39: -2
+C39: -3
+A40: MR at current price
+B40: =B37*(1-1/ABS(B39))   -> 18000
+C40: =C37*(1-1/ABS(C39))   -> 24000.000000000004
+D40: US $18,000, Germany $24,000
+A41: What to do
+B41: =IF(B40>B38,"Lower price",IF(B40<B38,"Raise price","Optimal"))   -> Raise price
+C41: =IF(C40>C38,"Lower price",IF(C40<C38,"Raise price","Optimal"))   -> Lower price
+A42: Optimal price
+B42: =IF(ABS(B39)<=1,"Needs |E| > 1",B38/(1-1/ABS(B39)))   -> 40000
+C42: =IF(ABS(C39)<=1,"Needs |E| > 1",C38/(1-1/ABS(C39)))   -> 29999.999999999996
+D42: US $40,000, Germany $30,000
+===== Main - Two-Part Tariff
+A1: Two-Part Tariff and Willingness-to-Pay Tables
+A2: Entry fee plus a per-unit fee, and choosing between a per-unit price and a flat fee.
+A4: Formula
+A5: Usage fee = MC.   Each customer then uses Q = a − b × MC.
+A6: Entry (rental) fee = that customer's consumer surplus = ½ × Q × (a/b − MC)   (the triangle under demand, above the usage fee)
+A7: Profit = (entry fee × number of customers) + (usage fee − MC) × total usage − fixed cost.  Usage profit is zero, so all profit comes from the entry fee.
+A8: Willingness-to-pay table: marginal WTP of unit k = total WTP(k) − total WTP(k − 1). Best simple price = the marginal WTP that maximizes (price − MC) × units.
+A9: Flat fee (all you can use): charge the total WTP of all units worth more than MC.
+A11: How to use it
+A12: 1. Section A: write each group's demand per customer as Q = a − b × P. Type a, b, MC and how many customers are in each group.
+A13: 2. If the units make the surplus come out in cents or millions, use the scale row (PS2: millions of seconds × cents = $10,000).
+A14: 3. Section B: type the total willingness to pay for 1, 2, 3… units in the yellow column. Leave unused rows blank.
+A16: Calculator  (yellow cells with blue text are inputs; green cells are answers)
+A17: A. Two groups  (example: PS2 Super Computer, businesses vs academics)
+B17: Group 1
+C17: Group 2
+A18: a (per customer, at price 0)
+B18: 10
+C18: 8
+A19: b
+B19: 1
+C19: 1
+A20: Marginal cost
+B20: 2
+C20: 2
+A21: Number of customers
+B21: 10
+C21: 10
+A22: Scale ($ per unit of surplus)
+B22: 10000
+C22: 10000
+D22: Use 1 if the numbers are already in dollars
+A23: Usage fee (= MC)
+B23: =B20   -> 2
+C23: =C20   -> 2
+A24: Usage per customer
+B24: =MAX(0,B18-B19*B20)   -> 8
+C24: =MAX(0,C18-C19*C20)   -> 6
+A25: Entry fee per customer
+B25: =0.5*B24*(B18/B19-B20)*B22   -> 320000
+C25: =0.5*C24*(C18/C19-C20)*C22   -> 180000
+D25: PS2: $320,000 businesses, $180,000 academics
+A26: Profit from group
+B26: =B25*B21   -> 3200000
+C26: =C25*C21   -> 1800000
+A27: Total profit
+B27: =B26+C26   -> 5000000
+D27: PS2 answer: $5,000,000 per month
+A29: B. Willingness-to-pay table  (example: practice exam Amazon Prime)
+A30: Marginal cost per unit
+B30: 0
+A31: Flat fee you're asked about (optional)
+B31: 125
+A32: Units
+B32: Total WTP
+C32: Marginal WTP (= price)
+D32: Profit at that price
+E32: Total WTP − MC × units
+A33: 1
+B33: 25
+C33: =IF(B33="","",B33-0)   -> 25
+D33: =IF(B33="","",(C33-B30)*A33)   -> 25
+E33: =IF(B33="","",B33-B30*A33)   -> 25
+A34: 2
+B34: 48
+C34: =IF(B34="","",B34-B33)   -> 23
+D34: =IF(B34="","",(C34-B30)*A34)   -> 46
+E34: =IF(B34="","",B34-B30*A34)   -> 48
+A35: 3
+B35: 69
+C35: =IF(B35="","",B35-B34)   -> 21
+D35: =IF(B35="","",(C35-B30)*A35)   -> 63
+E35: =IF(B35="","",B35-B30*A35)   -> 69
+A36: 4
+B36: 88
+C36: =IF(B36="","",B36-B35)   -> 19
+D36: =IF(B36="","",(C36-B30)*A36)   -> 76
+E36: =IF(B36="","",B36-B30*A36)   -> 88
+A37: 5
+B37: 105
+C37: =IF(B37="","",B37-B36)   -> 17
+D37: =IF(B37="","",(C37-B30)*A37)   -> 85
+E37: =IF(B37="","",B37-B30*A37)   -> 105
+A38: 6
+B38: 120
+C38: =IF(B38="","",B38-B37)   -> 15
+D38: =IF(B38="","",(C38-B30)*A38)   -> 90
+E38: =IF(B38="","",B38-B30*A38)   -> 120
+A39: 7
+B39: 133
+C39: =IF(B39="","",B39-B38)   -> 13
+D39: =IF(B39="","",(C39-B30)*A39)   -> 91
+E39: =IF(B39="","",B39-B30*A39)   -> 133
+A40: 8
+B40: 144
+C40: =IF(B40="","",B40-B39)   -> 11
+D40: =IF(B40="","",(C40-B30)*A40)   -> 88
+E40: =IF(B40="","",B40-B30*A40)   -> 144
+A41: 9
+B41: 153
+C41: =IF(B41="","",B41-B40)   -> 9
+D41: =IF(B41="","",(C41-B30)*A41)   -> 81
+E41: =IF(B41="","",B41-B30*A41)   -> 153
+A42: 10
+B42: 160
+C42: =IF(B42="","",B42-B41)   -> 7
+D42: =IF(B42="","",(C42-B30)*A42)   -> 70
+E42: =IF(B42="","",B42-B30*A42)   -> 160
+A43: 11
+B43: 165
+C43: =IF(B43="","",B43-B42)   -> 5
+D43: =IF(B43="","",(C43-B30)*A43)   -> 55
+E43: =IF(B43="","",B43-B30*A43)   -> 165
+A44: 12
+B44: 168
+C44: =IF(B44="","",B44-B43)   -> 3
+D44: =IF(B44="","",(C44-B30)*A44)   -> 36
+E44: =IF(B44="","",B44-B30*A44)   -> 168
+A45: 13
+B45: 169
+C45: =IF(B45="","",B45-B44)   -> 1
+D45: =IF(B45="","",(C45-B30)*A45)   -> 13
+E45: =IF(B45="","",B45-B30*A45)   -> 169
+A46: 14
+B46: 169
+C46: =IF(B46="","",B46-B45)   -> 0
+D46: =IF(B46="","",(C46-B30)*A46)   -> 0
+E46: =IF(B46="","",B46-B30*A46)   -> 169
+A47: 15
+C47: =IF(B47="","",B47-B46)   -> None
+D47: =IF(B47="","",(C47-B30)*A47)   -> None
+E47: =IF(B47="","",B47-B30*A47)   -> None
+A48: 16
+C48: =IF(B48="","",B48-B47)   -> None
+D48: =IF(B48="","",(C48-B30)*A48)   -> None
+E48: =IF(B48="","",B48-B30*A48)   -> None
+A49: 17
+C49: =IF(B49="","",B49-B48)   -> None
+D49: =IF(B49="","",(C49-B30)*A49)   -> None
+E49: =IF(B49="","",B49-B30*A49)   -> None
+A50: 18
+C50: =IF(B50="","",B50-B49)   -> None
+D50: =IF(B50="","",(C50-B30)*A50)   -> None
+E50: =IF(B50="","",B50-B30*A50)   -> None
+A51: 19
+C51: =IF(B51="","",B51-B50)   -> None
+D51: =IF(B51="","",(C51-B30)*A51)   -> None
+E51: =IF(B51="","",B51-B30*A51)   -> None
+A52: 20
+C52: =IF(B52="","",B52-B51)   -> None
+D52: =IF(B52="","",(C52-B30)*A52)   -> None
+E52: =IF(B52="","",B52-B30*A52)   -> None
+A54: Best simple price
+B54: =INDEX(C33:C52,MATCH(MAX(D33:D52),D33:D52,0))   -> 13
+D54: Practice answer: $13
+A55: Units sold at that price
+B55: =INDEX(A33:A52,MATCH(MAX(D33:D52),D33:D52,0))   -> 7
+A56: Profit at best simple price
+B56: =MAX(D33:D52)   -> 91
+D56: Practice answer: $91
+A57: Highest flat fee the customer accepts
+B57: =MAX(E33:E52)   -> 169
+D57: $169: the customer watches all 14 movies
+A58: Profit with the flat fee asked about
+B58: =IF(B31="","",IF(B31<=B57,B31,0))   -> 125
+D58: Customer only pays if the fee is at or below their total WTP
+A59: Extra profit vs best simple price
+B59: =IF(B31="","",B58-B56)   -> 34
+D59: Practice answer: $34
+===== Main - Cost Table
+A1: Cost Table: Output, Profit, Operate or Shut Down
+A2: Price-taker questions with a table of costs.
+A4: Formula
+A5: TC = FC + VC.   AFC = FC ÷ Q.   AVC = VC ÷ Q.   ATC = TC ÷ Q = AFC + AVC.   MC = TC(Q) − TC(Q − 1)
+A6: Price taker: produce the largest Q where MC ≤ P (on the rising part of MC).
+A7: Profit = (P − ATC) × Q.   If P ≥ AVC, operate (even at a loss). If P < AVC, shut down and lose only the fixed cost.
+A8: Long run: price falls to the minimum of ATC, so economic profit is zero.
+A10: How to use it
+A11: 1. Type the fixed cost (if the table only gives AFC, FC = AFC × Q, e.g. AFC at Q = 1).
+A12: 2. Fill either the TC column OR the ATC column for each output level. If both are given, TC wins. (TC = ATC × Q.)
+A13: 3. Type the market price. The answers below the table tell you how much to make and whether to operate.
+A14: 4. Leave unused rows blank. Output must go 1, 2, 3… with no gaps.
+A16: Calculator  (yellow cells with blue text are inputs; green cells are answers)
+A17: Fixed cost
+B17: 80
+C17: Practice exam table: AFC at Q = 1 is $80
+A18: Market price
+B18: 26
+C18: Try 26, 31 and 13 (practice exam questions)
+A20: Output Q
+B20: TC (type if given)
+C20: ATC (type if given)
+D20: TC used
+E20: MC
+F20: AVC
+G20: ATC
+H20: Profit at this Q
+A21: 1
+C21: 100
+D21: =IF(B21<>"",B21,IF(C21<>"",C21*A21,""))   -> 100
+E21: =IF(OR(D21="",FALSE),"",D21-B17)   -> 20
+F21: =IF(D21="","",(D21-B17)/A21)   -> 20
+G21: =IF(D21="","",D21/A21)   -> 100
+H21: =IF(D21="","",B18*A21-D21)   -> -74
+A22: 2
+C22: 58
+D22: =IF(B22<>"",B22,IF(C22<>"",C22*A22,""))   -> 116
+E22: =IF(OR(D22="",D21=""),"",D22-D21)   -> 16
+F22: =IF(D22="","",(D22-B17)/A22)   -> 18
+G22: =IF(D22="","",D22/A22)   -> 58
+H22: =IF(D22="","",B18*A22-D22)   -> -64
+A23: 3
+C23: 44
+D23: =IF(B23<>"",B23,IF(C23<>"",C23*A23,""))   -> 132
+E23: =IF(OR(D23="",D22=""),"",D23-D22)   -> 16
+F23: =IF(D23="","",(D23-B17)/A23)   -> 17.333333333333332
+G23: =IF(D23="","",D23/A23)   -> 44
+H23: =IF(D23="","",B18*A23-D23)   -> -54
+A24: 4
+C24: 36.25
+D24: =IF(B24<>"",B24,IF(C24<>"",C24*A24,""))   -> 145
+E24: =IF(OR(D24="",D23=""),"",D24-D23)   -> 13
+F24: =IF(D24="","",(D24-B17)/A24)   -> 16.25
+G24: =IF(D24="","",D24/A24)   -> 36.25
+H24: =IF(D24="","",B18*A24-D24)   -> -41
+A25: 5
+C25: 31.4
+D25: =IF(B25<>"",B25,IF(C25<>"",C25*A25,""))   -> 157
+E25: =IF(OR(D25="",D24=""),"",D25-D24)   -> 12
+F25: =IF(D25="","",(D25-B17)/A25)   -> 15.4
+G25: =IF(D25="","",D25/A25)   -> 31.4
+H25: =IF(D25="","",B18*A25-D25)   -> -27
+A26: 6
+C26: 28.33
+D26: =IF(B26<>"",B26,IF(C26<>"",C26*A26,""))   -> 169.98
+E26: =IF(OR(D26="",D25=""),"",D26-D25)   -> 12.97999999999999
+F26: =IF(D26="","",(D26-B17)/A26)   -> 14.996666666666664
+G26: =IF(D26="","",D26/A26)   -> 28.33
+H26: =IF(D26="","",B18*A26-D26)   -> -13.97999999999999
+A27: 7
+C27: 26.29
+D27: =IF(B27<>"",B27,IF(C27<>"",C27*A27,""))   -> 184.03
+E27: =IF(OR(D27="",D26=""),"",D27-D26)   -> 14.050000000000011
+F27: =IF(D27="","",(D27-B17)/A27)   -> 14.861428571428572
+G27: =IF(D27="","",D27/A27)   -> 26.29
+H27: =IF(D27="","",B18*A27-D27)   -> -2.030000000000001
+A28: 8
+C28: 26.13
+D28: =IF(B28<>"",B28,IF(C28<>"",C28*A28,""))   -> 209.04
+E28: =IF(OR(D28="",D27=""),"",D28-D27)   -> 25.00999999999999
+F28: =IF(D28="","",(D28-B17)/A28)   -> 16.13
+G28: =IF(D28="","",D28/A28)   -> 26.13
+H28: =IF(D28="","",B18*A28-D28)   -> -1.039999999999992
+A29: 9
+C29: 26.56
+D29: =IF(B29<>"",B29,IF(C29<>"",C29*A29,""))   -> 239.04
+E29: =IF(OR(D29="",D28=""),"",D29-D28)   -> 30
+F29: =IF(D29="","",(D29-B17)/A29)   -> 17.67111111111111
+G29: =IF(D29="","",D29/A29)   -> 26.56
+H29: =IF(D29="","",B18*A29-D29)   -> -5.039999999999992
+A30: 10
+C30: 27.3
+D30: =IF(B30<>"",B30,IF(C30<>"",C30*A30,""))   -> 273
+E30: =IF(OR(D30="",D29=""),"",D30-D29)   -> 33.96000000000001
+F30: =IF(D30="","",(D30-B17)/A30)   -> 19.3
+G30: =IF(D30="","",D30/A30)   -> 27.3
+H30: =IF(D30="","",B18*A30-D30)   -> -13
+A31: 11
+C31: 28.45
+D31: =IF(B31<>"",B31,IF(C31<>"",C31*A31,""))   -> 312.95
+E31: =IF(OR(D31="",D30=""),"",D31-D30)   -> 39.94999999999999
+F31: =IF(D31="","",(D31-B17)/A31)   -> 21.177272727272726
+G31: =IF(D31="","",D31/A31)   -> 28.45
+H31: =IF(D31="","",B18*A31-D31)   -> -26.94999999999999
+A32: 12
+C32: 30
+D32: =IF(B32<>"",B32,IF(C32<>"",C32*A32,""))   -> 360
+E32: =IF(OR(D32="",D31=""),"",D32-D31)   -> 47.05000000000001
+F32: =IF(D32="","",(D32-B17)/A32)   -> 23.333333333333332
+G32: =IF(D32="","",D32/A32)   -> 30
+H32: =IF(D32="","",B18*A32-D32)   -> -48
+A33: 13
+C33: 31.92
+D33: =IF(B33<>"",B33,IF(C33<>"",C33*A33,""))   -> 414.96000000000004
+E33: =IF(OR(D33="",D32=""),"",D33-D32)   -> 54.960000000000036
+F33: =IF(D33="","",(D33-B17)/A33)   -> 25.76615384615385
+G33: =IF(D33="","",D33/A33)   -> 31.92
+H33: =IF(D33="","",B18*A33-D33)   -> -76.96000000000004
+A34: 14
+D34: =IF(B34<>"",B34,IF(C34<>"",C34*A34,""))   -> None
+E34: =IF(OR(D34="",D33=""),"",D34-D33)   -> None
+F34: =IF(D34="","",(D34-B17)/A34)   -> None
+G34: =IF(D34="","",D34/A34)   -> None
+H34: =IF(D34="","",B18*A34-D34)   -> None
+A35: 15
+D35: =IF(B35<>"",B35,IF(C35<>"",C35*A35,""))   -> None
+E35: =IF(OR(D35="",D34=""),"",D35-D34)   -> None
+F35: =IF(D35="","",(D35-B17)/A35)   -> None
+G35: =IF(D35="","",D35/A35)   -> None
+H35: =IF(D35="","",B18*A35-D35)   -> None
+A36: 16
+D36: =IF(B36<>"",B36,IF(C36<>"",C36*A36,""))   -> None
+E36: =IF(OR(D36="",D35=""),"",D36-D35)   -> None
+F36: =IF(D36="","",(D36-B17)/A36)   -> None
+G36: =IF(D36="","",D36/A36)   -> None
+H36: =IF(D36="","",B18*A36-D36)   -> None
+A37: 17
+D37: =IF(B37<>"",B37,IF(C37<>"",C37*A37,""))   -> None
+E37: =IF(OR(D37="",D36=""),"",D37-D36)   -> None
+F37: =IF(D37="","",(D37-B17)/A37)   -> None
+G37: =IF(D37="","",D37/A37)   -> None
+H37: =IF(D37="","",B18*A37-D37)   -> None
+A38: 18
+D38: =IF(B38<>"",B38,IF(C38<>"",C38*A38,""))   -> None
+E38: =IF(OR(D38="",D37=""),"",D38-D37)   -> None
+F38: =IF(D38="","",(D38-B17)/A38)   -> None
+G38: =IF(D38="","",D38/A38)   -> None
+H38: =IF(D38="","",B18*A38-D38)   -> None
+A39: 19
+D39: =IF(B39<>"",B39,IF(C39<>"",C39*A39,""))   -> None
+E39: =IF(OR(D39="",D38=""),"",D39-D38)   -> None
+F39: =IF(D39="","",(D39-B17)/A39)   -> None
+G39: =IF(D39="","",D39/A39)   -> None
+H39: =IF(D39="","",B18*A39-D39)   -> None
+A40: 20
+D40: =IF(B40<>"",B40,IF(C40<>"",C40*A40,""))   -> None
+E40: =IF(OR(D40="",D39=""),"",D40-D39)   -> None
+F40: =IF(D40="","",(D40-B17)/A40)   -> None
+G40: =IF(D40="","",D40/A40)   -> None
+H40: =IF(D40="","",B18*A40-D40)   -> None
+A42: Largest Q where MC ≤ price
+B42: =MAXIFS(A21:A40,E21:E40,"<="&B18)   -> 8
+A43: AVC at that Q
+B43: =IF(B42=0,"",INDEX(F21:F40,MATCH(B42,A21:A40,0)))   -> 16.13
+A44: ATC at that Q
+B44: =IF(B42=0,"",INDEX(G21:G40,MATCH(B42,A21:A40,0)))   -> 26.13
+A45: Operate or shut down?
+B45: =IF(B42=0,"Shut down",IF(B18>=B43,"Operate","Shut down"))   -> Operate
+C45: Operate if price ≥ AVC
+A46: Units to produce
+B46: =IF(B45="Operate",B42,0)   -> 8
+A47: Profit (negative = loss)
+B47: =IF(B46=0,-B17,(B18-B44)*B46)   -> -1.039999999999992
+C47: At $26: 8 units, loss ≈ $1.04.  At $31: 9 units, profit ≈ $40.  At $13: shut down, lose $80
+A48: Breakeven price (minimum ATC)
+B48: =MIN(G21:G40)   -> 26.13
+C48: Long-run competitive price
+A49: Shutdown price (minimum AVC)
+B49: =MIN(F21:F40)   -> 14.861428571428572
+===== Main - Regression Demand
+A1: Demand From a Regression
+A2: Predict quantity from regression output, then decide on price.
+A4: Formula
+A5: Predicted Q = intercept + (coefficient × value) for every variable
+A6: Elasticity = price coefficient × (P ÷ Q).   MR = P × (1 − 1/|E|).   Compare MR with MC.
+A7: Reading a coefficient: holding everything else constant, a 1-unit increase in X changes Q by the coefficient.
+A8: P-value below 0.05 = statistically significant.  R² = share of the variation in Q the model explains.
+A10: How to use it
+A11: 1. Type the intercept, then each variable's coefficient and the value you're plugging in. Price must go in the first row.
+A12: 2. Leave unused variable rows blank (coefficient and value).
+A13: 3. Type MC if the question gives one, to see whether to raise or lower price.
+A15: Calculator  (yellow cells with blue text are inputs; green cells are answers)
+A16: Intercept
+B16: 646825.75
+C16: PS2 Pie Hard example (Washington DC-Baltimore)
+A17: Variable
+B17: Coefficient
+C17: Value
+A18: Price (P)  [keep price in this row]
+B18: -127358.26
+C18: 7.2
+A19: Advertising (A)
+B19: 5.351
+C19: 30000
+A20: Competitor price (PX)
+B20: 29403.9
+C20: 6
+A21: Income (Y)
+B21: 0.3243
+C21: 43000
+A22: Population (Pop)
+B22: 0.02396
+C22: 7782654
+A23: Time (T)
+B23: 4395.64
+C23: 9
+A27: Marginal cost (optional)
+A28: Predicted quantity
+B28: =B16+SUMPRODUCT(B18:B25,C18:C25)   -> 306777.72784000007
+D28: PS2 answer: about 306,797
+A29: Elasticity at this price
+B29: =IF(B28=0,0,B18*C18/B28)   -> -2.9890679432838443
+D29: PS2 answer: about −2.99
+A30: Marginal revenue
+B30: =IF(ABS(B29)=0,"",C18*(1-1/ABS(B29)))   -> 4.7912223687729405
+A31: What to do
+B31: =IF(B27="","Type MC to compare",IF(B30>B27,"MR > MC: lower the price",IF(B30<B27,"MR < MC: raise the price","Optimal")))   -> Type MC to compare
+D31: Practice Q21 (Sprinkles: intercept 9,099.53, price −1,022.37, P = 6, MC = 2): lower the price

@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Module 1 Study Flyer</title>
+<style>
+  @font-face {
+    font-family: "Source Sans 3";
+    src: url("file:///usr/share/fonts/truetype/sand-box/google/Source Sans 3/SourceSans3-VariableFont_wght.ttf");
+    font-weight: 200 900;
+  }
+  @font-face {
+    font-family: "Fraunces";
+    src: url("file:///usr/share/fonts/truetype/sand-box/google/Fraunces/Fraunces-VariableFont_SOFT,WONK,opsz,wght.ttf");
+    font-weight: 300 900;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1800px; height: auto; }
+  body {
+    font-family: "Source Sans 3", sans-serif;
+    background: #f3efe4;
+    color: #1c2833;
+  }
+  .page {
+    width: 1800px;
+    height: auto;
+    padding: 36px 40px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .page > * { flex-shrink: 0; }
+  header {
+    background: #003b5c;
+    color: white;
+    border-radius: 22px;
+    padding: 26px 36px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    position: relative;
+    overflow: visible;
+  }
+  header::after {
+    content: "";
+    position: absolute;
+    right: -40px; top: -60px;
+    width: 280px; height: 280px;
+    background: #ffd100;
+    opacity: 0.16;
+    border-radius: 50%;
+  }
+  .kicker {
+    font-size: 22px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #ffd100;
+    font-weight: 700;
+  }
+  h1 {
+    font-family: "Fraunces", serif;
+    font-weight: 650;
+    font-size: 58px;
+    line-height: 1.15;
+    margin-top: 6px;
+  }
+  .sub {
+    margin-top: 8px;
+    font-size: 24px;
+    color: #d6e4ee;
+  }
+  .badge {
+    background: #ffd100;
+    color: #003b5c;
+    font-weight: 800;
+    font-size: 22px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    z-index: 1;
+    white-space: nowrap;
+  }
+
+  .row { display: grid; gap: 16px; }
+  .r3 { grid-template-columns: 1fr 1fr 1fr; }
+  .r2 { grid-template-columns: 1.15fr 0.85fr; }
+  .r4 { grid-template-columns: repeat(4, 1fr); }
+
+  .card {
+    background: #fffdf8;
+    border-radius: 20px;
+    padding: 18px 20px 16px;
+    border: 1.5px solid #e4dccb;
+    box-shadow: 0 1px 0 rgba(0,59,92,0.04);
+    min-height: 0;
+  }
+  .card h2 {
+    font-family: "Fraunces", serif;
+    font-size: 30px;
+    color: #003b5c;
+    font-weight: 650;
+    line-height: 1.1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .num {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: #2774ae;
+    color: white;
+    font-family: "Source Sans 3", sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+  .num.gold { background: #c8960a; }
+  p, li { font-size: 21px; line-height: 1.28; }
+  ul { padding-left: 22px; margin-top: 8px; }
+  li { margin: 4px 0; }
+  .small { font-size: 18px; color: #3d4c59; line-height: 1.3; }
+  .tag {
+    display: inline-block;
+    background: #e7f1f8;
+    color: #0d4f78;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+  }
+  .callout {
+    margin-top: 10px;
+    background: #fff6d6;
+    border-left: 6px solid #e0b000;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 19px;
+    line-height: 1.28;
+  }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .mini {
+    background: #f6f3ea;
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .mini strong { display: block; color: #003b5c; font-size: 18px; margin-bottom: 2px; }
+  svg { display: block; width: 100%; height: auto; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 6px; font-size: 17px; font-weight: 650; }
+  .sw { display: inline-block; width: 22px; height: 6px; border-radius: 3px; vertical-align: middle; margin-right: 6px; }
+  .examples h2 { margin-bottom: 8px; }
+  .ex {
+    background: #fffdf8;
+    border: 1.5px solid #e4dccb;
+    border-radius: 18px;
+    padding: 14px 16px 14px;
+  }
+  .ex .label {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #2774ae;
+  }
+  .ex h3 {
+    font-family: "Fraunces", serif;
+    font-size: 26px;
+    color: #003b5c;
+    margin: 2px 0 6px;
+  }
+  .ex p { font-size: 18.5px; line-height: 1.28; }
+  .pillrow { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .pill {
+    background: #eef4f8;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #003b5c;
+  }
+  .pill.up { background: #e5f4ea; color: #146c36; }
+  .pill.down { background: #fdecea; color: #9b2c2c; }
+  .pill.amb { background: #fff3cd; color: #7a5b00; }
+
+  .formula {
+    text-align: center;
+    font-size: 34px;
+    font-weight: 700;
+    color: #003b5c;
+    margin: 6px 0 8px;
+    letter-spacing: 0.01em;
+  }
+  .formula sub, .eqsub { font-size: 0.62em; }
+  .eqpair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .eqbox {
+    background: #f6f3ea;
+    border-radius: 12px;
+    padding: 10px 12px 12px;
+    text-align: center;
+  }
+  .eqbox .who {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .eqbox .eq {
+    font-size: 28px;
+    font-weight: 750;
+    color: #003b5c;
+  }
+  .bulletline { font-size: 20px; line-height: 1.32; margin-top: 8px; }
+  .graphs2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+  .gcap {
+    text-align: center;
+    font-size: 17px;
+    font-weight: 800;
+    color: #003b5c;
+    margin-bottom: 2px;
+    line-height: 1.2;
+  }
+  .gcap span { display: block; font-weight: 650; color: #3d4c59; font-size: 16px; }
+
+  .qcard .tag { margin-bottom: 8px; }
+  .qtext { font-size: 20px; line-height: 1.28; font-weight: 650; color: #1c2833; }
+  ol.choices { margin: 8px 0 0 22px; padding: 0; }
+  ol.choices li { font-size: 18px; line-height: 1.28; margin: 3px 0; }
+  ol.choices li.ans { font-weight: 800; color: #146c36; }
+
+  footer {
+    text-align: center;
+    font-size: 16px;
+    color: #5c6b76;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <div class="kicker">Managerial Economics · FEMBA 405 · Ricardo Perez-Truglia</div>
+      <h1>Module 1 study flyer</h1>
+      <div class="sub">Principles of economics and market equilibrium · only from 99 Class Slide Decks</div>
+    </div>
+    <div class="badge">Visual study sheet</div>
+  </header>
+
+  <!-- TOP: thinking, firm value, marginal -->
+  <div class="row r3">
+    <section class="card">
+      <h2><span class="num">1</span> Think like an economist</h2>
+      <p style="margin-top:10px;">Economics studies <b>how individuals and firms make choices</b>. This course is microeconomics, not macro.</p>
+      <div class="callout"><b>Window tax, England 1696.</b> Houses were taxed by the number of windows, so people bricked windows up. People respond to incentives. A policy that ignores that fails.</div>
+      <div class="split">
+        <div class="mini">
+          <strong>Models</strong>
+          Always wrong, sometimes useful. Like a map: less detail, easier to navigate.
+        </div>
+        <div class="mini">
+          <strong>Homo economicus</strong>
+          100% selfish, 100% rational, 100% informed. A simplifying assumption, not a description of real people.
+        </div>
+      </div>
+      <div class="split">
+        <div class="mini">
+          <strong>Hedgehog</strong>
+          One organizing principle: people want to be happier.
+        </div>
+        <div class="mini">
+          <strong>Fox</strong>
+          Many strategies, lots of nuance. The course wants the hedgehog.
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">2</span> Firm value</h2>
+      <div class="callout" style="margin-top:12px;">
+        <b>Firm value = present discounted value of future profits.</b><br>
+        Revenue minus cost, over time, discounted back to today.
+      </div>
+      <ul>
+        <li>Brand, patents, leadership, and innovation matter <b>only through profits</b>.</li>
+        <li>Amazon, Uber, and Lyft lost money for years and were still valued in the billions, because investors expected large future profits.</li>
+        <li>Ford CEO Alexander Trotman said the goal was to beat GM’s market share. The stock fell. Investors thought he would <b>sacrifice profit for share</b>.</li>
+      </ul>
+      <div class="mini" style="margin-top:12px;">
+        <strong>North star</strong>
+        Maximize value, not market share. The goal of the firm is profit over time, the way a doctor’s goal is to reduce the chance of a heart attack.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">3</span> Marginal analysis</h2>
+      <p style="margin-top:8px;">Isolate one choice. Compare the <b>extra benefit</b> and <b>extra cost</b> of the next unit.</p>
+      <svg viewBox="0 0 520 250" aria-hidden="true">
+        <line x1="48" y1="18" x2="48" y2="210" stroke="#8aa0b2" stroke-width="2"/>
+        <line x1="48" y1="210" x2="500" y2="210" stroke="#8aa0b2" stroke-width="2"/>
+        <text x="18" y="28" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="700">$</text>
+        <text x="430" y="236" font-size="15" fill="#003b5c" font-family="Source Sans 3" font-weight="700">stores →</text>
+        <!-- MB downward -->
+        <path d="M70 42 C 180 70, 300 120, 470 188" fill="none" stroke="#2774ae" stroke-width="5" stroke-linecap="round"/>
+        <!-- MC upward -->
+        <path d="M70 188 C 180 160, 310 110, 470 42" fill="none" stroke="#c47b12" stroke-width="5" stroke-linecap="round"/>
+        <!-- intersection approx -->
+        <circle cx="268" cy="116" r="8" fill="#003b5c"/>
+        <line x1="268" y1="116" x2="268" y2="210" stroke="#003b5c" stroke-dasharray="5 5" stroke-width="2"/>
+        <text x="78" y="40" font-size="18" fill="#2774ae" font-family="Source Sans 3" font-weight="800">MB</text>
+        <text x="92" y="168" font-size="18" fill="#c47b12" font-family="Source Sans 3" font-weight="800">MC</text>
+        <text x="278" y="108" font-size="17" fill="#003b5c" font-family="Source Sans 3" font-weight="800">MB = MC</text>
+        <text x="188" y="232" font-size="15" fill="#003b5c" font-family="Source Sans 3" font-weight="700">optimal scale</text>
+        <text x="70" y="232" font-size="15" fill="#146c36" font-family="Source Sans 3" font-weight="700">keep going →</text>
+        <text x="318" y="232" font-size="15" fill="#9b2c2c" font-family="Source Sans 3" font-weight="700">MB &lt; MC</text>
+      </svg>
+      <div class="legend">
+        <span><i class="sw" style="background:#2774ae"></i>Marginal benefit</span>
+        <span><i class="sw" style="background:#c47b12"></i>Marginal cost</span>
+      </div>
+      <p class="small" style="margin-top:6px;"><b>Coffee shops:</b> Santa Monica, Venice, Hermosa Beach are worth opening. Later stores add less revenue and cost more. Stop at MB = MC.</p>
+      <p class="small" style="margin-top:4px;"><b>Session cost:</b> 1 session $26, 2 sessions $48. Marginal cost of the 2nd = <b>$22</b>, not the $24 average.</p>
+    </section>
+  </div>
+
+  <!-- MIDDLE: SD, WTP, CS -->
+  <div class="row r3">
+    <section class="card">
+      <h2><span class="num">4</span> Supply and demand</h2>
+      <svg viewBox="0 0 540 340" aria-hidden="true">
+        <line x1="62" y1="24" x2="62" y2="290" stroke="#8aa0b2" stroke-width="2.5"/>
+        <line x1="62" y1="290" x2="510" y2="290" stroke="#8aa0b2" stroke-width="2.5"/>
+        <text x="28" y="30" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800">P</text>
+        <text x="486" y="318" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800">Q</text>
+        <!-- demand -->
+        <line x1="100" y1="58" x2="470" y2="250" stroke="#2774ae" stroke-width="5" stroke-linecap="round"/>
+        <!-- supply -->
+        <line x1="100" y1="250" x2="470" y2="58" stroke="#c47b12" stroke-width="5" stroke-linecap="round"/>
+        <!-- equilibrium -->
+        <circle cx="285" cy="154" r="9" fill="#003b5c"/>
+        <line x1="285" y1="154" x2="285" y2="290" stroke="#003b5c" stroke-dasharray="5 5" stroke-width="2"/>
+        <line x1="62" y1="154" x2="285" y2="154" stroke="#003b5c" stroke-dasharray="5 5" stroke-width="2"/>
+        <text x="36" y="160" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800">Pₑ</text>
+        <text x="274" y="314" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800">Qₑ</text>
+        <text x="292" y="146" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800">E</text>
+        <text x="400" y="214" font-size="18" fill="#2774ae" font-family="Source Sans 3" font-weight="800">D</text>
+        <text x="400" y="92" font-size="18" fill="#c47b12" font-family="Source Sans 3" font-weight="800">S</text>
+        <!-- excess supply marker high price -->
+        <text x="74" y="52" font-size="15" fill="#9b2c2c" font-family="Source Sans 3" font-weight="700">above Pₑ: excess supply</text>
+        <text x="300" y="276" font-size="15" fill="#146c36" font-family="Source Sans 3" font-weight="700">below Pₑ: excess demand</text>
+      </svg>
+      <div class="legend">
+        <span><i class="sw" style="background:#2774ae"></i>Demand slopes down</span>
+        <span><i class="sw" style="background:#c47b12"></i>Supply slopes up</span>
+      </div>
+      <p class="small" style="margin-top:8px;"><b>Marshall’s convention:</b> price on the vertical axis, quantity on the horizontal axis. The line is <b>inverse demand</b> (price as a function of quantity). Demand and inverse demand are two sides of one relationship.</p>
+      <div class="split">
+        <div class="mini">
+          <strong>Along the curve</strong>
+          Only the good’s own price. Change in quantity demanded or supplied.
+        </div>
+        <div class="mini">
+          <strong>Shift of the curve</strong>
+          Something else changes. Change in demand or supply.
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">5</span> Willingness to pay</h2>
+      <p style="margin-top:8px;"><b>Maximum WTP</b> = the most a customer would pay. Line people up from highest WTP to lowest: a downward staircase. That is the <b>law of demand</b>.</p>
+      <svg viewBox="0 0 540 300" aria-hidden="true">
+        <line x1="58" y1="18" x2="58" y2="250" stroke="#8aa0b2" stroke-width="2.5"/>
+        <line x1="58" y1="250" x2="520" y2="250" stroke="#8aa0b2" stroke-width="2.5"/>
+        <text x="26" y="26" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800">P</text>
+        <text x="486" y="292" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="800">slices</text>
+        <!-- steps: 12,9,6,3,0. plot height: 12 -> y=30, 0 -> y=250. scale = 220/12 = 18.333 per dollar -->
+        <!-- q from 0 to 5. x start 58, each unit 84 px -->
+        <path d="M58 30 H142 V85 H226 V140 H310 V195 H394 V250 H478"
+              fill="none" stroke="#2774ae" stroke-width="5" stroke-linejoin="round"/>
+        <text x="78" y="24" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="700">$12</text>
+        <text x="150" y="80" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="700">$9</text>
+        <text x="234" y="134" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="700">$6</text>
+        <text x="318" y="190" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="700">$3</text>
+        <text x="404" y="244" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="700">$0</text>
+        <text x="86" y="272" font-size="15" fill="#3d4c59" font-family="Source Sans 3">Ricardo</text>
+        <text x="176" y="272" font-size="15" fill="#3d4c59" font-family="Source Sans 3">Alma</text>
+        <text x="252" y="272" font-size="15" fill="#3d4c59" font-family="Source Sans 3">Nicolas</text>
+        <text x="340" y="272" font-size="15" fill="#3d4c59" font-family="Source Sans 3">Lucas</text>
+        <text x="416" y="272" font-size="15" fill="#3d4c59" font-family="Source Sans 3">Marina</text>
+      </svg>
+      <div class="split">
+        <div class="mini">
+          <strong>Many buyers, one unit each</strong>
+          People value the good differently. If everyone had the same WTP, demand would be flat.
+        </div>
+        <div class="mini">
+          <strong>One buyer, many units</strong>
+          Diminishing marginal utility. Each extra slice adds less happiness. Same pizza numbers: $12, $9, $6, $3, $0.
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">6</span> Consumer surplus</h2>
+      <p style="margin-top:8px;"><b>Consumer surplus</b> = willingness to pay − price paid. Happiness left over after paying.</p>
+      <svg viewBox="0 0 540 320" aria-hidden="true">
+        <line x1="62" y1="22" x2="62" y2="270" stroke="#8aa0b2" stroke-width="2.5"/>
+        <line x1="62" y1="270" x2="510" y2="270" stroke="#8aa0b2" stroke-width="2.5"/>
+        <text x="28" y="28" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800">P</text>
+        <text x="486" y="298" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800">Q</text>
+        <!-- demand linear from (90,40) to (470,250) -->
+        <!-- price line at y=170, intersects demand -->
+        <!-- demand: y = 40 + (x-90)*(210/380) -->
+        <!-- at y=170: 170-40=130; 130/210*380 = 235.2; x=325 -->
+        <polygon points="90,40 325,170 90,170" fill="#9ec7e6" opacity="0.85"/>
+        <rect x="62" y="170" width="263" height="100" fill="#ffe27a" opacity="0.9"/>
+        <line x1="90" y1="40" x2="470" y2="250" stroke="#2774ae" stroke-width="5" stroke-linecap="round"/>
+        <line x1="62" y1="170" x2="470" y2="170" stroke="#8a6a00" stroke-width="3"/>
+        <line x1="325" y1="170" x2="325" y2="270" stroke="#003b5c" stroke-dasharray="5 5" stroke-width="2"/>
+        <text x="118" y="118" font-size="20" fill="#0d4f78" font-family="Source Sans 3" font-weight="800">Consumer</text>
+        <text x="128" y="142" font-size="20" fill="#0d4f78" font-family="Source Sans 3" font-weight="800">surplus</text>
+        <text x="130" y="228" font-size="20" fill="#6a5200" font-family="Source Sans 3" font-weight="800">Revenue</text>
+        <text x="142" y="252" font-size="18" fill="#6a5200" font-family="Source Sans 3" font-weight="700">P × Q</text>
+        <text x="36" y="176" font-size="18" fill="#6a5200" font-family="Source Sans 3" font-weight="800">P</text>
+        <text x="312" y="294" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800">Q</text>
+        <text x="400" y="214" font-size="18" fill="#2774ae" font-family="Source Sans 3" font-weight="800">D</text>
+      </svg>
+      <div class="callout">
+        Pizza at <b>$3</b>: Ricardo $9 + Alma $6 + Nicolas $3 = <b>$18</b> total consumer surplus. Lucas pays exactly his WTP, so his surplus is $0. Marina does not buy.
+      </div>
+      <p class="small" style="margin-top:8px;">Discrete demand is a staircase. Lectures often use a straight line. Then consumer surplus is a triangle: <b>½ × base × height</b>.</p>
+    </section>
+  </div>
+
+  <!-- equilibrium + comparative statics -->
+  <div class="row r2">
+    <section class="card">
+      <h2><span class="num">7</span> Market equilibrium</h2>
+      <p style="margin-top:8px;">Equilibrium is the price and quantity where <b>quantity supplied = quantity demanded</b>. It is unique.</p>
+      <svg viewBox="0 0 640 290" style="margin-top:8px;" aria-hidden="true">
+        <defs>
+          <marker id="downA" viewBox="0 0 10 10" refX="5" refY="9" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M 1 0 L 9 0 L 5 9 z" fill="#9b2c2c"/>
+          </marker>
+          <marker id="upA" viewBox="0 0 10 10" refX="5" refY="1" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M 1 9 L 9 9 L 5 0 z" fill="#146c36"/>
+          </marker>
+          <marker id="hL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M 9 1 L 9 9 L 0 5 z" fill="#9b2c2c"/>
+          </marker>
+          <marker id="hR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M 1 1 L 1 9 L 10 5 z" fill="#9b2c2c"/>
+          </marker>
+          <marker id="gL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M 9 1 L 9 9 L 0 5 z" fill="#146c36"/>
+          </marker>
+          <marker id="gR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M 1 1 L 1 9 L 10 5 z" fill="#146c36"/>
+          </marker>
+        </defs>
+        <line x1="78" y1="16" x2="78" y2="240" stroke="#8aa0b2" stroke-width="2.5"/>
+        <line x1="78" y1="240" x2="610" y2="240" stroke="#8aa0b2" stroke-width="2.5"/>
+        <text x="42" y="24" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800">P</text>
+        <text x="586" y="266" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800">Q</text>
+        <line x1="118" y1="36" x2="548" y2="206" stroke="#2774ae" stroke-width="5" stroke-linecap="round"/>
+        <line x1="118" y1="206" x2="548" y2="36" stroke="#c47b12" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="333" cy="121" r="8" fill="#003b5c"/>
+        <line x1="78" y1="121" x2="333" y2="121" stroke="#003b5c" stroke-dasharray="5 5" stroke-width="2"/>
+        <text x="36" y="127" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800">Pₑ</text>
+        <text x="344" y="114" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800">E</text>
+
+        <!-- high price = 72 old coords shifted? We'll recompute with new lines.
+             Demand (118,36)-(548,206): slope=(206-36)/(548-118)=170/430
+             Supply (118,206)-(548,36)
+             Use y_high=68, y_low=176
+        -->
+        <line x1="78" y1="68" x2="199" y2="68" stroke="#c9b7b7" stroke-width="2" stroke-dasharray="5 4"/>
+        <line x1="199" y1="68" x2="467" y2="68" stroke="#9b2c2c" stroke-width="3.5" marker-start="url(#hL)" marker-end="url(#hR)"/>
+        <line x1="467" y1="68" x2="520" y2="68" stroke="#c9b7b7" stroke-width="2" stroke-dasharray="5 4"/>
+        <text x="268" y="56" font-size="16" fill="#9b2c2c" font-family="Source Sans 3" font-weight="800">excess supply</text>
+        
+
+        <line x1="78" y1="176" x2="194" y2="176" stroke="#b7c9bc" stroke-width="2" stroke-dasharray="5 4"/>
+        <line x1="194" y1="176" x2="472" y2="176" stroke="#146c36" stroke-width="3.5" marker-start="url(#gL)" marker-end="url(#gR)"/>
+        <line x1="472" y1="176" x2="530" y2="176" stroke="#b7c9bc" stroke-width="2" stroke-dasharray="5 4"/>
+        <text x="250" y="200" font-size="16" fill="#146c36" font-family="Source Sans 3" font-weight="800">excess demand</text>
+        
+
+        <text x="530" y="32" font-size="18" fill="#c47b12" font-family="Source Sans 3" font-weight="800">S</text>
+        <text x="560" y="206" font-size="18" fill="#2774ae" font-family="Source Sans 3" font-weight="800">D</text>
+      </svg>
+      <div class="split">
+        <div class="mini">
+          <strong>Price above Pₑ</strong>
+          Excess supply. Competition pushes the price down.
+        </div>
+        <div class="mini">
+          <strong>Price below Pₑ</strong>
+          Excess demand. Competition pushes the price up.
+        </div>
+      </div>
+      <p class="small" style="margin-top:10px;">The slides call this stabilizing force the <b>invisible hand</b>.</p>
+      <div class="callout">
+        <b>Math shortcut (TA Week 1).</b> Set the demand equation equal to the supply equation, solve for price, plug back in for quantity. Haircuts: US and France both land at <b>P = 20, Q = 100</b>. If US demand rises by 100 at every price, the new US equilibrium is about <b>P = 23.33, Q = 166.7</b>.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">8</span> Comparative statics</h2>
+      <p style="margin-top:6px;">A “what if” thought experiment: change one factor, hold everything else constant, and compare the new equilibrium with the old one.</p>
+      <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 8px;">
+        <!-- demand right -->
+        <div>
+          <svg viewBox="0 0 260 196">
+            <defs>
+              <marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#2774ae"/>
+              </marker>
+            </defs>
+            
+            <line x1="32" y1="16" x2="32" y2="168" stroke="#8aa0b2" stroke-width="2"/>
+            <line x1="32" y1="168" x2="246" y2="168" stroke="#8aa0b2" stroke-width="2"/>
+            <text x="14" y="22" font-size="13" fill="#003b5c" font-family="Source Sans 3" font-weight="800">P</text>
+            <text x="230" y="186" font-size="13" fill="#003b5c" font-family="Source Sans 3" font-weight="800">Q</text>
+            <line x1="50" y1="30" x2="155" y2="145" stroke="#2774ae" stroke-width="3.6" stroke-linecap="round"/>
+            <line x1="92" y1="30" x2="197" y2="145" stroke="#2774ae" stroke-width="3.6" stroke-dasharray="7 5" stroke-linecap="round"/>
+            <line x1="48" y1="145" x2="175" y2="28" stroke="#c47b12" stroke-width="3.6" stroke-linecap="round"/>
+            <line x1="106.1" y1="91.5" x2="32" y2="91.5" stroke="#9aa8b3" stroke-dasharray="3 3" stroke-width="1.4"/>
+            <line x1="106.1" y1="91.5" x2="106.1" y2="168" stroke="#9aa8b3" stroke-dasharray="3 3" stroke-width="1.4"/>
+            <line x1="128.9" y1="70.4" x2="32" y2="70.4" stroke="#9aa8b3" stroke-dasharray="3 3" stroke-width="1.4"/>
+            <line x1="128.9" y1="70.4" x2="128.9" y2="168" stroke="#9aa8b3" stroke-dasharray="3 3" stroke-width="1.4"/>
+            <circle cx="106.1" cy="91.5" r="5.5" fill="#003b5c" stroke="white" stroke-width="1.5"/>
+            <circle cx="128.9" cy="70.4" r="5.5" fill="#1f8a4c" stroke="white" stroke-width="1.5"/>
+            <line x1="78" y1="52" x2="104" y2="52" stroke="#2774ae" stroke-width="2.2" marker-end="url(#a1)"/>
+            <text x="44" y="26" font-size="14" fill="#2774ae" font-family="Source Sans 3" font-weight="800">D</text>
+            <text x="90" y="24" font-size="14" fill="#2774ae" font-family="Source Sans 3" font-weight="800">D′</text>
+            <text x="176" y="24" font-size="14" fill="#c47b12" font-family="Source Sans 3" font-weight="800">S</text>
+          </svg>
+          <div class="small"><b>Demand shifts right</b><br>Holidays, more rides.<br><span class="pill up">P ↑</span> <span class="pill up">Q ↑</span></div>
+        </div>
+        <div>
+          <svg viewBox="0 0 260 196">
+            <defs>
+              <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#c47b12"/>
+              </marker>
+            </defs>
+            
+            <line x1="32" y1="16" x2="32" y2="168" stroke="#8aa0b2" stroke-width="2"/>
+            <line x1="32" y1="168" x2="246" y2="168" stroke="#8aa0b2" stroke-width="2"/>
+            <text x="14" y="22" font-size="13" fill="#003b5c" font-family="Source Sans 3" font-weight="800">P</text>
+            <text x="230" y="186" font-size="13" fill="#003b5c" font-family="Source Sans 3" font-weight="800">Q</text>
+            <line x1="50" y1="30" x2="155" y2="145" stroke="#2774ae" stroke-width="3.6" stroke-linecap="round"/>
+            <line x1="48" y1="145" x2="175" y2="28" stroke="#c47b12" stroke-width="3.6" stroke-linecap="round"/>
+            <line x1="90" y1="145" x2="217" y2="28" stroke="#c47b12" stroke-width="3.6" stroke-dasharray="7 5" stroke-linecap="round"/>
+            <line x1="106.1" y1="91.5" x2="32" y2="91.5" stroke="#9aa8b3" stroke-dasharray="3 3" stroke-width="1.4"/>
+            <line x1="106.1" y1="91.5" x2="106.1" y2="168" stroke="#9aa8b3" stroke-dasharray="3 3" stroke-width="1.4"/>
+            <line x1="125.3" y1="112.5" x2="32" y2="112.5" stroke="#9aa8b3" stroke-dasharray="3 3" stroke-width="1.4"/>
+            <line x1="125.3" y1="112.5" x2="125.3" y2="168" stroke="#9aa8b3" stroke-dasharray="3 3" stroke-width="1.4"/>
+            <circle cx="106.1" cy="91.5" r="5.5" fill="#003b5c" stroke="white" stroke-width="1.5"/>
+            <circle cx="125.3" cy="112.5" r="5.5" fill="#1f8a4c" stroke="white" stroke-width="1.5"/>
+            <line x1="150" y1="48" x2="176" y2="48" stroke="#c47b12" stroke-width="2.2" marker-end="url(#a2)"/>
+            <text x="168" y="150" font-size="14" fill="#2774ae" font-family="Source Sans 3" font-weight="800">D</text>
+            <text x="168" y="22" font-size="14" fill="#c47b12" font-family="Source Sans 3" font-weight="800">S</text>
+            <text x="214" y="30" font-size="14" fill="#c47b12" font-family="Source Sans 3" font-weight="800">S′</text>
+          </svg>
+          <div class="small"><b>Supply shifts right</b><br>Gas gets cheaper.<br><span class="pill down">P ↓</span> <span class="pill up">Q ↑</span></div>
+        </div>
+        <div>
+          <svg viewBox="0 0 260 196">
+            <defs>
+              <marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#003b5c"/>
+              </marker>
+            </defs>
+            
+            <line x1="32" y1="16" x2="32" y2="168" stroke="#8aa0b2" stroke-width="2"/>
+            <line x1="32" y1="168" x2="246" y2="168" stroke="#8aa0b2" stroke-width="2"/>
+            <text x="14" y="22" font-size="13" fill="#003b5c" font-family="Source Sans 3" font-weight="800">P</text>
+            <text x="230" y="186" font-size="13" fill="#003b5c" font-family="Source Sans 3" font-weight="800">Q</text>
+            <line x1="50" y1="30" x2="155" y2="145" stroke="#2774ae" stroke-width="3.6" stroke-linecap="round"/>
+            <line x1="92" y1="30" x2="197" y2="145" stroke="#2774ae" stroke-width="3.6" stroke-dasharray="7 5" stroke-linecap="round"/>
+            <line x1="48" y1="145" x2="175" y2="28" stroke="#c47b12" stroke-width="3.6" stroke-linecap="round"/>
+            <line x1="90" y1="145" x2="217" y2="28" stroke="#c47b12" stroke-width="3.6" stroke-dasharray="7 5" stroke-linecap="round"/>
+            <circle cx="106.1" cy="91.5" r="5.5" fill="#003b5c" stroke="white" stroke-width="1.5"/>
+            <circle cx="148.1" cy="91.5" r="5.5" fill="#1f8a4c" stroke="white" stroke-width="1.5"/>
+            <line x1="148.1" y1="91.5" x2="148.1" y2="168" stroke="#9aa8b3" stroke-dasharray="3 3" stroke-width="1.4"/>
+            <line x1="78" y1="54" x2="102" y2="54" stroke="#2774ae" stroke-width="2.2" marker-end="url(#a3)"/>
+            <line x1="148" y1="46" x2="172" y2="46" stroke="#c47b12" stroke-width="2.2" marker-end="url(#a3)"/>
+            <text x="40" y="28" font-size="13" fill="#2774ae" font-family="Source Sans 3" font-weight="800">D</text>
+            <text x="86" y="24" font-size="13" fill="#2774ae" font-family="Source Sans 3" font-weight="800">D′</text>
+            <text x="176" y="22" font-size="13" fill="#c47b12" font-family="Source Sans 3" font-weight="800">S</text>
+            <text x="216" y="28" font-size="13" fill="#c47b12" font-family="Source Sans 3" font-weight="800">S′</text>
+          </svg>
+          <div class="small"><b>Both shift right</b><br>Q rises. Price depends on which shift is stronger.<br><span class="pill up">Q ↑</span> <span class="pill amb">P ?</span></div>
+        </div>
+      </div>
+
+      
+      <div class="legend" style="margin-top:8px;">
+        <span><i class="sw" style="background:#003b5c; height:10px; width:10px; border-radius:50%;"></i>Old equilibrium</span>
+        <span><i class="sw" style="background:#1f8a4c; height:10px; width:10px; border-radius:50%;"></i>New equilibrium</span>
+        <span>Dashed line = shifted curve</span>
+      </div>
+
+      <div class="callout">
+        <b>TA rule:</b> when both curves shift, you know the direction of either equilibrium price <b>or</b> equilibrium quantity, but not both, unless the problem gives relative sizes. Steps: name the shock → demand, supply, or both → draw the shift → read the new P and Q. Direction matters more than how far you draw it.
+      </div>
+    </section>
+  </div>
+
+  <!-- TA takeaways replacing example anchors -->
+  <div class="row" style="grid-template-columns: 0.92fr 1.08fr;">
+    <section class="card">
+      <h2><span class="num">9</span> Mathematical representation of demand and supply</h2>
+      <p class="bulletline">So far, S and D were represented by lines in graphs. Mathematically, a line can be written</p>
+      <div class="formula"><i>Y</i> = <i>b</i> + <i>aX</i></div>
+      <p class="bulletline">We are interested in a relation between <i>Q</i> and <i>P</i>:</p>
+      <div class="formula"><i>Q</i> = <i>b</i> + <i>aP</i></div>
+      <p class="bulletline">Depending on whether we are dealing with supply or demand, the curves will look like:</p>
+      <div class="eqpair">
+        <div class="eqbox">
+          <div class="who" style="color:#2774ae;">Demand</div>
+          <div class="eq"><i>P</i> = 5 − 0.005<i>Q</i><sub>D</sub></div>
+        </div>
+        <div class="eqbox">
+          <div class="who" style="color:#c47b12;">Supply</div>
+          <div class="eq"><i>P</i> = 1 + 0.005<i>Q</i><sub>S</sub></div>
+        </div>
+      </div>
+      <div class="callout" style="margin-top:12px;">
+        The mathematics of equilibrium is simple: <b><i>Q</i><sub>D</sub> = <i>Q</i><sub>S</sub></b>. Set the two equations equal, solve for price, then plug that price back into either equation to get quantity.
+      </div>
+      <svg viewBox="0 0 640 500" style="margin-top:14px;" aria-hidden="true">
+        <line x1="70" y1="18" x2="70" y2="440" stroke="#8aa0b2" stroke-width="2.5"/>
+        <line x1="70" y1="440" x2="610" y2="440" stroke="#8aa0b2" stroke-width="2.5"/>
+        <text x="34" y="28" font-size="22" fill="#003b5c" font-family="Source Sans 3" font-weight="800">P</text>
+        <text x="586" y="476" font-size="22" fill="#003b5c" font-family="Source Sans 3" font-weight="800">Q</text>
+        <!-- inverse demand: P-intercept 5, downward -->
+        <line x1="70" y1="56" x2="560" y2="390" stroke="#2774ae" stroke-width="5" stroke-linecap="round"/>
+        <!-- inverse supply: P-intercept 1, upward -->
+        <line x1="70" y1="360" x2="560" y2="80" stroke="#c47b12" stroke-width="5" stroke-linecap="round"/>
+        <!-- intersection of the two lines
+             D: (70,48)-(560,250)  slope = 202/490
+             S: (70,236)-(560,62)  slope = -174/490
+             Solve: 48 + t*202 = 236 - t*174
+             202t + 174t = 188
+             376t = 188 => t=0.5
+             x = 70 + 0.5*490 = 315
+             y = 48 + 0.5*202 = 149
+        -->
+        <circle cx="312.6" cy="221.4" r="9" fill="#003b5c"/>
+        <line x1="70" y1="221.4" x2="312.6" y2="221.4" stroke="#003b5c" stroke-dasharray="5 5" stroke-width="2"/>
+        <line x1="312.6" y1="221.4" x2="312.6" y2="440" stroke="#003b5c" stroke-dasharray="5 5" stroke-width="2"/>
+        <text x="326" y="210" font-size="22" fill="#003b5c" font-family="Source Sans 3" font-weight="800">E</text>
+        <text x="500" y="318" font-size="24" fill="#2774ae" font-family="Source Sans 3" font-weight="800">D</text>
+        <text x="500" y="118" font-size="24" fill="#c47b12" font-family="Source Sans 3" font-weight="800">S</text>
+        <text x="28" y="64" font-size="22" fill="#2774ae" font-family="Source Sans 3" font-weight="800">5</text>
+        <text x="28" y="368" font-size="22" fill="#c47b12" font-family="Source Sans 3" font-weight="800">1</text>
+        <text x="292" y="474" font-size="20" fill="#003b5c" font-family="Source Sans 3" font-weight="800">Qₑ</text>
+      </svg>
+      <p class="small" style="margin-top:4px;">Price is on the vertical axis, so these are the inverse curves. At E, <b>Q<sub>D</sub> = Q<sub>S</sub></b>. TA Office Hour 1.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">10</span> Change in quantity demanded vs. change in demand</h2>
+      <p class="bulletline">A demand curve answers: at each price <i>P</i>, how much do consumers buy, holding everything else fixed?</p>
+      <div class="graphs2">
+        <div>
+          <div class="gcap">Change in quantity demanded<span>Own price falls: move along D, A → B</span></div>
+          <svg viewBox="0 0 420 300" aria-hidden="true">
+            <line x1="58" y1="18" x2="58" y2="248" stroke="#8aa0b2" stroke-width="2.5"/>
+            <line x1="58" y1="248" x2="400" y2="248" stroke="#8aa0b2" stroke-width="2.5"/>
+            <text x="28" y="28" font-size="20" fill="#003b5c" font-family="Source Sans 3" font-weight="800">P</text>
+            <text x="378" y="276" font-size="20" fill="#003b5c" font-family="Source Sans 3" font-weight="800">Q</text>
+            <line x1="86" y1="36" x2="368" y2="226" stroke="#c0392b" stroke-width="4.5" stroke-linecap="round"/>
+            <text x="372" y="232" font-size="20" fill="#c0392b" font-family="Source Sans 3" font-weight="800">D</text>
+            <!-- A and B on the line. Line: (86,36) to (368,226). param t -->
+            <!-- A at t=0.28: x=165, y=89 -->
+            <!-- B at t=0.68: x=278, y=165 -->
+            <line x1="58" y1="89" x2="165" y2="89" stroke="#8aa0b2" stroke-dasharray="4 4" stroke-width="1.6"/>
+            <line x1="165" y1="89" x2="165" y2="248" stroke="#8aa0b2" stroke-dasharray="4 4" stroke-width="1.6"/>
+            <line x1="58" y1="165" x2="278" y2="165" stroke="#8aa0b2" stroke-dasharray="4 4" stroke-width="1.6"/>
+            <line x1="278" y1="165" x2="278" y2="248" stroke="#8aa0b2" stroke-dasharray="4 4" stroke-width="1.6"/>
+            <circle cx="165" cy="89" r="7" fill="#003b5c"/>
+            <circle cx="278" cy="165" r="7" fill="#003b5c"/>
+            <text x="176" y="82" font-size="20" fill="#003b5c" font-family="Source Sans 3" font-weight="800">A</text>
+            <text x="290" y="158" font-size="20" fill="#003b5c" font-family="Source Sans 3" font-weight="800">B</text>
+            <text x="22" y="95" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="700">P₀</text>
+            <text x="22" y="171" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="700">P₁</text>
+            <text x="152" y="272" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="700">Q₀</text>
+            <text x="266" y="272" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="700">Q₁</text>
+            <defs>
+              <marker id="along" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#2774ae"/>
+              </marker>
+            </defs>
+            <path d="M 186 104 Q 214 128 252 152" fill="none" stroke="#2774ae" stroke-width="3.2" marker-end="url(#along)"/>
+          </svg>
+        </div>
+        <div>
+          <div class="gcap">Change in demand<span>Something other than P changes: D shifts</span></div>
+          <svg viewBox="0 0 420 300" aria-hidden="true">
+            <defs>
+              <marker id="shift" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#2774ae"/>
+              </marker>
+            </defs>
+            <line x1="58" y1="18" x2="58" y2="248" stroke="#8aa0b2" stroke-width="2.5"/>
+            <line x1="58" y1="248" x2="400" y2="248" stroke="#8aa0b2" stroke-width="2.5"/>
+            <text x="28" y="28" font-size="20" fill="#003b5c" font-family="Source Sans 3" font-weight="800">P</text>
+            <text x="378" y="276" font-size="20" fill="#003b5c" font-family="Source Sans 3" font-weight="800">Q</text>
+            <line x1="78" y1="40" x2="300" y2="226" stroke="#c0392b" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="150" y1="40" x2="372" y2="226" stroke="#c0392b" stroke-width="4.5" stroke-linecap="round"/>
+            <text x="286" y="236" font-size="20" fill="#c0392b" font-family="Source Sans 3" font-weight="800">D₁</text>
+            <text x="360" y="236" font-size="20" fill="#c0392b" font-family="Source Sans 3" font-weight="800">D₂</text>
+            <line x1="168" y1="92" x2="236" y2="92" stroke="#2774ae" stroke-width="3.2" marker-end="url(#shift)"/>
+            <line x1="58" y1="128" x2="318" y2="128" stroke="#8aa0b2" stroke-dasharray="4 4" stroke-width="1.6"/>
+            <line x1="183" y1="128" x2="183" y2="248" stroke="#8aa0b2" stroke-dasharray="4 4" stroke-width="1.6"/>
+            <line x1="255" y1="128" x2="255" y2="248" stroke="#8aa0b2" stroke-dasharray="4 4" stroke-width="1.6"/>
+            <circle cx="183" cy="128" r="6.5" fill="#003b5c"/>
+            <circle cx="255" cy="128" r="6.5" fill="#1f8a4c"/>
+            <text x="24" y="134" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="700">P₀</text>
+            <text x="168" y="272" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="700">Q₀</text>
+            <text x="242" y="272" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="700">Q₁</text>
+          </svg>
+        </div>
+      </div>
+      <div class="split">
+        <div class="mini">
+          <strong>Along the curve</strong>
+          Change in quantity demanded. Cause: the good’s own price changes.
+        </div>
+        <div class="mini">
+          <strong>Whole curve shifts</strong>
+          Change in demand. Cause: anything other than P — income, substitutes or complements, tastes, weather, number of buyers, expectations.
+        </div>
+      </div>
+      <p class="small" style="margin-top:8px;"><b>Same for supply:</b> own price → change in quantity supplied (along S). Input costs, technology, number of sellers → change in supply (S shifts).</p>
+      <div class="callout">
+        <b>Test:</b> did <i>P</i> itself change, or did something other than <i>P</i> change? If demand shifts and the new equilibrium has a higher price, the supply curve did not move: that side is a movement <b>along</b> supply.
+      </div>
+      <div style="margin-top:12px;">
+        <div class="gcap">After the demand curve shifts<span>New equilibrium: higher P and higher Q. Supply did not shift, so supply-side movement is along S.</span></div>
+        <svg viewBox="0 0 760 300" aria-hidden="true">
+          <defs>
+            <marker id="alongS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#c47b12"/>
+            </marker>
+            <marker id="shiftD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#2774ae"/>
+            </marker>
+          </defs>
+          <line x1="78" y1="16" x2="78" y2="248" stroke="#8aa0b2" stroke-width="2.5"/>
+          <line x1="78" y1="248" x2="730" y2="248" stroke="#8aa0b2" stroke-width="2.5"/>
+          <text x="40" y="28" font-size="22" fill="#003b5c" font-family="Source Sans 3" font-weight="800">P</text>
+          <text x="704" y="278" font-size="22" fill="#003b5c" font-family="Source Sans 3" font-weight="800">Q</text>
+          <!-- supply -->
+          <line x1="120" y1="220" x2="640" y2="36" stroke="#c47b12" stroke-width="4.5" stroke-linecap="round"/>
+          <!-- D1 -->
+          <line x1="130" y1="40" x2="560" y2="220" stroke="#c0392b" stroke-width="4.5" stroke-linecap="round"/>
+          <!-- D2 shifted right -->
+          <line x1="250" y1="40" x2="680" y2="220" stroke="#c0392b" stroke-width="4.5" stroke-linecap="round"/>
+          <!-- intersections:
+               S: (120,220)-(640,36)  dx=520 dy=-184
+               D1:(130,40)-(560,220) dx=430 dy=180
+               D2:(250,40)-(680,220) dx=430 dy=180
+               Parametric intersection S and D1:
+               S: x=120+520s, y=220-184s
+               D1: x=130+430t, y=40+180t
+               120+520s = 130+430t
+               220-184s = 40+180t
+               520s - 430t = 10
+               -184s - 180t = -180
+               184s + 180t = 180
+               Use numeric solve
+          -->
+          <circle cx="358.4" cy="135.6" r="7.5" fill="#003b5c" stroke="white" stroke-width="1.5"/>
+          <circle cx="423.5" cy="112.6" r="7.5" fill="#1f8a4c" stroke="white" stroke-width="1.5"/>
+          <line x1="78" y1="135.6" x2="358.4" y2="135.6" stroke="#8aa0b2" stroke-dasharray="4 4" stroke-width="1.6"/>
+          <line x1="358.4" y1="135.6" x2="358.4" y2="248" stroke="#8aa0b2" stroke-dasharray="4 4" stroke-width="1.6"/>
+          <line x1="78" y1="112.6" x2="423.5" y2="112.6" stroke="#8aa0b2" stroke-dasharray="4 4" stroke-width="1.6"/>
+          <line x1="423.5" y1="112.6" x2="423.5" y2="248" stroke="#8aa0b2" stroke-dasharray="4 4" stroke-width="1.6"/>
+          <text x="40" y="142" font-size="20" fill="#003b5c" font-family="Source Sans 3" font-weight="700">P₁</text>
+          <text x="40" y="108" font-size="20" fill="#1f8a4c" font-family="Source Sans 3" font-weight="700">P₂</text>
+          <text x="344" y="274" font-size="20" fill="#003b5c" font-family="Source Sans 3" font-weight="700">Q₁</text>
+          <text x="410" y="274" font-size="20" fill="#1f8a4c" font-family="Source Sans 3" font-weight="700">Q₂</text>
+          <text x="548" y="214" font-size="22" fill="#c0392b" font-family="Source Sans 3" font-weight="800">D₁</text>
+          <text x="668" y="214" font-size="22" fill="#c0392b" font-family="Source Sans 3" font-weight="800">D₂</text>
+          <text x="646" y="40" font-size="22" fill="#c47b12" font-family="Source Sans 3" font-weight="800">S</text>
+          <line x1="250" y1="78" x2="330" y2="78" stroke="#2774ae" stroke-width="3.2" marker-end="url(#shiftD)"/>
+          <text x="236" y="68" font-size="16" fill="#2774ae" font-family="Source Sans 3" font-weight="800">D shifts</text>
+          <path d="M 376 130 Q 392 122 408 116" fill="none" stroke="#1f6f8a" stroke-width="3.4" marker-end="url(#alongS)"/>
+          <text x="250" y="214" font-size="17" fill="#8a5a00" font-family="Source Sans 3" font-weight="800">along S</text>
+        </svg>
+      </div>
+    </section>
+  </div>
+
+  <!-- sample test questions -->
+  <section class="card">
+    <h2><span class="num gold">✓</span> Sample Test Questions</h2>
+    <p class="small" style="margin-top:6px;">From the Sample Final Exam. These three are the ones that test Module 1.</p>
+    <div class="row r3" style="margin-top:10px;">
+      <div class="mini qcard">
+        <div class="tag">Q2 · market equilibrium</div>
+        <p class="qtext">Due to a pandemic, both the demand and supply of tickets for live events shifted to the left. What would be the expected effect on equilibrium prices?</p>
+        <ol class="choices" type="a">
+          <li>Ticket prices will go down</li>
+          <li>Ticket prices will go up</li>
+          <li>Ticket prices will remain the same</li>
+          <li class="ans">Not enough information.</li>
+        </ol>
+        <div class="callout"><b>Answer: (d).</b> Price can fall, stay the same, or rise, depending on the slopes and on how large each shift is.</div>
+      </div>
+      <div class="mini qcard">
+        <div class="tag">Q9 · change in demand vs. quantity demanded</div>
+        <p class="qtext">Out of the following events, which one is likely to cause an increase in the demand for tea?</p>
+        <ol class="choices" type="a">
+          <li class="ans">An increase in the price of coffee</li>
+          <li>An increase in the price of biscuits</li>
+          <li>A decrease in the price of tea</li>
+          <li>Heavy rains causing a record-low tea harvest in India</li>
+        </ol>
+        <div class="callout"><b>Answer: (a).</b> Coffee is a substitute, so a higher coffee price shifts demand for tea out. A lower tea price is a movement along demand. A bad harvest shifts supply.</div>
+      </div>
+      <div class="mini qcard">
+        <div class="tag">Q16 · comparative statics</div>
+        <p class="qtext">Which of the following would most likely cause equilibrium quantity and price of x to rise?</p>
+        <ol class="choices" type="a">
+          <li>A fall in income when the income elasticity of demand for x is positive</li>
+          <li class="ans">A fall in the price of complementary product y</li>
+          <li>A fall in the price of substitute product Z</li>
+          <li>An increase in the cost of producing x</li>
+        </ol>
+        <div class="callout"><b>Answer: (b).</b> A cheaper complement raises demand for x, so equilibrium price and quantity of x both rise.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Built only from 99 Class Slide Decks: Module 1 slides, captions, live-class captions, TA Office Hours 1 and 2, and the sample final with solutions.</footer>
+</div>
+<script>
+document.title = "H=" + document.documentElement.scrollHeight;
+</script>
+</body>
+</html>

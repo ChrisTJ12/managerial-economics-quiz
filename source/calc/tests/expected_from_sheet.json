@@ -1,0 +1,1297 @@
+{
+ "m2-elasticity-percent": {
+  "pP": {
+   "tab": "Main - Elasticity",
+   "cell": "B23",
+   "sheet": -0.47500000000000003
+  },
+  "pQ": {
+   "tab": "Main - Elasticity",
+   "cell": "B24",
+   "sheet": 9
+  },
+  "E": {
+   "tab": "Main - Elasticity",
+   "cell": "B25",
+   "sheet": -18.94736842105263
+  }
+ },
+ "m2-elasticity-point": {
+  "E": {
+   "tab": "Main - Elasticity",
+   "cell": "B31",
+   "sheet": -2.988880178098221
+  }
+ },
+ "m2-elasticity-income": {
+  "E": {
+   "tab": "Main - Elasticity",
+   "cell": "B37",
+   "sheet": -0.39999999999999997
+  }
+ },
+ "m2-elasticity-predict": {
+  "pQ": {
+   "tab": "Main - Elasticity",
+   "cell": "B42",
+   "sheet": -0.15000000000000002
+  },
+  "pR": {
+   "tab": "Main - Elasticity",
+   "cell": "B43",
+   "sheet": -0.06499999999999995
+  }
+ },
+ "m2-markup-mr": {
+  "mr": {
+   "tab": "Main - MR and Markup",
+   "cell": "B20",
+   "sheet": 18000
+  },
+  "todo": {
+   "tab": "Main - MR and Markup",
+   "cell": "B21",
+   "sheet": -2000
+  }
+ },
+ "m2-markup-price": {
+  "p": {
+   "tab": "Main - MR and Markup",
+   "cell": "B26",
+   "sheet": 40000
+  }
+ },
+ "m2-markup-elasticity": {
+  "E": {
+   "tab": "Main - MR and Markup",
+   "cell": "B31",
+   "sheet": 1.8333333333333333
+  }
+ },
+ "m2-linear-demand-best-price": {
+  "choke": {
+   "tab": "Main - Linear Demand",
+   "cell": "B23",
+   "sheet": 100
+  },
+  "Q": {
+   "tab": "Main - Linear Demand",
+   "cell": "B24",
+   "sheet": 950000
+  },
+  "P": {
+   "tab": "Main - Linear Demand",
+   "cell": "B25",
+   "sheet": 52.5
+  },
+  "profit": {
+   "tab": "Main - Linear Demand",
+   "cell": "B26",
+   "sheet": 5125000
+  },
+  "cs": {
+   "tab": "Main - Linear Demand",
+   "cell": "B27",
+   "sheet": 22562500
+  },
+  "E": {
+   "tab": "Main - Linear Demand",
+   "cell": "B28",
+   "sheet": -1.105263157894737
+  },
+  "qg": {
+   "tab": "Main - Linear Demand",
+   "cell": "B32",
+   "sheet": 800000
+  },
+  "Eg": {
+   "tab": "Main - Linear Demand",
+   "cell": "B33",
+   "sheet": -1.5
+  },
+  "mrg": {
+   "tab": "Main - Linear Demand",
+   "cell": "B34",
+   "sheet": 20
+  },
+  "todo": {
+   "tab": "Main - Linear Demand",
+   "cell": "B35",
+   "sheet": 15
+  }
+ },
+ "m2-linear-demand-tr-tc": {
+  "Q": {
+   "tab": "Main - Linear Demand",
+   "cell": "B44",
+   "sheet": 10
+  },
+  "profit": {
+   "tab": "Main - Linear Demand",
+   "cell": "B45",
+   "sheet": 150
+  }
+ },
+ "m2-regression": {
+  "Q": {
+   "tab": "Main - Regression Demand",
+   "cell": "B28",
+   "sheet": 306777.72784000007
+  },
+  "E": {
+   "tab": "Main - Regression Demand",
+   "cell": "B29",
+   "sheet": -2.9890679432838443
+  },
+  "mr": {
+   "tab": "Main - Regression Demand",
+   "cell": "B30",
+   "sheet": 4.7912223687729405
+  },
+  "todo": {
+   "tab": "Main - Regression Demand",
+   "cell": "B31",
+   "sheet": ""
+  }
+ },
+ "m2-breakeven": {
+  "qbe": {
+   "tab": "Add - Breakeven",
+   "cell": "B17",
+   "sheet": 150
+  },
+  "profit": {
+   "tab": "Add - Breakeven",
+   "cell": "B18",
+   "sheet": -1600
+  }
+ },
+ "m3-segment-pricing-linear": {
+  "choke1": {
+   "tab": "Main - Segment Pricing",
+   "cell": "B21",
+   "sheet": 100
+  },
+  "choke2": {
+   "tab": "Main - Segment Pricing",
+   "cell": "C21",
+   "sheet": 66.66666666666667
+  },
+  "P1": {
+   "tab": "Main - Segment Pricing",
+   "cell": "B22",
+   "sheet": 52.5
+  },
+  "P2": {
+   "tab": "Main - Segment Pricing",
+   "cell": "C22",
+   "sheet": 35.833333333333336
+  },
+  "Q1": {
+   "tab": "Main - Segment Pricing",
+   "cell": "B23",
+   "sheet": 950000
+  },
+  "Q2": {
+   "tab": "Main - Segment Pricing",
+   "cell": "C23",
+   "sheet": 92500
+  },
+  "vp1": {
+   "tab": "Main - Segment Pricing",
+   "cell": "B24",
+   "sheet": 45125000
+  },
+  "vp2": {
+   "tab": "Main - Segment Pricing",
+   "cell": "C24",
+   "sheet": 2852083.3333333335
+  },
+  "gap": {
+   "tab": "Main - Segment Pricing",
+   "cell": "B29",
+   "sheet": 16.666666666666664
+  },
+  "seg": {
+   "tab": "Main - Segment Pricing",
+   "cell": "B30",
+   "sheet": 5477083.333333336
+  },
+  "Pu": {
+   "tab": "Main - Segment Pricing",
+   "cell": "B31",
+   "sheet": 50.32608695652174
+  },
+  "Qu": {
+   "tab": "Main - Segment Pricing",
+   "cell": "B32",
+   "sheet": 1042500
+  },
+  "uni": {
+   "tab": "Main - Segment Pricing",
+   "cell": "B33",
+   "sheet": 6252445.652173914
+  }
+ },
+ "m3-segment-pricing-elasticity": {
+  "mr1": {
+   "tab": "Main - Segment Pricing",
+   "cell": "B40",
+   "sheet": 18000
+  },
+  "mr2": {
+   "tab": "Main - Segment Pricing",
+   "cell": "C40",
+   "sheet": 24000.000000000004
+  },
+  "todo1": {
+   "tab": "Main - Segment Pricing",
+   "cell": "B41",
+   "sheet": -2000
+  },
+  "todo2": {
+   "tab": "Main - Segment Pricing",
+   "cell": "C41",
+   "sheet": 4000
+  },
+  "opt1": {
+   "tab": "Main - Segment Pricing",
+   "cell": "B42",
+   "sheet": 40000
+  },
+  "opt2": {
+   "tab": "Main - Segment Pricing",
+   "cell": "C42",
+   "sheet": 29999.999999999996
+  }
+ },
+ "m3-two-part-tariff-groups": {
+  "fee1": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "B23",
+   "sheet": 2
+  },
+  "fee2": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "C23",
+   "sheet": 2
+  },
+  "use1": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "B24",
+   "sheet": 8
+  },
+  "use2": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "C24",
+   "sheet": 6
+  },
+  "entry1": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "B25",
+   "sheet": 320000
+  },
+  "entry2": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "C25",
+   "sheet": 180000
+  },
+  "gp1": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "B26",
+   "sheet": 3200000
+  },
+  "gp2": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "C26",
+   "sheet": 1800000
+  },
+  "total": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "B27",
+   "sheet": 5000000
+  }
+ },
+ "m3-two-part-tariff-wtp": {
+  "price": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "B54",
+   "sheet": 13
+  },
+  "units": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "B55",
+   "sheet": 7
+  },
+  "profit": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "B56",
+   "sheet": 91
+  },
+  "flatMax": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "B57",
+   "sheet": 169
+  },
+  "flatProfit": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "B58",
+   "sheet": 125
+  },
+  "extra": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "B59",
+   "sheet": 34
+  },
+  "c1": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "C33",
+   "sheet": 25
+  },
+  "d1": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "D33",
+   "sheet": 25
+  },
+  "e1": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "E33",
+   "sheet": 25
+  },
+  "c2": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "C34",
+   "sheet": 23
+  },
+  "d2": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "D34",
+   "sheet": 46
+  },
+  "e2": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "E34",
+   "sheet": 48
+  },
+  "c3": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "C35",
+   "sheet": 21
+  },
+  "d3": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "D35",
+   "sheet": 63
+  },
+  "e3": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "E35",
+   "sheet": 69
+  },
+  "c4": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "C36",
+   "sheet": 19
+  },
+  "d4": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "D36",
+   "sheet": 76
+  },
+  "e4": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "E36",
+   "sheet": 88
+  },
+  "c5": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "C37",
+   "sheet": 17
+  },
+  "d5": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "D37",
+   "sheet": 85
+  },
+  "e5": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "E37",
+   "sheet": 105
+  },
+  "c6": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "C38",
+   "sheet": 15
+  },
+  "d6": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "D38",
+   "sheet": 90
+  },
+  "e6": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "E38",
+   "sheet": 120
+  },
+  "c7": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "C39",
+   "sheet": 13
+  },
+  "d7": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "D39",
+   "sheet": 91
+  },
+  "e7": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "E39",
+   "sheet": 133
+  },
+  "c8": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "C40",
+   "sheet": 11
+  },
+  "d8": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "D40",
+   "sheet": 88
+  },
+  "e8": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "E40",
+   "sheet": 144
+  },
+  "c9": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "C41",
+   "sheet": 9
+  },
+  "d9": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "D41",
+   "sheet": 81
+  },
+  "e9": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "E41",
+   "sheet": 153
+  },
+  "c10": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "C42",
+   "sheet": 7
+  },
+  "d10": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "D42",
+   "sheet": 70
+  },
+  "e10": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "E42",
+   "sheet": 160
+  },
+  "c11": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "C43",
+   "sheet": 5
+  },
+  "d11": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "D43",
+   "sheet": 55
+  },
+  "e11": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "E43",
+   "sheet": 165
+  },
+  "c12": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "C44",
+   "sheet": 3
+  },
+  "d12": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "D44",
+   "sheet": 36
+  },
+  "e12": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "E44",
+   "sheet": 168
+  },
+  "c13": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "C45",
+   "sheet": 1
+  },
+  "d13": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "D45",
+   "sheet": 13
+  },
+  "e13": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "E45",
+   "sheet": 169
+  },
+  "c14": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "C46",
+   "sheet": 0
+  },
+  "d14": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "D46",
+   "sheet": 0
+  },
+  "e14": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "E46",
+   "sheet": 169
+  },
+  "c15": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "C47",
+   "sheet": null
+  },
+  "d15": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "D47",
+   "sheet": null
+  },
+  "e15": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "E47",
+   "sheet": null
+  },
+  "c16": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "C48",
+   "sheet": null
+  },
+  "d16": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "D48",
+   "sheet": null
+  },
+  "e16": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "E48",
+   "sheet": null
+  },
+  "c17": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "C49",
+   "sheet": null
+  },
+  "d17": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "D49",
+   "sheet": null
+  },
+  "e17": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "E49",
+   "sheet": null
+  },
+  "c18": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "C50",
+   "sheet": null
+  },
+  "d18": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "D50",
+   "sheet": null
+  },
+  "e18": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "E50",
+   "sheet": null
+  },
+  "c19": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "C51",
+   "sheet": null
+  },
+  "d19": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "D51",
+   "sheet": null
+  },
+  "e19": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "E51",
+   "sheet": null
+  },
+  "c20": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "C52",
+   "sheet": null
+  },
+  "d20": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "D52",
+   "sheet": null
+  },
+  "e20": {
+   "tab": "Main - Two-Part Tariff",
+   "cell": "E52",
+   "sheet": null
+  }
+ },
+ "m4-cost-table": {
+  "q": {
+   "tab": "Main - Cost Table",
+   "cell": "B42",
+   "sheet": 8
+  },
+  "avc": {
+   "tab": "Main - Cost Table",
+   "cell": "B43",
+   "sheet": 16.13
+  },
+  "atc": {
+   "tab": "Main - Cost Table",
+   "cell": "B44",
+   "sheet": 26.13
+  },
+  "be": {
+   "tab": "Main - Cost Table",
+   "cell": "B48",
+   "sheet": 26.13
+  },
+  "sd": {
+   "tab": "Main - Cost Table",
+   "cell": "B49",
+   "sheet": 14.861428571428572
+  },
+  "used1": {
+   "tab": "Main - Cost Table",
+   "cell": "D21",
+   "sheet": 100
+  },
+  "mc1": {
+   "tab": "Main - Cost Table",
+   "cell": "E21",
+   "sheet": 20
+  },
+  "avc1": {
+   "tab": "Main - Cost Table",
+   "cell": "F21",
+   "sheet": 20
+  },
+  "atc1": {
+   "tab": "Main - Cost Table",
+   "cell": "G21",
+   "sheet": 100
+  },
+  "pr1": {
+   "tab": "Main - Cost Table",
+   "cell": "H21",
+   "sheet": -74
+  },
+  "used2": {
+   "tab": "Main - Cost Table",
+   "cell": "D22",
+   "sheet": 116
+  },
+  "mc2": {
+   "tab": "Main - Cost Table",
+   "cell": "E22",
+   "sheet": 16
+  },
+  "avc2": {
+   "tab": "Main - Cost Table",
+   "cell": "F22",
+   "sheet": 18
+  },
+  "atc2": {
+   "tab": "Main - Cost Table",
+   "cell": "G22",
+   "sheet": 58
+  },
+  "pr2": {
+   "tab": "Main - Cost Table",
+   "cell": "H22",
+   "sheet": -64
+  },
+  "used3": {
+   "tab": "Main - Cost Table",
+   "cell": "D23",
+   "sheet": 132
+  },
+  "mc3": {
+   "tab": "Main - Cost Table",
+   "cell": "E23",
+   "sheet": 16
+  },
+  "avc3": {
+   "tab": "Main - Cost Table",
+   "cell": "F23",
+   "sheet": 17.333333333333332
+  },
+  "atc3": {
+   "tab": "Main - Cost Table",
+   "cell": "G23",
+   "sheet": 44
+  },
+  "pr3": {
+   "tab": "Main - Cost Table",
+   "cell": "H23",
+   "sheet": -54
+  },
+  "used4": {
+   "tab": "Main - Cost Table",
+   "cell": "D24",
+   "sheet": 145
+  },
+  "mc4": {
+   "tab": "Main - Cost Table",
+   "cell": "E24",
+   "sheet": 13
+  },
+  "avc4": {
+   "tab": "Main - Cost Table",
+   "cell": "F24",
+   "sheet": 16.25
+  },
+  "atc4": {
+   "tab": "Main - Cost Table",
+   "cell": "G24",
+   "sheet": 36.25
+  },
+  "pr4": {
+   "tab": "Main - Cost Table",
+   "cell": "H24",
+   "sheet": -41
+  },
+  "used5": {
+   "tab": "Main - Cost Table",
+   "cell": "D25",
+   "sheet": 157
+  },
+  "mc5": {
+   "tab": "Main - Cost Table",
+   "cell": "E25",
+   "sheet": 12
+  },
+  "avc5": {
+   "tab": "Main - Cost Table",
+   "cell": "F25",
+   "sheet": 15.4
+  },
+  "atc5": {
+   "tab": "Main - Cost Table",
+   "cell": "G25",
+   "sheet": 31.4
+  },
+  "pr5": {
+   "tab": "Main - Cost Table",
+   "cell": "H25",
+   "sheet": -27
+  },
+  "used6": {
+   "tab": "Main - Cost Table",
+   "cell": "D26",
+   "sheet": 169.98
+  },
+  "mc6": {
+   "tab": "Main - Cost Table",
+   "cell": "E26",
+   "sheet": 12.97999999999999
+  },
+  "avc6": {
+   "tab": "Main - Cost Table",
+   "cell": "F26",
+   "sheet": 14.996666666666664
+  },
+  "atc6": {
+   "tab": "Main - Cost Table",
+   "cell": "G26",
+   "sheet": 28.33
+  },
+  "pr6": {
+   "tab": "Main - Cost Table",
+   "cell": "H26",
+   "sheet": -13.97999999999999
+  },
+  "used7": {
+   "tab": "Main - Cost Table",
+   "cell": "D27",
+   "sheet": 184.03
+  },
+  "mc7": {
+   "tab": "Main - Cost Table",
+   "cell": "E27",
+   "sheet": 14.050000000000011
+  },
+  "avc7": {
+   "tab": "Main - Cost Table",
+   "cell": "F27",
+   "sheet": 14.861428571428572
+  },
+  "atc7": {
+   "tab": "Main - Cost Table",
+   "cell": "G27",
+   "sheet": 26.29
+  },
+  "pr7": {
+   "tab": "Main - Cost Table",
+   "cell": "H27",
+   "sheet": -2.030000000000001
+  },
+  "used8": {
+   "tab": "Main - Cost Table",
+   "cell": "D28",
+   "sheet": 209.04
+  },
+  "mc8": {
+   "tab": "Main - Cost Table",
+   "cell": "E28",
+   "sheet": 25.00999999999999
+  },
+  "avc8": {
+   "tab": "Main - Cost Table",
+   "cell": "F28",
+   "sheet": 16.13
+  },
+  "atc8": {
+   "tab": "Main - Cost Table",
+   "cell": "G28",
+   "sheet": 26.13
+  },
+  "pr8": {
+   "tab": "Main - Cost Table",
+   "cell": "H28",
+   "sheet": -1.039999999999992
+  },
+  "used9": {
+   "tab": "Main - Cost Table",
+   "cell": "D29",
+   "sheet": 239.04
+  },
+  "mc9": {
+   "tab": "Main - Cost Table",
+   "cell": "E29",
+   "sheet": 30
+  },
+  "avc9": {
+   "tab": "Main - Cost Table",
+   "cell": "F29",
+   "sheet": 17.67111111111111
+  },
+  "atc9": {
+   "tab": "Main - Cost Table",
+   "cell": "G29",
+   "sheet": 26.56
+  },
+  "pr9": {
+   "tab": "Main - Cost Table",
+   "cell": "H29",
+   "sheet": -5.039999999999992
+  },
+  "used10": {
+   "tab": "Main - Cost Table",
+   "cell": "D30",
+   "sheet": 273
+  },
+  "mc10": {
+   "tab": "Main - Cost Table",
+   "cell": "E30",
+   "sheet": 33.96000000000001
+  },
+  "avc10": {
+   "tab": "Main - Cost Table",
+   "cell": "F30",
+   "sheet": 19.3
+  },
+  "atc10": {
+   "tab": "Main - Cost Table",
+   "cell": "G30",
+   "sheet": 27.3
+  },
+  "pr10": {
+   "tab": "Main - Cost Table",
+   "cell": "H30",
+   "sheet": -13
+  },
+  "used11": {
+   "tab": "Main - Cost Table",
+   "cell": "D31",
+   "sheet": 312.95
+  },
+  "mc11": {
+   "tab": "Main - Cost Table",
+   "cell": "E31",
+   "sheet": 39.94999999999999
+  },
+  "avc11": {
+   "tab": "Main - Cost Table",
+   "cell": "F31",
+   "sheet": 21.177272727272726
+  },
+  "atc11": {
+   "tab": "Main - Cost Table",
+   "cell": "G31",
+   "sheet": 28.45
+  },
+  "pr11": {
+   "tab": "Main - Cost Table",
+   "cell": "H31",
+   "sheet": -26.94999999999999
+  },
+  "used12": {
+   "tab": "Main - Cost Table",
+   "cell": "D32",
+   "sheet": 360
+  },
+  "mc12": {
+   "tab": "Main - Cost Table",
+   "cell": "E32",
+   "sheet": 47.05000000000001
+  },
+  "avc12": {
+   "tab": "Main - Cost Table",
+   "cell": "F32",
+   "sheet": 23.333333333333332
+  },
+  "atc12": {
+   "tab": "Main - Cost Table",
+   "cell": "G32",
+   "sheet": 30
+  },
+  "pr12": {
+   "tab": "Main - Cost Table",
+   "cell": "H32",
+   "sheet": -48
+  },
+  "used13": {
+   "tab": "Main - Cost Table",
+   "cell": "D33",
+   "sheet": 414.96000000000004
+  },
+  "mc13": {
+   "tab": "Main - Cost Table",
+   "cell": "E33",
+   "sheet": 54.960000000000036
+  },
+  "avc13": {
+   "tab": "Main - Cost Table",
+   "cell": "F33",
+   "sheet": 25.76615384615385
+  },
+  "atc13": {
+   "tab": "Main - Cost Table",
+   "cell": "G33",
+   "sheet": 31.92
+  },
+  "pr13": {
+   "tab": "Main - Cost Table",
+   "cell": "H33",
+   "sheet": -76.96000000000004
+  },
+  "used14": {
+   "tab": "Main - Cost Table",
+   "cell": "D34",
+   "sheet": null
+  },
+  "mc14": {
+   "tab": "Main - Cost Table",
+   "cell": "E34",
+   "sheet": null
+  },
+  "avc14": {
+   "tab": "Main - Cost Table",
+   "cell": "F34",
+   "sheet": null
+  },
+  "atc14": {
+   "tab": "Main - Cost Table",
+   "cell": "G34",
+   "sheet": null
+  },
+  "pr14": {
+   "tab": "Main - Cost Table",
+   "cell": "H34",
+   "sheet": null
+  },
+  "used15": {
+   "tab": "Main - Cost Table",
+   "cell": "D35",
+   "sheet": null
+  },
+  "mc15": {
+   "tab": "Main - Cost Table",
+   "cell": "E35",
+   "sheet": null
+  },
+  "avc15": {
+   "tab": "Main - Cost Table",
+   "cell": "F35",
+   "sheet": null
+  },
+  "atc15": {
+   "tab": "Main - Cost Table",
+   "cell": "G35",
+   "sheet": null
+  },
+  "pr15": {
+   "tab": "Main - Cost Table",
+   "cell": "H35",
+   "sheet": null
+  },
+  "used16": {
+   "tab": "Main - Cost Table",
+   "cell": "D36",
+   "sheet": null
+  },
+  "mc16": {
+   "tab": "Main - Cost Table",
+   "cell": "E36",
+   "sheet": null
+  },
+  "avc16": {
+   "tab": "Main - Cost Table",
+   "cell": "F36",
+   "sheet": null
+  },
+  "atc16": {
+   "tab": "Main - Cost Table",
+   "cell": "G36",
+   "sheet": null
+  },
+  "pr16": {
+   "tab": "Main - Cost Table",
+   "cell": "H36",
+   "sheet": null
+  },
+  "used17": {
+   "tab": "Main - Cost Table",
+   "cell": "D37",
+   "sheet": null
+  },
+  "mc17": {
+   "tab": "Main - Cost Table",
+   "cell": "E37",
+   "sheet": null
+  },
+  "avc17": {
+   "tab": "Main - Cost Table",
+   "cell": "F37",
+   "sheet": null
+  },
+  "atc17": {
+   "tab": "Main - Cost Table",
+   "cell": "G37",
+   "sheet": null
+  },
+  "pr17": {
+   "tab": "Main - Cost Table",
+   "cell": "H37",
+   "sheet": null
+  },
+  "used18": {
+   "tab": "Main - Cost Table",
+   "cell": "D38",
+   "sheet": null
+  },
+  "mc18": {
+   "tab": "Main - Cost Table",
+   "cell": "E38",
+   "sheet": null
+  },
+  "avc18": {
+   "tab": "Main - Cost Table",
+   "cell": "F38",
+   "sheet": null
+  },
+  "atc18": {
+   "tab": "Main - Cost Table",
+   "cell": "G38",
+   "sheet": null
+  },
+  "pr18": {
+   "tab": "Main - Cost Table",
+   "cell": "H38",
+   "sheet": null
+  },
+  "used19": {
+   "tab": "Main - Cost Table",
+   "cell": "D39",
+   "sheet": null
+  },
+  "mc19": {
+   "tab": "Main - Cost Table",
+   "cell": "E39",
+   "sheet": null
+  },
+  "avc19": {
+   "tab": "Main - Cost Table",
+   "cell": "F39",
+   "sheet": null
+  },
+  "atc19": {
+   "tab": "Main - Cost Table",
+   "cell": "G39",
+   "sheet": null
+  },
+  "pr19": {
+   "tab": "Main - Cost Table",
+   "cell": "H39",
+   "sheet": null
+  },
+  "used20": {
+   "tab": "Main - Cost Table",
+   "cell": "D40",
+   "sheet": null
+  },
+  "mc20": {
+   "tab": "Main - Cost Table",
+   "cell": "E40",
+   "sheet": null
+  },
+  "avc20": {
+   "tab": "Main - Cost Table",
+   "cell": "F40",
+   "sheet": null
+  },
+  "atc20": {
+   "tab": "Main - Cost Table",
+   "cell": "G40",
+   "sheet": null
+  },
+  "pr20": {
+   "tab": "Main - Cost Table",
+   "cell": "H40",
+   "sheet": null
+  }
+ },
+ "m4-tax-incidence": {
+  "Q0": {
+   "tab": "Add - Tax Incidence",
+   "cell": "B21",
+   "sheet": 200
+  },
+  "P0": {
+   "tab": "Add - Tax Incidence",
+   "cell": "B22",
+   "sheet": 160
+  },
+  "Q1": {
+   "tab": "Add - Tax Incidence",
+   "cell": "B23",
+   "sheet": 160
+  },
+  "Pb": {
+   "tab": "Add - Tax Incidence",
+   "cell": "B24",
+   "sheet": 168
+  },
+  "Ps": {
+   "tab": "Add - Tax Incidence",
+   "cell": "B25",
+   "sheet": 148
+  },
+  "shB": {
+   "tab": "Add - Tax Incidence",
+   "cell": "B26",
+   "sheet": 0.4
+  },
+  "shS": {
+   "tab": "Add - Tax Incidence",
+   "cell": "B27",
+   "sheet": 0.6
+  },
+  "rev": {
+   "tab": "Add - Tax Incidence",
+   "cell": "B28",
+   "sheet": 3200
+  },
+  "dwl": {
+   "tab": "Add - Tax Incidence",
+   "cell": "B29",
+   "sheet": 400
+  }
+ },
+ "m4-cournot": {
+  "refl": {
+   "tab": "Add - Cournot",
+   "cell": "B19",
+   "sheet": 45
+  },
+  "q1": {
+   "tab": "Add - Cournot",
+   "cell": "B20",
+   "sheet": 30
+  },
+  "q2": {
+   "tab": "Add - Cournot",
+   "cell": "B21",
+   "sheet": 30
+  },
+  "P": {
+   "tab": "Add - Cournot",
+   "cell": "B22",
+   "sheet": 40
+  },
+  "pi1": {
+   "tab": "Add - Cournot",
+   "cell": "B23",
+   "sheet": 900
+  },
+  "pi2": {
+   "tab": "Add - Cournot",
+   "cell": "B24",
+   "sheet": 900
+  },
+  "qm": {
+   "tab": "Add - Cournot",
+   "cell": "B25",
+   "sheet": 45
+  },
+  "pm": {
+   "tab": "Add - Cournot",
+   "cell": "B26",
+   "sheet": 55
+  },
+  "qc": {
+   "tab": "Add - Cournot",
+   "cell": "B27",
+   "sheet": 90
+  },
+  "pc": {
+   "tab": "Add - Cournot",
+   "cell": "B28",
+   "sheet": 10
+  }
+ },
+ "m4-game-2x2": {
+  "count": {
+   "tab": "Add - Game 2x2",
+   "cell": "B32",
+   "sheet": 1
+  }
+ },
+ "m5-hhi": {
+  "total": {
+   "tab": "Add - HHI",
+   "cell": "B25",
+   "sheet": 0.9600000000000001
+  },
+  "hhi": {
+   "tab": "Add - HHI",
+   "cell": "B26",
+   "sheet": 0.847
+  },
+  "hhi10k": {
+   "tab": "Add - HHI",
+   "cell": "B27",
+   "sheet": 8470
+  }
+ }
+}

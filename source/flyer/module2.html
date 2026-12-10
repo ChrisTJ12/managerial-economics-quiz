@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Module 2 Study Flyer</title>
+<style>
+  @font-face {
+    font-family: "Source Sans 3";
+    src: url("file:///usr/share/fonts/truetype/sand-box/google/Source Sans 3/SourceSans3-VariableFont_wght.ttf");
+    font-weight: 200 900;
+  }
+  @font-face {
+    font-family: "Fraunces";
+    src: url("file:///usr/share/fonts/truetype/sand-box/google/Fraunces/Fraunces-VariableFont_SOFT,WONK,opsz,wght.ttf");
+    font-weight: 300 900;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1800px; height: auto; }
+  body {
+    font-family: "Source Sans 3", sans-serif;
+    background: #f3efe4;
+    color: #1c2833;
+  }
+  .page {
+    width: 1800px;
+    height: auto;
+    padding: 36px 40px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .page > * { flex-shrink: 0; }
+  header {
+    background: #003b5c;
+    color: white;
+    border-radius: 22px;
+    padding: 26px 36px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    position: relative;
+    overflow: visible;
+  }
+  header::after {
+    content: "";
+    position: absolute;
+    right: -40px; top: -60px;
+    width: 280px; height: 280px;
+    background: #ffd100;
+    opacity: 0.16;
+    border-radius: 50%;
+  }
+  .kicker {
+    font-size: 22px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #ffd100;
+    font-weight: 700;
+  }
+  h1 {
+    font-family: "Fraunces", serif;
+    font-weight: 650;
+    font-size: 58px;
+    line-height: 1.15;
+    margin-top: 6px;
+  }
+  .sub {
+    margin-top: 8px;
+    font-size: 24px;
+    color: #d6e4ee;
+  }
+  .badge {
+    background: #ffd100;
+    color: #003b5c;
+    font-weight: 800;
+    font-size: 22px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    z-index: 1;
+    white-space: nowrap;
+  }
+
+  .row { display: grid; gap: 16px; }
+  .r3 { grid-template-columns: 1fr 1fr 1fr; }
+  .r2 { grid-template-columns: 1.15fr 0.85fr; }
+  .r4 { grid-template-columns: repeat(4, 1fr); }
+
+  .card {
+    background: #fffdf8;
+    border-radius: 20px;
+    padding: 18px 20px 16px;
+    border: 1.5px solid #e4dccb;
+    box-shadow: 0 1px 0 rgba(0,59,92,0.04);
+    min-height: 0;
+  }
+  .card h2 {
+    font-family: "Fraunces", serif;
+    font-size: 30px;
+    color: #003b5c;
+    font-weight: 650;
+    line-height: 1.1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .num {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: #2774ae;
+    color: white;
+    font-family: "Source Sans 3", sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+  .num.gold { background: #c8960a; }
+  p, li { font-size: 21px; line-height: 1.28; }
+  ul { padding-left: 22px; margin-top: 8px; }
+  li { margin: 4px 0; }
+  .small { font-size: 18px; color: #3d4c59; line-height: 1.3; }
+  .tag {
+    display: inline-block;
+    background: #e7f1f8;
+    color: #0d4f78;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+  }
+  .callout {
+    margin-top: 10px;
+    background: #fff6d6;
+    border-left: 6px solid #e0b000;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 19px;
+    line-height: 1.28;
+  }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .mini {
+    background: #f6f3ea;
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .mini strong { display: block; color: #003b5c; font-size: 18px; margin-bottom: 2px; }
+  svg { display: block; width: 100%; height: auto; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 6px; font-size: 17px; font-weight: 650; }
+  .sw { display: inline-block; width: 22px; height: 6px; border-radius: 3px; vertical-align: middle; margin-right: 6px; }
+  .examples h2 { margin-bottom: 8px; }
+  .ex {
+    background: #fffdf8;
+    border: 1.5px solid #e4dccb;
+    border-radius: 18px;
+    padding: 14px 16px 14px;
+  }
+  .ex .label {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #2774ae;
+  }
+  .ex h3 {
+    font-family: "Fraunces", serif;
+    font-size: 26px;
+    color: #003b5c;
+    margin: 2px 0 6px;
+  }
+  .ex p { font-size: 18.5px; line-height: 1.28; }
+  .pillrow { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .pill {
+    background: #eef4f8;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #003b5c;
+  }
+  .pill.up { background: #e5f4ea; color: #146c36; }
+  .pill.down { background: #fdecea; color: #9b2c2c; }
+  .pill.amb { background: #fff3cd; color: #7a5b00; }
+
+  .formula {
+    text-align: center;
+    font-size: 34px;
+    font-weight: 700;
+    color: #003b5c;
+    margin: 6px 0 8px;
+    letter-spacing: 0.01em;
+  }
+  .formula sub, .eqsub { font-size: 0.62em; }
+  .eqpair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .eqbox {
+    background: #f6f3ea;
+    border-radius: 12px;
+    padding: 10px 12px 12px;
+    text-align: center;
+  }
+  .eqbox .who {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .eqbox .eq {
+    font-size: 28px;
+    font-weight: 750;
+    color: #003b5c;
+  }
+  .bulletline { font-size: 20px; line-height: 1.32; margin-top: 8px; }
+  .graphs2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+  .gcap {
+    text-align: center;
+    font-size: 17px;
+    font-weight: 800;
+    color: #003b5c;
+    margin-bottom: 2px;
+    line-height: 1.2;
+  }
+  .gcap span { display: block; font-weight: 650; color: #3d4c59; font-size: 16px; }
+
+  .qcard .tag { margin-bottom: 8px; }
+  .qtext { font-size: 20px; line-height: 1.28; font-weight: 650; color: #1c2833; }
+  ol.choices { margin: 8px 0 0 22px; padding: 0; }
+  ol.choices li { font-size: 18px; line-height: 1.28; margin: 3px 0; }
+  ol.choices li.ans { font-weight: 800; color: #146c36; }
+
+  footer {
+    text-align: center;
+    font-size: 16px;
+    color: #5c6b76;
+  }
+</style>
+<style>
+  .pill.lg { font-size: 17px; padding: 4px 11px; }
+  .tbl { width:100%; border-collapse: collapse; margin-top:8px; font-size:17px; }
+  .tbl th { text-align:left; font-size:15px; letter-spacing:.06em; text-transform:uppercase; color:#2774ae; padding:4px 6px; border-bottom:2px solid #e4dccb; }
+  .tbl td { padding:5px 6px; border-bottom:1px solid #eee6d4; vertical-align:top; line-height:1.25; }
+  .tbl td b { color:#003b5c; }
+  .rtbl { width:100%; border-collapse: collapse; margin-top:8px; font-size:16px; background:#fffdf8; border-radius:8px; overflow:hidden; }
+  .rtbl th { background:#e7f1f8; color:#0d4f78; font-size:14px; padding:4px 6px; text-align:right; }
+  .rtbl th:first-child, .rtbl td:first-child { text-align:left; }
+  .rtbl td { padding:4px 6px; text-align:right; border-top:1px solid #eee6d4; }
+  .steps { display:grid; grid-template-columns: 1fr; gap:6px; margin-top:8px; }
+  .step { display:flex; gap:10px; align-items:flex-start; background:#f6f3ea; border-radius:12px; padding:8px 12px; }
+  .step .n { background:#c8960a; color:#fff; font-weight:800; width:28px; height:28px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; flex:none; font-size:17px; margin-top:1px; }
+  .step div { font-size:19px; line-height:1.28; }
+  .eqline { font-size:26px; font-weight:750; color:#003b5c; text-align:center; margin:6px 0; }
+  .eqline sub { font-size:.62em; }
+  .tacol { display:grid; grid-template-columns: repeat(3, 1fr); gap:12px; margin-top:10px; }
+  .tacol .mini { padding:12px 14px; }
+  .tacol ul { margin-top:6px; padding-left:20px; }
+  .tacol li { font-size:19px; margin:4px 0; }
+  .tacol strong { font-size:20px; }
+  .qtbl { border-collapse:collapse; font-size:14px; margin:8px 0 0; width:100%; background:#fffdf8; }
+  .qtbl th, .qtbl td { border:1px solid #e4dccb; padding:2px 5px; text-align:right; }
+  .qtbl th:first-child, .qtbl td:first-child { text-align:left; }
+  .qtbl th { background:#f0ebdc; color:#003b5c; }
+  /* stacked fractions: numerator over a horizontal bar over denominator */
+  .sf { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; text-align: center; line-height: 1.08; margin: 0 0.06em; }
+  .sf > .sn { border-bottom: 0.055em solid currentColor; padding: 0 0.18em 0.03em; }
+  .sf > .sd { padding: 0.04em 0.18em 0; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <div class="kicker">Managerial Economics · FEMBA 405 · Ricardo Perez-Truglia</div>
+      <h1>Module 2 study flyer</h1>
+      <div class="sub">Demand analysis: elasticity, marginal revenue, MR = MC and estimating demand · only from 99 Class Slide Decks</div>
+    </div>
+    <div class="badge">Visual study sheet</div>
+  </header>
+
+  <!-- ROW 1: elasticity basics -->
+  <div class="row r3">
+    <section class="card">
+      <h2><span class="num">1</span> What elasticity measures</h2>
+      <p style="margin-top:10px;">Elasticity is <b>sensitivity</b>: how much one variable reacts when another one changes. The numerator is the reaction, the denominator is the size of the shock.</p>
+      <div class="formula" style="font-size:32px;"><i>E</i> = <span class="sf"><span class="sn">%Δ<i>Q</i></span><span class="sd">%Δ<i>P</i></span></span></div>
+      <div class="callout" style="margin-top:4px;"><b>Unit-free.</b> The percents cancel the units, so the elasticity is the same whether Y is in dollars, hundreds of dollars, or pesos.</div>
+      <table class="tbl">
+        <tr><th>Formula</th><th>How it works</th></tr>
+        <tr><td><b>Base-point</b></td><td><span class="sf"><span class="sn"><span class="sf"><span class="sn">(Q₁ − Q₀)</span><span class="sd">Q₀</span></span></span><span class="sd"><span class="sf"><span class="sn">(P₁ − P₀)</span><span class="sd">P₀</span></span></span></span></td></tr>
+        <tr><td><b>Arc (midpoint)</b></td><td>Same, but divide by the <b>average</b> of Q₀, Q₁ and of P₀, P₁</td></tr>
+        <tr><td><b>Point</b></td><td>(<span class="sf"><span class="sn">dQ</span><span class="sd">dP</span></span>) × (<span class="sf"><span class="sn">P</span><span class="sd">Q</span></span>), uses calculus</td></tr>
+      </table>
+      <div class="callout"><b>Which method to use</b>
+        <ul style="margin-top:4px;">
+          <li>Given two data points (P₀, Q₀) and (P₁, Q₁): Method 1, base-point or arc.</li>
+          <li>Given the whole demand curve, e.g. Q = a − bP: Method 2, E = (<span class="sf"><span class="sn">ΔQ</span><span class="sd">ΔP</span></span>) × (<span class="sf"><span class="sn">P</span><span class="sd">Q</span></span>), where the slope is the number in front of P.</li>
+          <li>TA example, (P₀, Q₀) = (2, 10) and (P₁, Q₁) = (5, 2):
+            <ul style="margin-top:2px;">
+              <li>Base-point: E = <span class="sf"><span class="sn"><span class="sf"><span class="sn">(2 − 10)</span><span class="sd">10</span></span></span><span class="sd"><span class="sf"><span class="sn">(5 − 2)</span><span class="sd">2</span></span></span></span> = <span class="sf"><span class="sn">−0.8</span><span class="sd">1.5</span></span> ≈ −0.53</li>
+              <li>Arc: E = <span class="sf"><span class="sn"><span class="sf"><span class="sn">(2 − 10)</span><span class="sd"><span class="sf"><span class="sn">(10 + 2)</span><span class="sd">2</span></span></span></span></span><span class="sd"><span class="sf"><span class="sn">(5 − 2)</span><span class="sd"><span class="sf"><span class="sn">(2 + 5)</span><span class="sd">2</span></span></span></span></span></span> = <span class="sf"><span class="sn"><span class="sf"><span class="sn">−8</span><span class="sd">6</span></span></span><span class="sd"><span class="sf"><span class="sn">3</span><span class="sd">3.5</span></span></span></span> ≈ −1.56</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="mini" style="margin-top:8px;"><strong>Reading it (TA Week 2)</strong>A 1% rise in price goes with an |E|% fall in quantity demanded.</div>
+      <p class="small" style="margin-top:8px;">The answers are close but not identical. On problem sets and the exam <b>any of the formulas is accepted</b>.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">2</span> Income and cross-price elasticity</h2>
+      <div class="split" style="margin-top:8px;">
+        <div class="mini">
+          <strong>Income elasticity</strong>
+          <span class="sf"><span class="sn">%ΔQ</span><span class="sd">%Δ income</span></span>
+          <div class="pillrow"><span class="pill up">Normal &gt; 0</span><span class="pill amb">Luxury &gt; 1</span><span class="pill down">Inferior &lt; 0</span></div>
+        </div>
+        <div class="mini">
+          <strong>Cross-price elasticity</strong>
+          <span class="sf"><span class="sn">%ΔQ of my good</span><span class="sd">%ΔP of another good</span></span>
+          <div class="pillrow"><span class="pill up">Substitute &gt; 0</span><span class="pill down">Complement &lt; 0</span></div>
+        </div>
+      </div>
+      <ul>
+        <li><b>Rivian R3:</b> income +10%, demand +20%, so income elasticity = <b>2</b>, a luxury good.</li>
+        <li><b>Ramen noodles</b> are inferior: when the economy does badly, demand goes up.</li>
+        <li><b>Ben &amp; Jerry’s</b> and Häagen-Dazs are substitutes. Ice cream and ice cream cones are complements.</li>
+        <li><b>Cereal:</b> Frosted Flakes and Corn Flakes = 0.15. If Corn Flakes rise 10%, Frosted Flakes sell <b>1.5% more</b>.</li>
+      </ul>
+      <div class="callout"><b>TA Week 2.</b> Complements example: cookies and milk. If cookies get pricier, people demand fewer cookies <i>and</i> less milk.</div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">3</span> Own-price elasticity</h2>
+      <p style="margin-top:8px;">How much quantity demanded changes when the good’s <b>own price</b> changes. By the law of demand it is <b>always negative</b>.</p>
+      <svg viewBox="0 0 520 150" aria-hidden="true">
+        <rect x="24" y="44" width="276" height="46" fill="#fdecea"/>
+        <rect x="300" y="44" width="160" height="46" fill="#e5f4ea"/>
+        <line x1="24" y1="67" x2="480" y2="67" stroke="#8aa0b2" stroke-width="2.5"/>
+        <line x1="24" y1="44" x2="24" y2="90" stroke="#8aa0b2" stroke-width="2.5"/>
+        <line x1="460" y1="44" x2="460" y2="90" stroke="#8aa0b2" stroke-width="2.5"/>
+        <circle cx="300" cy="67" r="9" fill="#e0b000" stroke="#003b5c" stroke-width="2"/>
+        <text x="162" y="62" text-anchor="middle" font-size="22" fill="#9b2c2c" font-family="Source Sans 3" font-weight="800">Elastic</text>
+        <text x="380" y="62" text-anchor="middle" font-size="22" fill="#146c36" font-family="Source Sans 3" font-weight="800">Inelastic</text>
+        <text x="300" y="30" text-anchor="middle" font-size="18" fill="#6a5200" font-family="Source Sans 3" font-weight="800">unit-elastic</text>
+        <text x="24" y="112" text-anchor="middle" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800">−∞</text>
+        <text x="300" y="112" text-anchor="middle" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800">−1</text>
+        <text x="460" y="112" text-anchor="middle" font-size="18" fill="#003b5c" font-family="Source Sans 3" font-weight="800">0</text>
+        <text x="162" y="138" text-anchor="middle" font-size="16" fill="#3d4c59" font-family="Source Sans 3" font-weight="700">E &lt; −1: Q falls more than P rises</text>
+        <text x="390" y="138" text-anchor="middle" font-size="16" fill="#3d4c59" font-family="Source Sans 3" font-weight="700">−1 &lt; E &lt; 0: Q falls less</text>
+      </svg>
+      <div class="callout" style="margin-top:6px;"><b>Rivian R3:</b> price +11%, units sold −40%, so <b>E = <span class="sf"><span class="sn">−40</span><span class="sd">11</span></span> = −3.636</b>. Buyers are very sensitive to price.</div>
+      <div class="split">
+        <div class="mini"><strong>Ford Escort: −6.1</strong>A 1% price rise cuts quantity demanded by 6.1%. Escort and Sentra are around −6.</div>
+        <div class="mini"><strong>Lexus, BMW: about −3</strong>Less elastic. Reasons: <b>income</b> (wealthy buyers don’t shop around) and <b>brand loyalty</b>.</div>
+      </div>
+      <p class="small" style="margin-top:10px;"><b>Firms want inelastic demand.</b> Elastic products are usually non-necessities (perfume), inelastic ones are things we need with few alternatives (groceries, toilet paper).</p>
+    </section>
+  </div>
+
+  <!-- ROW 2: linear demand and point elasticity -->
+  <div class="row r2">
+    <section class="card">
+      <h2><span class="num">4</span> Elasticity changes along a linear demand curve</h2>
+      <div style="display:grid; grid-template-columns: 1.05fr 0.95fr; gap:16px; margin-top:8px; align-items:start;">
+        <div>
+          <svg viewBox="0 0 480 300" aria-hidden="true">
+            <line x1="60" y1="16" x2="60" y2="262" stroke="#8aa0b2" stroke-width="2.5"/>
+            <line x1="60" y1="262" x2="460" y2="262" stroke="#8aa0b2" stroke-width="2.5"/>
+            <text x="30" y="26" font-size="19" fill="#003b5c" font-family="Source Sans 3" font-weight="800">P</text>
+            <text x="440" y="288" font-size="19" fill="#003b5c" font-family="Source Sans 3" font-weight="800">Q</text>
+            <line x1="60" y1="30" x2="250" y2="145" stroke="#b83b3b" stroke-width="6" stroke-linecap="round"/>
+            <line x1="250" y1="145" x2="440" y2="260" stroke="#146c36" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="136" cy="76" r="8" fill="#003b5c"/>
+            <circle cx="250" cy="145" r="9" fill="#e0b000" stroke="#003b5c" stroke-width="2.5"/>
+            <circle cx="364" cy="214" r="8" fill="#003b5c"/>
+            <line x1="136" y1="76" x2="136" y2="262" stroke="#003b5c" stroke-dasharray="4 5" stroke-width="1.5"/>
+            <line x1="250" y1="145" x2="250" y2="262" stroke="#003b5c" stroke-dasharray="4 5" stroke-width="1.5"/>
+            <line x1="364" y1="214" x2="364" y2="262" stroke="#003b5c" stroke-dasharray="4 5" stroke-width="1.5"/>
+            <text x="150" y="68" font-size="17" fill="#9b2c2c" font-family="Source Sans 3" font-weight="800">E = −4</text>
+            <text x="264" y="136" font-size="17" fill="#6a5200" font-family="Source Sans 3" font-weight="800">E = −1</text>
+            <text x="378" y="206" font-size="17" fill="#146c36" font-family="Source Sans 3" font-weight="800">E = −0.25</text>
+            <text x="136" y="282" text-anchor="middle" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="700">2</text>
+            <text x="250" y="282" text-anchor="middle" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="700">5</text>
+            <text x="364" y="282" text-anchor="middle" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="700">8</text>
+            <text x="46" y="80" text-anchor="end" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="700">2</text>
+            <text x="46" y="149" text-anchor="end" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="700">1.25</text>
+            <text x="46" y="218" text-anchor="end" font-size="16" fill="#003b5c" font-family="Source Sans 3" font-weight="700">0.5</text>
+            <text x="404" y="130" font-size="20" fill="#2774ae" font-family="Source Sans 3" font-weight="800">D</text>
+          </svg>
+          <div class="legend"><span><i class="sw" style="background:#b83b3b"></i>Elastic (upper half)</span><span><i class="sw" style="background:#e0b000"></i>Midpoint</span><span><i class="sw" style="background:#146c36"></i>Inelastic (lower half)</span></div>
+          <p class="small" style="margin-top:10px;">Graph of the TA example Q = 10 − 4P, i.e. P = 2.5 − <span class="sf"><span class="sn">Q</span><span class="sd">4</span></span>. The red half is where raising price lowers revenue; the green half is where it raises revenue.</p>
+        </div>
+        <div>
+          <p class="bulletline" style="margin-top:0;">The <b>slope is constant</b>, but <i>E</i> = slope × <i><span class="sf"><span class="sn">P</span><span class="sd">Q</span></span></i> and <b><span class="sf"><span class="sn">P</span><span class="sd">Q</span></span> changes</b> at every point.</p>
+          <ul>
+            <li><b>Midpoint:</b> unit elastic, E = −1.</li>
+            <li><b>Above the midpoint:</b> elastic, E &lt; −1.</li>
+            <li><b>Below the midpoint:</b> inelastic, −1 &lt; E &lt; 0.</li>
+            <li><b>Price-axis intercept:</b> perfectly elastic. <b>Quantity-axis intercept:</b> perfectly inelastic. (Math of the line only.)</li>
+          </ul>
+          <div class="callout">TA example: <b>Q = 10 − 4P</b>. Slope is −4 everywhere. At P = 2, Q = 2: E = −4 × <span class="sf"><span class="sn">2</span><span class="sd">2</span></span> = <b>−4</b>. At P = 1.25, Q = 5: <b>−1</b>. At P = 0.5, Q = 8: <b>−0.25</b>.</div>
+          <p class="small" style="margin-top:8px;">Whole-curve extremes: a <b>horizontal</b> demand is perfectly elastic (E = −∞), a <b>vertical</b> demand is perfectly inelastic (E = 0).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">5</span> Elasticity from a full demand curve</h2>
+      <div class="eqline"><i>E</i> = (<span class="sf"><span class="sn">d<i>Q</i></span><span class="sd">d<i>P</i></span></span>) × (<span class="sf"><span class="sn"><i>P</i></span><span class="sd"><i>Q</i></span></span>)</div>
+      <p class="small" style="text-align:center;">For <i>Q</i> = <i>A</i> − <i>B</i>·<i>P</i>, the slope is −<i>B</i>, so <i>E</i> = −<i>B</i> × <i><span class="sf"><span class="sn">P</span><span class="sd">Q</span></span></i>.</p>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><div>Go from the inverse demand to the <b>demand function</b> (solve for Q).</div></div>
+        <div class="step"><span class="n">2</span><div>Take <b><span class="sf"><span class="sn">dQ</span><span class="sd">dP</span></span></b>: the constant in front of P.</div></div>
+        <div class="step"><span class="n">3</span><div>Find <b>Q</b> at the given price.</div></div>
+        <div class="step"><span class="n">4</span><div>Plug in: <b>E = (<span class="sf"><span class="sn">dQ</span><span class="sd">dP</span></span>) × <span class="sf"><span class="sn">P</span><span class="sd">Q</span></span></b>.</div></div>
+      </div>
+      <div class="callout"><b>Slides:</b> P = 400 − 0.25Q at P = 200. Then Q = 1600 − 4P, <span class="sf"><span class="sn">dQ</span><span class="sd">dP</span></span> = −4, Q = 800. <b>E = −4 × <span class="sf"><span class="sn">200</span><span class="sd">800</span></span> = −1.</b></div>
+      <div class="split">
+        <div class="mini"><strong>Calculus you need</strong>d(constant) = 0 · d(<i>bX</i>) = <i>b</i> · d(<i>cX²</i>) = 2<i>cX</i></div>
+        <div class="mini"><strong>Warning</strong>Elasticity needs the slope of <b>demand</b> (Q on the left), not of the inverse demand.</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ROW 3: TR, MR, MR vs price -->
+  <div class="row r3">
+    <section class="card">
+      <h2><span class="num">6</span> Total revenue and elasticity</h2>
+      <p style="margin-top:8px;"><b>TR = P × Q.</b> Raise the price: the <b>price effect</b> pushes revenue up, the <b>quantity effect</b> pushes it down. Whichever is bigger in <i>percent</i> wins.</p>
+      <div class="callout" style="margin-top:8px;"><b>Cheat code (small changes):</b> %ΔTR ≈ %ΔP + %ΔQ.</div>
+      <table class="rtbl">
+        <tr><th>Price 10 → 11 (+10%)</th><th>E</th><th>New Q</th><th>New TR</th></tr>
+        <tr><td>Q falls 5%</td><td>−0.5</td><td>95</td><td>$1,045</td></tr>
+        <tr><td>Q falls 10%</td><td>−1</td><td>90</td><td>$990</td></tr>
+        <tr><td>Q falls 20%</td><td>−2</td><td>80</td><td>$880</td></tr>
+      </table>
+      <p class="small" style="margin-top:4px;">Starting point: P = $10, Q = 100, TR = $1,000.</p>
+      <div class="pillrow" style="margin-top:8px;">
+        <span class="pill lg down">Elastic: price ↑, TR ↓</span>
+        <span class="pill lg up">Inelastic: price ↑, TR ↑</span>
+        <span class="pill lg amb">Unit elastic: TR unchanged</span>
+      </div>
+      <div class="callout"><b>Coffee shop (TA Week 3).</b> P 45 → 30, Q 1,200 → 1,800. Base-point E = −1.5 (elastic), so a 10% price rise cuts Q by 15% and <b>TR falls</b>. Arc E = −1.0, so TR is roughly a wash.</div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">7</span> Marginal revenue: the three-step method</h2>
+      <p style="margin-top:8px;"><b>MR</b> = extra revenue from one more unit = <b><span class="sf"><span class="sn">dTR</span><span class="sd">dQ</span></span></b>, the slope of the total revenue curve.</p>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><div><b>Inverse demand:</b> solve for P. <i>Q</i> = 1600 − 4<i>P</i> gives <b>P = 400 − 0.25Q</b>.</div></div>
+        <div class="step"><span class="n">2</span><div><b>Total revenue</b> = P × Q: <b>TR = 400Q − 0.25Q²</b>.</div></div>
+        <div class="step"><span class="n">3</span><div><b>Differentiate:</b> <b>MR = 400 − 0.5Q</b>. At Q = 9, MR = $395.50.</div></div>
+      </div>
+      <div class="split">
+        <div class="mini"><strong>Practice (slides)</strong>Q = 10 − P → P = 10 − Q → TR = 10Q − Q² → <b>MR = 10 − 2Q</b>.</div>
+        <div class="mini"><strong>Two answers, both OK</strong>Table method gave $395.75 at Q = 9. Calculus gave $395.50. Both are accepted.</div>
+      </div>
+      <div class="callout"><b>TA Week 3 (Boeing).</b> Q = 250 − <span class="sf"><span class="sn">P</span><span class="sd">1,000,000</span></span>. Then TR = $250M·Q − $1M·Q² and <b>MR = $250M − $2M·Q</b>. At P = $140M, Q = 110, so <b>MR = $30M</b>.</div>
+      <p class="small" style="margin-top:8px;">The exam is open-book and all demands are linear: same three steps, only a and b change.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">8</span> Marginal revenue and price</h2>
+      <svg viewBox="0 0 480 290" aria-hidden="true">
+        <line x1="60" y1="16" x2="60" y2="256" stroke="#8aa0b2" stroke-width="2.5"/>
+        <line x1="60" y1="256" x2="460" y2="256" stroke="#8aa0b2" stroke-width="2.5"/>
+        <text x="30" y="26" font-size="19" fill="#003b5c" font-family="Source Sans 3" font-weight="800">P</text>
+        <text x="440" y="282" font-size="19" fill="#003b5c" font-family="Source Sans 3" font-weight="800">Q</text>
+        <line x1="60" y1="36" x2="450" y2="246" stroke="#2774ae" stroke-width="5.5" stroke-linecap="round"/>
+        <line x1="60" y1="36" x2="255" y2="246" stroke="#c47b12" stroke-width="5.5" stroke-linecap="round"/>
+        <line x1="255" y1="141" x2="255" y2="256" stroke="#003b5c" stroke-dasharray="5 5" stroke-width="2"/>
+        <circle cx="255" cy="141" r="8" fill="#003b5c"/>
+        <line x1="165" y1="96" x2="165" y2="146" stroke="#9b2c2c" stroke-width="2.5" stroke-dasharray="4 4"/>
+        <text x="172" y="134" font-size="15" fill="#9b2c2c" font-family="Source Sans 3" font-weight="800">P &gt; MR</text>
+        <text x="420" y="214" font-size="20" fill="#2774ae" font-family="Source Sans 3" font-weight="800">D</text>
+        <text x="222" y="236" text-anchor="end" font-size="20" fill="#c47b12" font-family="Source Sans 3" font-weight="800">MR</text>
+        <text x="270" y="130" font-size="17" fill="#003b5c" font-family="Source Sans 3" font-weight="800">MR = 0, E = −1</text>
+        <g font-family="Source Sans 3" font-weight="700" font-size="15" fill="#003b5c" text-anchor="middle"><text x="37" y="44">a</text><line x1="30" y1="48" x2="44" y2="48" stroke="#003b5c" stroke-width="1.3"/><text x="37" y="63">b</text></g>
+      </svg>
+      <p class="small" style="margin-top:4px;">For <i>Q</i> = <i>a</i> − <i>bP</i>, MR starts at the <b>same intercept</b> as demand but is <b>twice as steep</b>. Example: P = 200 − Q gives MR = 200 − 2Q.</p>
+      <div class="callout"><b>Why MR &lt; P:</b> going from Q = 1 to 2 means cutting the price from $80 to $60. You gain $60 on the new unit but lose $20 on the first one: <b>MR = $40 &lt; $80</b>.</div>
+      <div class="formula" style="font-size:30px; margin:8px 0 4px;"><i>MR</i> = <i>P</i> × (1 − <span class="sf"><span class="sn">1</span><span class="sd">|<i>E</i>|</span></span>)</div>
+      <div class="pillrow">
+        <span class="pill">Perfectly elastic: MR = P</span>
+        <span class="pill up">Elastic: 0 &lt; MR &lt; P</span>
+        <span class="pill amb">Unit: MR = 0</span>
+        <span class="pill down">Inelastic: MR &lt; 0</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- ROW 4: profit max + markup rule, regression -->
+  <div class="row r3">
+    <section class="card">
+      <h2><span class="num">9</span> Profit maximization: MR = MC</h2>
+      <p style="margin-top:8px;"><b>Profit = TR − TC.</b> Think at the margin: compare the revenue and the cost of the next unit.</p>
+      <svg viewBox="0 0 480 255" aria-hidden="true">
+        <line x1="60" y1="16" x2="60" y2="212" stroke="#8aa0b2" stroke-width="2.5"/>
+        <line x1="60" y1="212" x2="460" y2="212" stroke="#8aa0b2" stroke-width="2.5"/>
+        <text x="30" y="26" font-size="19" fill="#003b5c" font-family="Source Sans 3" font-weight="800">$</text>
+        <text x="440" y="238" font-size="19" fill="#003b5c" font-family="Source Sans 3" font-weight="800">Q</text>
+        <line x1="70" y1="40" x2="440" y2="185" stroke="#c47b12" stroke-width="5.5" stroke-linecap="round" transform="translate(0,0)"/>
+        <line x1="70" y1="190" x2="440" y2="50" stroke="#146c36" stroke-width="5.5" stroke-linecap="round"/>
+        <circle cx="265" cy="116" r="8" fill="#003b5c"/>
+        <line x1="265" y1="116" x2="265" y2="212" stroke="#003b5c" stroke-dasharray="5 5" stroke-width="2"/>
+        <text x="76" y="34" font-size="19" fill="#c47b12" font-family="Source Sans 3" font-weight="800">MR</text>
+        <text x="76" y="170" font-size="19" fill="#146c36" font-family="Source Sans 3" font-weight="800">MC</text>
+        <text x="265" y="232" text-anchor="middle" font-size="17" fill="#003b5c" font-family="Source Sans 3" font-weight="800">Q*</text>
+        <text x="160" y="108" text-anchor="middle" font-size="16" fill="#146c36" font-family="Source Sans 3" font-weight="800">MR &gt; MC:</text>
+        <text x="160" y="126" text-anchor="middle" font-size="16" fill="#146c36" font-family="Source Sans 3" font-weight="800">raise Q</text>
+        <text x="385" y="108" text-anchor="middle" font-size="16" fill="#9b2c2c" font-family="Source Sans 3" font-weight="800">MR &lt; MC:</text>
+        <text x="385" y="126" text-anchor="middle" font-size="16" fill="#9b2c2c" font-family="Source Sans 3" font-weight="800">cut Q</text>
+      </svg>
+      <div class="callout"><b>Slides example:</b> at Q = 10, TR = $325, TC = $175, so profit = <b>$150</b>, the peak. At the peak TR and TC have the <b>same slope</b>.</div>
+      <div class="split">
+        <div class="mini"><strong>Derivation</strong><span class="sf"><span class="sn">d(Profit)</span><span class="sd">dQ</span></span> = MR − MC = 0, so <b>MR = MC</b>.</div>
+        <div class="mini"><strong>Called</strong>“The bread and butter of this course.”</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">10</span> Markup rule (Ramsey pricing)</h2>
+      <p style="margin-top:8px;">Combine <b>MR = MC</b> with <b>MR = P(1 − <span class="sf"><span class="sn">1</span><span class="sd">|E|</span></span>)</b> and solve for P (assumes |E| &gt; 1):</p>
+      <div class="formula" style="font-size:32px;"><i>P</i>* = <span class="sf"><span class="sn"><i>MC</i></span><span class="sd">(1 − <span class="sf"><span class="sn">1</span><span class="sd">|<i>E</i>|</span></span>)</span></span></div>
+      <ul>
+        <li>Higher marginal cost, <b>higher</b> price.</li>
+        <li>More price-elastic buyers (higher |E|), <b>lower</b> markup.</li>
+        <li>With constant MC and constant E, just plug in.</li>
+      </ul>
+      <div class="callout"><b>Slides:</b> MC = $10 and E = −2 gives <b>P = <span class="sf"><span class="sn">10</span><span class="sd">(1 − ½)</span></span> = $20</b>.</div>
+      <div class="split">
+        <div class="mini"><strong>BMW at $36,000 (MC $20,000)</strong>U.S. E = −2: MR ≈ $18,000 &lt; MC, so <b>raise</b> price. Germany E = −3: MR ≈ $24,000 &gt; MC, so <b>lower</b> price.</div>
+        <div class="mini"><strong>If elasticity is constant</strong>(iso-elastic) optimal prices are <b>$40,000</b> in the U.S. and <b>$30,000</b> in Germany.</div>
+      </div>
+      <p class="small" style="margin-top:8px;"><b>Iso-elastic demand</b> (“equal elasticity”): same E at every point. Linear demand has a different E at each point.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">11</span> Estimating demand with linear regression</h2>
+      <p style="margin-top:8px;">Real firms don’t get handed a demand curve. <b>OLS</b> finds the line with the <b>smallest sum of squared errors</b>.</p>
+      <svg viewBox="0 0 480 255" aria-hidden="true">
+        <line x1="60" y1="16" x2="60" y2="222" stroke="#8aa0b2" stroke-width="2.5"/>
+        <line x1="60" y1="222" x2="460" y2="222" stroke="#8aa0b2" stroke-width="2.5"/>
+        <text x="30" y="26" font-size="19" fill="#003b5c" font-family="Source Sans 3" font-weight="800">Q</text>
+        <text x="440" y="248" font-size="19" fill="#003b5c" font-family="Source Sans 3" font-weight="800">P</text>
+        <line x1="60" y1="40" x2="440" y2="204" stroke="#2774ae" stroke-width="5" stroke-linecap="round"/>
+        <g fill="#003b5c">
+          <circle cx="100" cy="62" r="6"/><circle cx="140" cy="60" r="6"/><circle cx="180" cy="100" r="6"/>
+          <circle cx="255" cy="135" r="6"/><circle cx="295" cy="125" r="6"/><circle cx="330" cy="165" r="6"/>
+          <circle cx="370" cy="160" r="6"/><circle cx="410" cy="200" r="6"/>
+          <circle cx="215" cy="128" r="7" fill="#9b2c2c"/>
+        </g>
+        <line x1="215" y1="128" x2="215" y2="105" stroke="#9b2c2c" stroke-width="2.5" stroke-dasharray="4 3"/>
+        <text x="204" y="140" text-anchor="end" font-size="17" fill="#9b2c2c" font-family="Source Sans 3" font-weight="800">error</text>
+        <text x="300" y="70" font-size="20" fill="#2774ae" font-family="Source Sans 3" font-weight="800">Q = a + bP</text>
+        <text x="46" y="46" text-anchor="end" font-size="17" fill="#003b5c" font-family="Source Sans 3" font-weight="800">a</text>
+      </svg>
+      <p class="small" style="margin-top:2px;">Schematic. <b>Q goes on the y-axis</b> (dependent variable), P on the x-axis.</p>
+      <div class="callout"><b>Airline route:</b> estimated <b>Q = 478.55 − 1.63P</b>. At P = $230, Q = <b>103.65</b> seats. Point elasticity = −1.63 × <span class="sf"><span class="sn">230</span><span class="sd">103.65</span></span> = <b>−3.617</b>.</div>
+      <p class="small" style="margin-top:8px;"><b>Excel:</b> Analysis ToolPak → Data → Data Analysis → Regression. Y range = quantity, X range = price.</p>
+    </section>
+  </div>
+
+  <!-- ROW 5: reading output, methods, causation -->
+  <div class="row r3">
+    <section class="card">
+      <h2><span class="num">12</span> Reading regression output</h2>
+      <div class="mini" style="margin-top:10px;">
+        <strong>Coefficient template</strong>
+        If X rises 1 unit, Q rises or falls by [coefficient] units, <b>holding the other variables constant</b>. The sign gives the direction.
+      </div>
+      <table class="tbl">
+        <tr><th>Output</th><th>What to say</th></tr>
+        <tr><td><b>Intercept (a)</b></td><td>Q if all variables are zero. Little economic meaning, but say so.</td></tr>
+        <tr><td><b>t Stat</b></td><td><b>|t| &gt; 2</b> means significant. (Same test: p-value &lt; 0.05.)</td></tr>
+        <tr><td><b>R²</b></td><td>Airline: 0.58, so 58% of the variation in demand is explained.</td></tr>
+      </table>
+      <div class="callout"><b>Multivariate airline demand.</b> Own price +$1: <b>−2.124</b> seats. Competitor price +$1: <b>+1.035</b> seats. Income +$1,000: <b>+3.089</b> seats. At P = 230, competitor = 200, income = 110: Q = <b>87.154</b>.</div>
+      <p class="small" style="margin-top:8px;">Price coefficient t-stat is 4.45 (above 2), so it is statistically significant. Watch units: income here is in thousands of dollars.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">13</span> Three ways to learn demand</h2>
+      <table class="tbl">
+        <tr><th>Method</th><th>Strength</th><th>Catch</th></tr>
+        <tr><td><b>Regression</b><br>past prices and quantities</td><td>Uses data firms already have</td><td>Correlation is not causation</td></tr>
+        <tr><td><b>A/B testing</b><br>randomize prices</td><td>Most reliable. Uber’s “XP Engine” runs many experiments</td><td>Needs scale, infrastructure, customer tolerance</td></tr>
+        <tr><td><b>Surveys</b><br>ask willingness to pay</td><td>Cheap, fast, works for products that don’t exist yet</td><td>People say one thing and do another</td></tr>
+      </table>
+      <div class="callout"><b>Squatty Potty:</b> sharp price swings on CamelCamelCamel are direct evidence the seller was running price experiments.</div>
+      <div class="callout" style="margin-top:8px;"><b>Survey rule:</b> ask the maximum a person would pay. Never buy = $0. Pay up to $5 but not $5.01 = $5. Aggregate the answers into a demand curve, then use MC to find the revenue-maximizing price.</div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">14</span> Correlation is not causation</h2>
+      <p style="margin-top:8px;">A price–quantity correlation could reflect the demand slope, the supply slope, or a mix.</p>
+      <div class="graphs2" style="grid-template-columns: 1fr 1fr 1fr; gap:6px;">
+        <div>
+          <div class="gcap">Supply moves<span>demand fixed</span></div>
+          <svg viewBox="0 0 200 170" aria-hidden="true">
+            <line x1="30" y1="10" x2="30" y2="150" stroke="#8aa0b2" stroke-width="2"/><line x1="30" y1="150" x2="190" y2="150" stroke="#8aa0b2" stroke-width="2"/>
+            <line x1="40" y1="30" x2="170" y2="118" stroke="#2774ae" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="40" y1="120" x2="170" y2="55" stroke="#c47b12" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+            <line x1="40" y1="90" x2="170" y2="25" stroke="#c47b12" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+            <circle cx="116.3" cy="81.8" r="6.5" fill="#003b5c"/><circle cx="90.9" cy="64.6" r="6.5" fill="#003b5c"/>
+            <text x="150" y="104" font-size="17" fill="#2774ae" font-family="Source Sans 3" font-weight="800">D</text>
+            <text x="150" y="44" font-size="15" fill="#c47b12" font-family="Source Sans 3" font-weight="800">S</text>
+          </svg>
+          <div class="gcap" style="color:#146c36;"><span style="color:#146c36;">dots trace demand ✓</span></div>
+        </div>
+        <div>
+          <div class="gcap">Demand moves<span>supply fixed</span></div>
+          <svg viewBox="0 0 200 170" aria-hidden="true">
+            <line x1="30" y1="10" x2="30" y2="150" stroke="#8aa0b2" stroke-width="2"/><line x1="30" y1="150" x2="190" y2="150" stroke="#8aa0b2" stroke-width="2"/>
+            <line x1="40" y1="120" x2="170" y2="55" stroke="#c47b12" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="40" y1="30" x2="170" y2="118" stroke="#2774ae" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+            <line x1="40" y1="55" x2="170" y2="143" stroke="#2774ae" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+            <circle cx="116.3" cy="81.8" r="6.5" fill="#003b5c"/><circle cx="95.1" cy="92.4" r="6.5" fill="#003b5c"/>
+            <text x="150" y="104" font-size="15" fill="#2774ae" font-family="Source Sans 3" font-weight="800">D</text>
+            <text x="150" y="44" font-size="17" fill="#c47b12" font-family="Source Sans 3" font-weight="800">S</text>
+          </svg>
+          <div class="gcap"><span style="color:#9b2c2c;">dots trace supply ✗</span></div>
+        </div>
+        <div>
+          <div class="gcap">Both move<span>messy real world</span></div>
+          <svg viewBox="0 0 200 170" aria-hidden="true">
+            <line x1="30" y1="10" x2="30" y2="150" stroke="#8aa0b2" stroke-width="2"/><line x1="30" y1="150" x2="190" y2="150" stroke="#8aa0b2" stroke-width="2"/>
+            <line x1="40" y1="120" x2="170" y2="55" stroke="#c47b12" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+            <line x1="40" y1="90" x2="170" y2="25" stroke="#c47b12" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+            <line x1="40" y1="30" x2="170" y2="118" stroke="#2774ae" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+            <line x1="40" y1="55" x2="170" y2="143" stroke="#2774ae" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+            <circle cx="116.3" cy="81.8" r="6.5" fill="#003b5c"/><circle cx="69.7" cy="75.2" r="6.5" fill="#003b5c"/>
+            <circle cx="90.9" cy="64.6" r="6.5" fill="#003b5c"/><circle cx="95.1" cy="92.4" r="6.5" fill="#003b5c"/>
+          </svg>
+          <div class="gcap"><span style="color:#9b2c2c;">a biased mix ✗</span></div>
+        </div>
+      </div>
+      <div class="callout"><b>Wine example:</b> drinkers may be healthier because they are wealthier, or healthy people drink more wine (reverse causation). Fixing this takes natural experiments or instrumental variables, e.g. the BLP model.</div>
+    </section>
+  </div>
+
+  <!-- ROW 6: opportunity cost + TA takeaways -->
+  <div class="row" style="grid-template-columns: 0.78fr 1.22fr;">
+    <section class="card">
+      <h2><span class="num">15</span> Opportunity cost and relevant costs</h2>
+      <p style="margin-top:8px;"><b>Opportunity cost</b> = what you give up: the value of the <b>next best alternative</b>. It is often implicit, not on the accounting books.</p>
+      <div class="callout"><b>Cindy’s startup:</b> revenue $300,000, costs $200,000, so $100,000 profit on paper. But she gives up a $150,000 job offer. <b>Economic profit = 100,000 − 150,000 = −$50,000.</b></div>
+      <div class="split">
+        <div class="mini"><strong>Accounting profit</strong>Useful for taxes and a firm’s net worth.</div>
+        <div class="mini"><strong>Economic profit</strong>Useful to decide whether to invest or open a store.</div>
+      </div>
+      <p class="bulletline" style="margin-top:10px;"><b>Relevant costs</b> change across your options. A cost common to every option cancels out and should be ignored (fixed or sunk costs).</p>
+      <ul>
+        <li><b>MBA tuition:</b> only paid if you enroll, so relevant.</li>
+        <li><b>Living expenses:</b> incurred either way, so irrelevant. Only the <i>difference</i> matters.</li>
+        <li><b>Missing cost:</b> the forgone salary, usually far above tuition.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2><span class="num gold">★</span> TA takeaways for Module 2</h2>
+      <div class="tacol">
+        <div class="mini">
+          <strong>Week 2 · Elasticity</strong>
+          <ul>
+            <li><b>Two data points:</b> Method 1 (base-point or arc). <b>Full demand curve:</b> Method 2, slope × <span class="sf"><span class="sn">P</span><span class="sd">Q</span></span>.</li>
+            <li>A 1% price rise cuts Q by |E|%. Say “decrease”, not “minus”.</li>
+            <li>Own-price E is <b>always negative</b>. A positive answer is probably wrong.</li>
+            <li>Rearrange the inverse demand to <b>Q = …</b> before reading the slope.</li>
+          </ul>
+        </div>
+        <div class="mini">
+          <strong>Week 3 · Revenue and MR</strong>
+          <ul>
+            <li>Elastic: raise price, TR <b>falls</b>. Inelastic: raise price, TR <b>rises</b>.</li>
+            <li>Use <b>MR = P(1 − <span class="sf"><span class="sn">1</span><span class="sd">|E|</span></span>)</b> with the absolute value. Forgetting the sign is the common slip.</li>
+            <li>The <b>three-step method</b> is the only serious math: derivatives of constants, linear and quadratic terms.</li>
+            <li>MR from elasticity (≈ $29.8M) or calculus ($30M): both get full credit.</li>
+          </ul>
+        </div>
+        <div class="mini">
+          <strong>Week 4 · Regression</strong>
+          <ul>
+            <li>You will <b>interpret</b> regression output on the exam, probably not run it.</li>
+            <li>Expect multi-step: predict Q, then E, then MR, maybe TR.</li>
+            <li>Always say “<b>holding the other variables constant</b>”. Comment on significance.</li>
+            <li>Intercept: state the value and say it has <b>no meaningful interpretation</b>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- sample test questions -->
+  <section class="card">
+    <h2><span class="num gold">✓</span> Sample Test Questions</h2>
+    <p class="small" style="margin-top:6px;">From the Sample Final Exam. These four are the ones that test Module 2.</p>
+    <div class="row r4" style="margin-top:10px;">
+      <div class="mini qcard">
+        <div class="tag">Q14 · income elasticity</div>
+        <p class="qtext">An analysis from a group of economists suggests that a 5% increase in the average income of consumers reduces the quantity demanded of Maruchan’s instant ramen by 2%. What is the income elasticity of demand for this product?</p>
+        <ol class="choices" type="a">
+          <li>0.4</li>
+          <li class="ans">−0.4</li>
+          <li>2.5</li>
+          <li>−2.5</li>
+        </ol>
+        <div class="callout"><b>Answer: (b).</b> Income elasticity = <span class="sf"><span class="sn">%ΔQ</span><span class="sd">%Δincome</span></span> = <span class="sf"><span class="sn">−2%</span><span class="sd">5%</span></span> = <b>−0.4</b>. Negative, so ramen is an inferior good.</div>
+      </div>
+      <div class="mini qcard">
+        <div class="tag">Q15 · profit maximization, MR = MC</div>
+        <p class="qtext">You are asked for advice from the founder of a new AI startup. Let Q be the number of customers they serve. Based on their demand function, they expect the following Total Revenues function: TR(Q) = 50Q − 0.5Q². And based on electricity and other costs, this is the expected Total Cost function: TC(Q) = 100 + 2Q². What quantity will maximize the firm’s profit?</p>
+        <ol class="choices" type="a">
+          <li>Q = 5</li>
+          <li class="ans">Q = 10</li>
+          <li>Q = 15</li>
+          <li>Q = 20</li>
+        </ol>
+        <div class="callout"><b>Answer: (b).</b> MR = <span class="sf"><span class="sn">dTR</span><span class="sd">dQ</span></span> = 50 − Q. MC = <span class="sf"><span class="sn">dTC</span><span class="sd">dQ</span></span> = 4Q. Set MR = MC: 50 − Q = 4Q, so <b>Q = 10</b>.</div>
+      </div>
+      <div class="mini qcard">
+        <div class="tag">Q22 · regression, MR vs. MC</div>
+        <p class="qtext">The owner of Sprinkles Cupcakes is looking for your advice. Let Q be the number of cupcakes sold and P be the price. They conducted pricing experiments on their website and kept track of the quantity demanded for each different price. They entered the data into MS Excel and obtained the following linear regression of Quantity on Price:</p>
+        <table class="qtbl">
+          <tr><th></th><th>Coeff.</th><th>Std Err</th><th>t Stat</th></tr>
+          <tr><td>Price</td><td>−1022.37</td><td>64.7706</td><td>−15.7845</td></tr>
+          <tr><td>Intercept</td><td>9099.533</td><td>390.3048</td><td>23.31391</td></tr>
+        </table>
+        <p class="qtext" style="margin-top:6px;">Currently, the price of each cupcake is $6. The marginal cost of producing each cupcake is $2. The owner wants to know whether, based on this information, they should change the price:</p>
+        <ol class="choices" type="a">
+          <li>They should leave the price at $6</li>
+          <li class="ans">They should lower the price below $6</li>
+          <li>They should increase the price above $6</li>
+          <li>They should shut down the company.</li>
+        </ol>
+        <div class="callout"><b>Answer: (b).</b> Q = 9099.533 − 1022.37P. At P = 6, Q ≈ 2,965. Inverse: P = 8.9004 − 0.000978Q, so MR = 8.9004 − 0.001956Q ≈ <b>3.10 &gt; MC = 2</b>. Sell more by lowering the price.</div>
+      </div>
+      <div class="mini qcard">
+        <div class="tag">Q24 · elasticity and MR on linear demand</div>
+        <p class="qtext">Assuming that a price searcher firm faces a known linear demand curve. To maximize profits, this firm should set a price such as:</p>
+        <ol class="choices" type="a">
+          <li class="ans">in the region where demand is elastic</li>
+          <li>in the region where demand is inelastic</li>
+          <li>at which price equaled marginal cost</li>
+          <li>at which marginal revenue equaled average cost</li>
+        </ol>
+        <div class="callout"><b>Answer: (a).</b> In the elastic region MR ≥ 0, and MC ≥ 0, so only there can MR = MC. In the inelastic region MR &lt; 0. Profit max needs MR = MC, not P = MC.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Built only from 99 Class Slide Decks: Module 2 pre-recorded slides and captions, the in-person Module 2 slides, live class captions (10/17), TA Office Hours Weeks 2, 3 and 4, and the sample final with solutions.</footer>
+</div>
+<script>
+document.title = "H=" + document.documentElement.scrollHeight;
+</script>
+</body>
+</html>

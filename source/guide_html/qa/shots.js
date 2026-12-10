@@ -1,0 +1,22 @@
+const { webkit, chromium, devices } = require('playwright');
+require('fs').mkdirSync(__dirname + '/final/', { recursive: true });
+const URL = 'file://' + require('path').resolve(__dirname, '..', 'guide.html');
+(async () => {
+  let b = await chromium.launch({ channel: 'chrome' });
+  let p = await (await b.newContext({ viewport: { width: 1366, height: 900 } })).newPage();
+  await p.goto(URL); await p.waitForTimeout(400);
+  await p.evaluate(() => GuideSearch.run('two-part tariff')); await p.waitForTimeout(500);
+  await p.screenshot({ path: __dirname + '/final/desktop-search-grid.png' });
+  await p.locator('#gview .gcard:visible').first().click(); await p.waitForTimeout(900);
+  await p.screenshot({ path: __dirname + '/final/desktop-search-panel.png' });
+  await p.keyboard.press('Escape'); await p.evaluate(() => GuideSearch.clear()); await p.waitForTimeout(500);
+  await p.evaluate(() => { location.hash = '#m4-2'; }); await p.waitForTimeout(900);
+  await p.screenshot({ path: __dirname + '/final/desktop-panel-open.png' });
+  await b.close();
+  b = await webkit.launch();
+  p = await (await b.newContext(devices['iPhone 15'])).newPage();
+  await p.goto(URL); await p.waitForTimeout(400);
+  await p.evaluate(() => { location.hash = '#m4-2'; }); await p.waitForTimeout(900);
+  await p.screenshot({ path: __dirname + '/final/iphone-panel-open.png' });
+  await b.close();
+})();

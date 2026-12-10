@@ -1,0 +1,170 @@
+===== Main - Elasticity
+A1: Elasticity
+A2: How much quantity responds to a change in price (or income).
+A4: Formula
+A5: Own-price elasticity (percent version):   E = %ΔQ ÷ %ΔP,   where %Δ = (new − old) ÷ old
+A6: Point elasticity (when you have a demand equation or regression slope):   E = (ΔQ/ΔP) × (P ÷ Q)
+A7: Income elasticity:   %ΔQ ÷ %ΔIncome   (negative = inferior good, positive = normal good)
+A8: Predict quantity:   %ΔQ = E × %ΔP.   Revenue change = (1 + %ΔP) × (1 + %ΔQ) − 1
+A9: |E| > 1 elastic,  |E| = 1 unit elastic,  |E| < 1 inelastic. Own-price E should be negative.
+A11: How to use it
+A12: 1. Percent version: type the old and new price and quantity.
+A13: 2. Point version: type the slope dQ/dP (the price coefficient in Q = a + bP, so b, with its minus sign), the price and the quantity at that price.
+A14: 3. Income version: type the % change in quantity and the % change in income.
+A15: 4. Prediction: type the elasticity and the price change you're considering.
+A17: Calculator  (yellow cells with blue text are inputs; green cells are answers)
+A18: A. Percent version  (example: Pursecase, $38 to $19.95, 10x the sales)
+A19: Old price
+B19: 38
+A20: New price
+B20: 19.95
+A21: Old quantity
+B21: 1
+A22: New quantity
+B22: 10
+A23: % change in price
+B23: =(B20-B19)/B19   -> -0.47500000000000003
+A24: % change in quantity
+B24: =(B22-B21)/B21   -> 9
+A25: Elasticity E
+B25: =IF(B23=0,0,B24/B23)   -> -18.94736842105263
+C25: Class answer: about −18.9
+A27: B. Point version  (example: Pie Hard regression, PS2)
+A28: Slope dQ/dP (price coefficient)
+B28: -127358.26
+A29: Price
+B29: 7.2
+A30: Quantity at that price
+B30: 306797
+A31: Elasticity E
+B31: =IF(B30=0,0,B28*B29/B30)   -> -2.988880178098221
+C31: PS2 answer: about −2.99
+A32: Elastic or inelastic?
+B32: =IF(ABS(B31)>1,"Elastic",IF(ABS(B31)=1,"Unit elastic","Inelastic"))   -> Elastic
+A34: C. Income elasticity  (example: practice exam Q14, ramen)
+A35: % change in income
+B35: 0.05
+A36: % change in quantity
+B36: -0.02
+A37: Income elasticity
+B37: =IF(B35=0,0,B36/B35)   -> -0.39999999999999997
+C37: Practice answer: −0.4 (inferior good)
+A39: D. Predict quantity and revenue  (example: PS1, E = −1.5, raise price 10%)
+A40: Elasticity E
+B40: -1.5
+A41: Planned % change in price
+B41: 0.1
+A42: Predicted % change in quantity
+B42: =B40*B41   -> -0.15000000000000002
+C42: PS1 answer: −15%
+A43: Predicted % change in revenue
+B43: =(1+B41)*(1+B42)-1   -> -0.06499999999999995
+C43: Revenue falls when demand is elastic and you raise price
+===== Main - MR and Markup
+A1: Marginal Revenue and the Markup Rule
+A2: Marginal revenue and the profit-maximizing price when you know elasticity.
+A4: Formula
+A5: Marginal revenue:   MR = P × (1 − 1/|E|)
+A6: Profit max:   set MR = MC.   So the optimal price is   P = MC ÷ (1 − 1/|E|)   (only works when |E| > 1)
+A7: Back out elasticity from price and MC:   |E| = P ÷ (P − MC)
+A8: Decision rule:   MR > MC → sell more, lower the price.   MR < MC → sell less, raise the price.
+A10: How to use it
+A11: 1. Section A: type the current price, elasticity and MC to see MR and which way to move the price.
+A12: 2. Section B: type MC and elasticity to get the optimal price.
+A13: 3. Section C: type the price and MC to get the elasticity the firm must be facing (iPhone example).
+A15: Calculator  (yellow cells with blue text are inputs; green cells are answers)
+A16: A. MR at the current price  (example: BMW in the US)
+A17: Current price
+B17: 36000
+A18: Elasticity E
+B18: -2
+A19: Marginal cost
+B19: 20000
+A20: Marginal revenue
+B20: =IF(ABS(B18)=0,0,B17*(1-1/ABS(B18)))   -> 18000
+C20: BMW US: $18,000
+A21: What to do
+B21: =IF(B20>B19,"MR > MC: lower the price",IF(B20<B19,"MR < MC: raise the price","MR = MC: price is optimal"))   -> MR < MC: raise the price
+A23: B. Optimal price from MC and elasticity
+A24: Marginal cost
+B24: 20000
+A25: Elasticity E
+B25: -2
+A26: Optimal price
+B26: =IF(ABS(B25)<=1,"Needs |E| > 1",B24/(1-1/ABS(B25)))   -> 40000
+C26: BMW US: $40,000.  Germany (E = −3): $30,000
+A28: C. Elasticity implied by price and MC  (example: iPhone)
+A29: Price
+B29: 1100
+A30: Marginal cost
+B30: 500
+A31: |E| the firm faces
+B31: =IF(B29=B30,0,B29/(B29-B30))   -> 1.8333333333333333
+C31: Class answer: 1.83
+===== Main - Linear Demand
+A1: Linear Demand: Best Price and Quantity
+A2: When you're given a demand equation and a marginal cost.
+A4: Formula
+A5: Demand:   Q = a − b × P     Inverse demand:   P = a/b − Q/b
+A6: Total revenue:   TR = (a/b) × Q − Q²/b      Marginal revenue:   MR = a/b − 2Q/b   (twice the slope of inverse demand)
+A7: Set MR = MC:   Q* = (a − b × MC) ÷ 2      P* = (a/b + MC) ÷ 2
+A8: Profit = (P − MC) × Q − Fixed cost.   Consumer surplus = ½ × Q × (a/b − P).   Point elasticity = −b × P ÷ Q
+A9: If you're given TR and TC equations instead: MR = dTR/dQ, MC = dTC/dQ, set them equal (Section C).
+A11: How to use it
+A12: 1. Rewrite the demand you're given as Q = a − b × P. Type a and b as positive numbers (b is the number in front of P).
+A13: 2. If the demand is given as P = c − dQ, then a = c/d and b = 1/d.
+A14: 3. Type MC (and fixed cost if there is one). Fixed cost only changes profit, never the price.
+A15: 4. Section B checks any price you're given: it shows the quantity, elasticity and MR at that price.
+A17: Calculator  (yellow cells with blue text are inputs; green cells are answers)
+A18: A. Best price  (example: PS2 pharma, US market)
+A19: a (quantity when price is 0)
+B19: 2000000
+A20: b (drop in Q per $1 of price)
+B20: 20000
+A21: Marginal cost
+B21: 5
+A22: Fixed cost
+B22: 40000000
+A23: Choke price a/b (price where Q = 0)
+B23: =B19/B20   -> 100
+A24: Optimal quantity Q*
+B24: =MAX(0,(B19-B20*B21)/2)   -> 950000
+C24: PS2 answer: 950,000
+A25: Optimal price P*
+B25: =(B23+B21)/2   -> 52.5
+C25: PS2 answer: $52.50
+A26: Profit
+B26: =(B25-B21)*B24-B22   -> 5125000
+A27: Consumer surplus
+B27: =0.5*B24*(B23-B25)   -> 22562500
+A28: Elasticity at P*
+B28: =IF(B24=0,0,-B20*B25/B24)   -> -1.105263157894737
+C28: Always elastic (|E| > 1) at the optimum when MC > 0
+A30: B. Check a given price on the same demand
+A31: Price you're given
+B31: 60
+A32: Quantity at that price
+B32: =MAX(0,B19-B20*B31)   -> 800000
+A33: Elasticity at that price
+B33: =IF(B32=0,0,-B20*B31/B32)   -> -1.5
+A34: MR at that price
+B34: =B23-2*B32/B20   -> 20
+A35: What to do
+B35: =IF(B34>B21,"MR > MC: lower the price",IF(B34<B21,"MR < MC: raise the price","Optimal"))   -> MR > MC: lower the price
+A37: C. From TR and TC equations  (example: practice exam Q5)
+A38: TR = c1 × Q − c2 × Q²     TC = FC + d1 × Q + d2 × Q²     →     MR = c1 − 2·c2·Q,   MC = d1 + 2·d2·Q,   Q* = (c1 − d1) ÷ (2·c2 + 2·d2)
+A39: c1 (number in front of Q in TR)
+B39: 50
+A40: c2 (number in front of Q² in TR, as positive)
+B40: 0.5
+A41: FC (constant in TC)
+B41: 100
+A42: d1 (number in front of Q in TC)
+B42: 0
+A43: d2 (number in front of Q² in TC)
+B43: 2
+A44: Profit-maximizing Q
+B44: =(B39-B42)/(2*B40+2*B43)   -> 10
+C44: Practice answer: Q = 10
+A45: Profit at that Q
+B45: =(B39*B44-B40*B44^2)-(B41+B42*B44+B43*B44^2)   -> 150
