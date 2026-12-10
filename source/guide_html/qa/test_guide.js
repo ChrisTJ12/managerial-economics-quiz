@@ -725,7 +725,7 @@ async function calcLinks(V, bt, launch, W, phone) {
   await p.locator('#vsCalc').click(); await sleep(300);
 
   await p.locator('#vsCalc').click(); await sleep(300);
-  const tw = () => p.evaluate(() => { const h = document.querySelector('#m2-revenue-max h4'), rg = document.createRange(); rg.selectNodeContents(h); const rs = [...rg.getClientRects()]; return { width: Math.round(Math.max(...rs.map(r => r.right)) - Math.min(...rs.map(r => r.left))), height: Math.round(h.getBoundingClientRect().height), text: h.innerText }; });
+  const tw = () => p.evaluate(() => { const h = document.querySelector('#m2-revenue-max h4'), rg = document.createRange(); rg.selectNodeContents(h); const rs = [...rg.getClientRects()]; return { width: Math.round(Math.max(...rs.map(r => r.right)) - Math.min(...rs.map(r => r.left))), height: Math.round(h.getBoundingClientRect().height), text: h.innerText.trimEnd() }; });
   const before = await tw();
   await p.evaluate(() => GuideSearch.run('profit maximizing')); await sleep(300);
   const after = await tw();
