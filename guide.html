@@ -1228,9 +1228,9 @@ body.view-calc .tn-where { display: none; }
 .focus-panel { --fp-pad: clamp(20px, 2.6vw, 32px); padding: 0; border: 0; margin: auto; width: min(1240px, calc(100vw - 48px)); max-width: none; max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px);
   overflow: hidden auto; overscroll-behavior: contain; border-radius: 16px; background: var(--card); color: var(--ink); box-shadow: 0 24px 64px rgba(0, 0, 0, .18);
   opacity: 0; transform: translateY(5px); transition: opacity 140ms cubic-bezier(0.2, 0, 0, 1), transform 140ms cubic-bezier(0.2, 0, 0, 1); }
-.focus-panel.on { opacity: 1; transform: none; transition-duration: 180ms; }
+.focus-panel.on { opacity: 1; transform: none; transition-duration: 240ms; transition-timing-function: ease; }
 .focus-panel::backdrop { background: rgba(20, 24, 33, .45); opacity: 0; transition: opacity 140ms cubic-bezier(0.2, 0, 0, 1); }
-.focus-panel.on::backdrop { opacity: 1; transition-duration: 180ms; }
+.focus-panel.on::backdrop { opacity: 1; transition-duration: 240ms; transition-timing-function: ease; }
 .fp-head { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 4px; min-height: 64px; padding: 8px var(--fp-pad); background: var(--card); border-bottom: 1px solid var(--line); }
 .fp-ttl { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; }
 .fp-badge { display: inline-flex; flex: none; }
@@ -3910,7 +3910,7 @@ var dlg = doc.getElementById('fp'), body = doc.getElementById('fpBody');
 var elBadge = doc.getElementById('fpBadge'), elTitle = doc.getElementById('fpTitle'), elPos = doc.getElementById('fpPos');
 var btnPrev = doc.getElementById('fpPrev'), btnNext = doc.getElementById('fpNext'), btnClose = doc.getElementById('fpClose');
 var reduceMq = window.matchMedia('(prefers-reduced-motion: reduce)');
-var cur = null, moved = [], closing = null, swapFade = null, scrollY0 = 0;
+var cur = null, moved = [], openingFrame = 0, closing = null, swapFade = null, scrollY0 = 0;
 
 function mount(card){
   var more = card.querySelector('.more');
@@ -4044,8 +4044,17 @@ function open(card, o){
   dlg.focus({preventScroll: true});
   watch();
   jump();
-  void dlg.offsetWidth;
-  dlg.classList.add('on');
+  if (reduceMq.matches) {
+    dlg.classList.add('on');
+    return;
+  }
+  // Give the browser a frame to lay out and paint the card at its starting opacity.
+  openingFrame = requestAnimationFrame(function(){
+    openingFrame = requestAnimationFrame(function(){
+      openingFrame = 0;
+      dlg.classList.add('on');
+    });
+  });
 }
 
 function stopSwapFade(){
@@ -4061,7 +4070,7 @@ function swap(card, o){
   watch();
   jump();
   if (!reduceMq.matches && body.animate) {
-    swapFade = body.animate([{opacity: 0.65}, {opacity: 1}], {duration: 120, easing: 'ease-out'});
+    swapFade = body.animate([{opacity: 0.45}, {opacity: 1}], {duration: 170, easing: 'ease'});
   }
 }
 
@@ -4077,6 +4086,11 @@ function shut(o){
   if (!dlg.open) return;
   if (closing) { if (o.instant) closing(); return; }
   stopSwapFade();
+  var wasOpening = openingFrame !== 0;
+  if (wasOpening) {
+    cancelAnimationFrame(openingFrame);
+    openingFrame = 0;
+  }
   dlg.classList.remove('on');
   var done = false, t = 0;
   function onEnd(e){ if (e.target === dlg && e.propertyName === 'opacity') finish(); }
@@ -4095,7 +4109,7 @@ function shut(o){
     if (b && !o.noFocus) b.focus();
   }
   closing = finish;
-  if (o.instant || reduceMq.matches) { finish(); return; }
+  if (o.instant || wasOpening || reduceMq.matches) { finish(); return; }
   dlg.addEventListener('transitionend', onEnd);
   t = setTimeout(finish, 200);
 }

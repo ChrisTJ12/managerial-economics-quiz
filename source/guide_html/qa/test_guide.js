@@ -231,7 +231,7 @@ async function run(eng, bt, opts, tag) {
   const motion = await p.evaluate(async () => { const d = document.getElementById('fp'); const q = () => { const s = getComputedStyle(d); return { dur: s.transitionDuration, ease: s.transitionTimingFunction.slice(0, 40) }; };
     GuidePanel.open(document.getElementById('m2-s3'), { quiet: true }); await T.raf(); const on = q(); d.classList.remove('on'); const off = q(); d.classList.add('on'); GuidePanel.close({ instant: true, noFocus: true });
     return { on, off }; });
-  check(eng, 'motion: panel enters in 180ms and exits in 140ms', /^0\.18s(, 0\.18s)*$/.test(motion.on.dur) && /^0\.14s(, 0\.14s)*$/.test(motion.off.dur) && /cubic-bezier\(0\.2, 0, 0, 1\)/.test(motion.on.ease), motion);
+  check(eng, 'motion: panel eases in over 240ms and exits in 140ms', /^0\.24s(, 0\.24s)*$/.test(motion.on.dur) && /^0\.14s(, 0\.14s)*$/.test(motion.off.dur) && /^(ease|cubic-bezier\(0\.25, 0\.1, 0\.25, 1\))/.test(motion.on.ease), motion);
   const bdrop = await p.evaluate(() => { const d = document.getElementById('fp'); try { const s = getComputedStyle(d, '::backdrop'); return { bg: s.backgroundColor, f: s.backdropFilter || s.webkitBackdropFilter || '' }; } catch (e) { return null; } });
   if (bdrop && bdrop.bg) check(eng, 'backdrop dims without blur on desktop and mobile', /rgba\(20, 24, 33, 0\.45\)/.test(bdrop.bg) && /^(none)?$/.test(bdrop.f), bdrop);
 

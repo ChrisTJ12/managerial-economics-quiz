@@ -37,8 +37,8 @@ The guide uses one native `<dialog>` for all cards. Each card has its own link, 
 - A panel is as tall as its content up to the max height, then it scrolls. The width is the same for every card, so they all feel the same size.
 
 ## 3. Motion
-- **Open and close** use a 5px offset and a fade over 180ms and 140ms respectively. The backdrop fades with the panel.
-- **Prev and next** update the contents immediately, followed by a 120ms fade. Repeated navigation cancels the previous fade.
+- **Open** gives the browser a frame to render the starting state, then eases in over 240ms with a 5px offset. Close fades out over 140ms. The backdrop fades with the panel.
+- **Prev and next** update the contents immediately, followed by a 170ms fade. Repeated navigation cancels the previous fade.
 - With `prefers-reduced-motion`, skip panel and card-change animations.
 
 ## 4. Backdrop

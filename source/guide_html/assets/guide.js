@@ -6,7 +6,7 @@ var dlg = doc.getElementById('fp'), body = doc.getElementById('fpBody');
 var elBadge = doc.getElementById('fpBadge'), elTitle = doc.getElementById('fpTitle'), elPos = doc.getElementById('fpPos');
 var btnPrev = doc.getElementById('fpPrev'), btnNext = doc.getElementById('fpNext'), btnClose = doc.getElementById('fpClose');
 var reduceMq = window.matchMedia('(prefers-reduced-motion: reduce)');
-var cur = null, moved = [], closing = null, swapFade = null, scrollY0 = 0;
+var cur = null, moved = [], openingFrame = 0, closing = null, swapFade = null, scrollY0 = 0;
 
 function mount(card){
   var more = card.querySelector('.more');
@@ -140,8 +140,17 @@ function open(card, o){
   dlg.focus({preventScroll: true});
   watch();
   jump();
-  void dlg.offsetWidth;
-  dlg.classList.add('on');
+  if (reduceMq.matches) {
+    dlg.classList.add('on');
+    return;
+  }
+  // Give the browser a frame to lay out and paint the card at its starting opacity.
+  openingFrame = requestAnimationFrame(function(){
+    openingFrame = requestAnimationFrame(function(){
+      openingFrame = 0;
+      dlg.classList.add('on');
+    });
+  });
 }
 
 function stopSwapFade(){
@@ -157,7 +166,7 @@ function swap(card, o){
   watch();
   jump();
   if (!reduceMq.matches && body.animate) {
-    swapFade = body.animate([{opacity: 0.65}, {opacity: 1}], {duration: 120, easing: 'ease-out'});
+    swapFade = body.animate([{opacity: 0.45}, {opacity: 1}], {duration: 170, easing: 'ease'});
   }
 }
 
@@ -173,6 +182,11 @@ function shut(o){
   if (!dlg.open) return;
   if (closing) { if (o.instant) closing(); return; }
   stopSwapFade();
+  var wasOpening = openingFrame !== 0;
+  if (wasOpening) {
+    cancelAnimationFrame(openingFrame);
+    openingFrame = 0;
+  }
   dlg.classList.remove('on');
   var done = false, t = 0;
   function onEnd(e){ if (e.target === dlg && e.propertyName === 'opacity') finish(); }
@@ -191,7 +205,7 @@ function shut(o){
     if (b && !o.noFocus) b.focus();
   }
   closing = finish;
-  if (o.instant || reduceMq.matches) { finish(); return; }
+  if (o.instant || wasOpening || reduceMq.matches) { finish(); return; }
   dlg.addEventListener('transitionend', onEnd);
   t = setTimeout(finish, 200);
 }

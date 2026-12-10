@@ -6,6 +6,7 @@ For each future guide update, add a dated entry at the top in the same commit as
 
 ## December 9, 2026
 
+- Softened card openings with a 240ms ease and let the first frame render before the fade begins. Previous and next fade over 170ms. Checked the motion in Chrome, desktop WebKit, and iPhone emulation, including reduced motion.
 - Widened the desktop card panel from 920px to 1,240px, put supplemental cards into the module grid, and simplified the panel animation. Long titles wrap, keyboard navigation stays inside the open card, and calculator links land below the sticky navigation.
 - Removed preset answer captions, answer-signaling cost-table highlighting, and redundant calculator copy. The example status and course formulas remain available.
 - Fixed Cournot quantities when one firm produces zero, tax incidence and deadweight loss when a tax eliminates trade, and handling of pasted scientific notation and non-finite values.
